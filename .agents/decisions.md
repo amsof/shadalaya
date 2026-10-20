@@ -46,6 +46,8 @@ Do not use `shadcn init --monorepo`. Do not add a `packages/ui` package. Do not 
 
 ## D008 — 2026-10-20 — active
 
-`@shadalaya/react` source is organized by concern: `src/components/`, `src/hooks/`, and `src/utils/`. The public API is the named barrel plus an explicit `package.json` subpath per public module. Internal modules are not exported.
+Supersedes the convention that generated primitives are flat files in `packages/react/src/`.
 
-Do not put generated primitives back in a flat `src/`. Do not publish a `"./*"` wildcard. Do not add `package.json#imports` for the CLI aliases.
+`@shadalaya/react` source is `src/components/`, `src/hooks/`, and `src/utils/`. `src/index.ts` stays the named barrel. Public `exports` are `"."` plus an explicit subpath per public module. Internal modules are not exported. The directory map is in `.agents/architecture.md`.
+
+Do not put generated primitives back in a flat `src/`. Do not publish a `"./*"` wildcard. D007 still holds: relative `.js` imports, and do not overwrite the Atalaya Button. `ui-button` stays internal.

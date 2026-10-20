@@ -35,9 +35,24 @@ apps/playground  →  @shadalaya/react
 
 The shadcn CLI generates into these packages. It is not a second workspace. `packages/react/components.json` and `apps/playground/components.json` use style `base-nova`, `rsc` false, an empty `tailwind.config`, `baseColor` `neutral`, and `iconLibrary` `lucide`. Both point `tailwind.css` at `packages/theme/tokens.css`. There is no `globals.css` in `react`, and theme CSS does not include `shadcn/tailwind.css`.
 
-`@shadalaya/react` holds the current `base-nova` `registry:ui` components that have source, under `src/components/`. `form` has no registry source and is not a module. `src/hooks/` holds hooks. `src/utils/cn.ts` holds `cn`. `src/index.ts` re-exports the public modules. Sonner's toaster is exported as `Sonner` because `toast.tsx` already exports `Toaster`. Icons go through `src/components/icon.tsx` (`lucide-react`), not the docs IconPlaceholder. `icon.tsx` and `ui-button.tsx` are not in `package.json` `exports`.
+`@shadalaya/react` holds the current `base-nova` `registry:ui` components that have source. `form` has no registry source and is not a module. Sonner's toaster is exported as `Sonner` because `toast.tsx` already exports `Toaster`. Icons go through `src/components/icon.tsx` (`lucide-react`), not the docs IconPlaceholder.
 
-Public consumption is the barrel or an explicit subpath such as `@shadalaya/react/button`. There is no `"./*"` wildcard. Public `Button` in `src/components/button.tsx` is the Atalaya button. Generated components that need the registry button API import `./ui-button.js`. That file is not the public `Button`. D007 still holds: do not overwrite the Atalaya Button.
+Public `Button` in `src/components/button.tsx` is the Atalaya button. Generated components that need the registry button API import `./ui-button.js`. That file is not the public `Button`. D007 still holds: do not overwrite the Atalaya Button.
+
+### `react` source
+
+| Path | Role |
+| --- | --- |
+| `packages/react/src/index.ts` | Named barrel |
+| `packages/react/src/components/` | Component modules, including public Atalaya `button.tsx` |
+| `packages/react/src/hooks/use-mobile.ts` | Hook module |
+| `packages/react/src/utils/cn.ts` | Local `cn` |
+| `packages/react/src/components/ui-button.tsx` | Internal registry button. Not a public export |
+| `packages/react/src/components/icon.tsx` | Internal icon wrapper. Not a public export |
+
+Public `exports` are `"."` plus one explicit subpath per public module: `./button` → `./dist/components/button.js`, `./hooks/use-mobile`, `./utils/cn`. There is no `"./*"` wildcard.
+
+CLI `paths` in `packages/react/tsconfig.json`: `#components/*` → `./src/components/*`, `#lib/*` → `./src/utils/*`, `#hooks/*` → `./src/hooks/*`. D008 holds this layout.
 
 `tailwind.css` imports `tw-animate-css` and defines the `data-*` custom variants the components use. Sidebar color aliases in theme map onto existing Atalaya tokens. Token values were not replaced with the registry OKLCH palette.
 
