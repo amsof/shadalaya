@@ -68,6 +68,14 @@
   --input: var(--input-border);
   --ring: var(--main);
   --caution-foreground: var(--main-dark);
+  --sidebar: var(--surface-subtle);
+  --sidebar-foreground: var(--text-strong);
+  --sidebar-primary: var(--main);
+  --sidebar-primary-foreground: var(--text-semantic);
+  --sidebar-accent: var(--surface);
+  --sidebar-accent-foreground: var(--text-strong);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--main);
 }
 
 .dark,

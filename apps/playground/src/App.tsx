@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Button, type ThemeMode } from "@shadalaya/react"
+import { Button, Separator, type ThemeMode } from "@shadalaya/react"
 
 const variants = [
   "primary",
@@ -49,6 +49,15 @@ export function App() {
               ))}
               <Button disabled>disabled</Button>
             </div>
+          </section>
+
+          <section className="rounded-lg border border-border bg-card p-5">
+            <h2 className="mb-4 text-sm font-semibold text-muted-foreground">
+              Separator
+            </h2>
+            <p className="text-sm">Above</p>
+            <Separator className="my-3" />
+            <p className="text-sm">Below</p>
           </section>
 
           <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">

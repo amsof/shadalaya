@@ -37,3 +37,15 @@ Do not merge the packages back into one publishable bundle. Do not make `core` i
 Vitest is the test runner. Root `npm test` runs it. The include is `packages/**/*.test.ts`. The playground is not part of `npm test`. A change is not done until `npm test` passes, and new public behavior has a test.
 
 Do not add a second runner. Do not treat the playground as the test suite.
+
+## D007 — 2026-10-20 — active
+
+The shadcn CLI is a generator into `@shadalaya/react` plus `@shadalaya/theme`. Committed component source uses relative `.js` imports, not aliases.
+
+Do not use `shadcn init --monorepo`. Do not add a `packages/ui` package. Do not let the playground own primitives. Do not overwrite the Atalaya Button. Do not recommend pnpm or Turborepo for this wiring.
+
+## D008 — 2026-10-20 — active
+
+`@shadalaya/react` source is organized by concern: `src/components/`, `src/hooks/`, and `src/utils/`. The public API is the named barrel plus an explicit `package.json` subpath per public module. Internal modules are not exported.
+
+Do not put generated primitives back in a flat `src/`. Do not publish a `"./*"` wildcard. Do not add `package.json#imports` for the CLI aliases.

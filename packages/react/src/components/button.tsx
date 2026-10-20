@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "./cn.js"
+import { cn } from "../utils/cn.js"
 
 const buttonVariants = cva(
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent font-semibold whitespace-nowrap transition-[filter,background-color,color,border-color] duration-150 outline-none select-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:brightness-95 disabled:pointer-events-none disabled:opacity-50",

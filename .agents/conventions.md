@@ -20,6 +20,14 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 - `react` and `react-dom` are peer dependencies of `@shadalaya/react`, not dependencies.
 - New public behavior needs a test under `packages/`. Playground code is not a test.
 
+## shadcn output
+
+- Generated primitives live in `packages/react/src/components/`. Hooks live in `src/hooks/`. `cn` lives in `src/utils/`. Named exports. No `"use client"`. D008 holds that.
+- CLI aliases `#components`, `#lib`, `#hooks`, and utils `#lib/cn` are `paths` in `packages/react/tsconfig.json`. Playground-local `#components`, `#lib`, and `#hooks` are `paths` in `apps/playground/tsconfig.json`.
+- Do not add `package.json#imports` for those aliases. On npm 11.16, an out-of-date lock plus version-less nested lock entries throws `Invalid Version` during install.
+- Style generated components with standard utilities such as `data-[orientation=…]`. Do not add `shadcn/tailwind.css` to theme.
+- Do not add the `cn` or `shadcn` npm packages unless a later component needs them.
+
 ## Leave this split
 
 - Do not add a linter, a Prettier config, a CJS build, or a bundler for the packages unless asked.
