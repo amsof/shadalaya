@@ -1,0 +1,20 @@
+{
+  "name": "@shadalaya/theme",
+  "version": "0.1.0",
+  "description": "Atalaya-inspired CSS tokens and a Tailwind v4 theme for Shadalaya.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "files": ["tokens.css", "tailwind.css"],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tailwind.css": "./tailwind.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node --eval \"process.exit(0)\"",
+    "typecheck": "node --eval \"process.exit(0)\""
+  }
+}
