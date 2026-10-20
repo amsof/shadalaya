@@ -4,16 +4,16 @@ After any change to this repo, start a background subagent to update agent docs 
 
 Before you add, remove, or rewrite a module, public API, doc, or decision, read `.agents/decisions.md`. Do not reintroduce, duplicate, or undo a decision recorded there unless the user asks for that change. When they do, append a new entry that supersedes the old one. Do not delete history.
 
-pnpm workspace. The root package is private (`shadalaya`). Workspaces are `packages/*` and `apps/*`. Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/playground` is private and is not published. This is not a compatibility layer for `@therms/atalaya`.
+npm workspace. The root package is private (`shadalaya`). Workspaces are `packages/*` and `apps/*`. Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/playground` is private and is not published. This is not a compatibility layer for `@therms/atalaya`.
 
 ## Commands
 
-- `pnpm install`
-- `pnpm build` — `packages/*` only. `theme` has no compile step. `core` and `react` run `tsc`.
-- `pnpm typecheck` — `packages/*` only. Does not typecheck `apps/playground`.
-- `pnpm test` — Vitest. Includes `packages/**/*.test.ts`. Does not include `apps/playground`.
-- `pnpm dev` — the playground. Imports built packages, so run `pnpm build` first.
-- `pnpm changeset` — record a version bump. `pnpm version-packages` applies it. `pnpm release` builds, then publishes.
+- `npm install`
+- `npm run build` — `npm run build -w` for `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. Not the playground. `theme` has no compile step. `core` and `react` run `tsc`.
+- `npm run typecheck` — the same three packages. Does not typecheck `apps/playground`.
+- `npm test` — Vitest. Includes `packages/**/*.test.ts`. Does not include `apps/playground`.
+- `npm run dev` — `npm run dev -w @shadalaya/playground`. Imports built packages, so run `npm run build` first.
+- `npm run changeset` — record a version bump. `npm run version-packages` applies it. `npm run release` builds, then publishes.
 
 Run typecheck and tests before you finish a code change. Format only files you edited.
 
@@ -35,4 +35,4 @@ Read these only when the task needs them. They are not loaded every turn.
 
 ## Done
 
-A change is done when `pnpm typecheck` and `pnpm test` pass, and any new public behavior has a test under `packages/` that imports that package's source.
+A change is done when `npm run typecheck` and `npm test` pass, and any new public behavior has a test under `packages/` that imports that package's source.

@@ -23,18 +23,18 @@ packages/react
 apps/playground
 ```
 
-pnpm workspaces. TypeScript compiles each JS package with `tsc` (one file per module, no bundler). Theme ships CSS as-is.
+npm workspaces. TypeScript compiles each JS package with `tsc` (one file per module, no bundler). Theme ships CSS as-is.
 
 ## Scripts
 
 ```sh
-pnpm install
-pnpm build
-pnpm dev          # playground, after a build
-pnpm typecheck
-pnpm test
-pnpm changeset    # record a version bump
-pnpm release      # build, then publish public packages
+npm install
+npm run build
+npm run dev          # playground, after a build
+npm run typecheck
+npm test
+npm run changeset    # record a version bump
+npm run release      # build, then publish public packages
 ```
 
 Consumers import named exports and pull in theme CSS once:

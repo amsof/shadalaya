@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@shadalaya/react": "workspace:*",
-    "@shadalaya/theme": "workspace:*",
+    "@shadalaya/react": "*",
+    "@shadalaya/theme": "*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

@@ -16,9 +16,9 @@ Do not skip the sync because the change looked small. Do not have the subagent e
 
 ## D003 — 2026-10-20 — active
 
-pnpm workspaces. Published packages live under `packages/*`. The playground lives under `apps/*`. One lockfile. Internal dependencies use `workspace:*`.
+npm workspaces. Published packages live under `packages/*`. The playground lives under `apps/*`. One lockfile. Internal dependencies use `*`. npm links the local workspace. It does not support the `workspace:` protocol. Node is 22 or newer. npm is 11 or newer.
 
-Do not add Turborepo, Lerna, Nx, or a custom link script.
+Do not add pnpm, Turborepo, Lerna, Nx, or a custom link script.
 
 ## D004 — 2026-10-20 — active
 
@@ -34,6 +34,6 @@ Do not merge the packages back into one publishable bundle. Do not make `core` i
 
 ## D006 — 2026-10-20 — active
 
-Vitest is the test runner. Root `pnpm test` runs it. The include is `packages/**/*.test.ts`. The playground is not part of `pnpm test`. A change is not done until `pnpm test` passes, and new public behavior has a test.
+Vitest is the test runner. Root `npm test` runs it. The include is `packages/**/*.test.ts`. The playground is not part of `npm test`. A change is not done until `npm test` passes, and new public behavior has a test.
 
 Do not add a second runner. Do not treat the playground as the test suite.
