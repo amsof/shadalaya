@@ -32,6 +32,7 @@ pnpm install
 pnpm build
 pnpm dev          # playground, after a build
 pnpm typecheck
+pnpm test
 pnpm changeset    # record a version bump
 pnpm release      # build, then publish public packages
 ```
