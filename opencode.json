@@ -1,0 +1,3 @@
+{
+  "plugins": ["@prevalentware/opencode-goal-plugin"]
+}

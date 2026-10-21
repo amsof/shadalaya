@@ -44,10 +44,18 @@ The shadcn CLI is a generator into `@shadalaya/react` plus `@shadalaya/theme`. C
 
 Do not use `shadcn init --monorepo`. Do not add a `packages/ui` package. Do not let the playground own primitives. Do not overwrite the Atalaya Button. Do not recommend pnpm or Turborepo for this wiring.
 
-## D008 — 2026-10-20 — active
+## D008 — 2026-10-20 — active; `ui-button` internal rule superseded by D009
 
 Supersedes the convention that generated primitives are flat files in `packages/react/src/`.
 
 `@shadalaya/react` source is `src/components/`, `src/hooks/`, and `src/utils/`. `src/index.ts` stays the named barrel. Public `exports` are `"."` plus an explicit subpath per public module. Internal modules are not exported. The directory map is in `.agents/architecture.md`.
 
 Do not put generated primitives back in a flat `src/`. Do not publish a `"./*"` wildcard. D007 still holds: relative `.js` imports, and do not overwrite the Atalaya Button. `ui-button` stays internal.
+
+## D009 — 2026-10-20 — active
+
+Supersedes the D008 sentence that `ui-button` stays internal.
+
+`@shadalaya/react` exports the existing registry button from the named barrel as `UiButton` and `uiButtonVariants`. Public `Button` stays the Atalaya button. There is no `./ui-button` subpath. The playground still must not own primitives.
+
+Do not drop `UiButton` back to an internal-only module. Do not rename it to `Button`. Do not add a `./ui-button` wildcard or subpath unless a later decision says so.

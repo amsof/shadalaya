@@ -1,7 +1,7 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { Button, Dialog, Separator } from "./src/index.js"
+import { Button, Dialog, Separator, UiButton, uiButtonVariants } from "./src/index.js"
 
 describe("public components", () => {
   it("keeps the Atalaya button variants", () => {
@@ -26,5 +26,11 @@ describe("public components", () => {
 
   it("exports the registry dialog", () => {
     expect(typeof Dialog).toBe("function")
+  })
+
+  it("exports the registry button without replacing the Atalaya button", () => {
+    expect(typeof UiButton).toBe("function")
+    expect(Button).not.toBe(UiButton)
+    expect(uiButtonVariants({ size: "icon" })).toContain("size-8")
   })
 })

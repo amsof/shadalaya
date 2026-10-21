@@ -1,4 +1,5 @@
 export { Button, buttonVariants, type ButtonProps } from "./components/button.js"
+export { Button as UiButton, buttonVariants as uiButtonVariants } from "./components/ui-button.js"
 export { cn } from "./utils/cn.js"
 export { isThemeMode, themeModes, type ThemeMode } from "@shadalaya/core"
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "./components/accordion.js"

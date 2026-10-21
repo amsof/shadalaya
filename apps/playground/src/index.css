@@ -2,6 +2,29 @@
 @import "@shadalaya/theme/tailwind.css";
 @import "@shadalaya/theme/tokens.css";
 
+/* Component class names live in the package, outside this app's source scan. */
+@source "../../../packages/react/src";
+
+@theme inline {
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+}
+
+:root {
+  --chart-1: var(--main);
+  --chart-2: var(--caution);
+  --chart-3: var(--info);
+  --chart-4: var(--main-dark);
+  --chart-5: var(--neutral);
+  --signal: var(--caution);
+  --signal-foreground: var(--caution-foreground);
+}
+
 body {
   margin: 0;
   font-family: var(--font-family-sans);

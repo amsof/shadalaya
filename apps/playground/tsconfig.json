@@ -10,7 +10,8 @@
       "#components/*": ["./src/components/*"],
       "#lib/*": ["./src/lib/*"],
       "#hooks/*": ["./src/hooks/*"]
-    }
+    },
+    "types": ["vite/client"]
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src"]
 }

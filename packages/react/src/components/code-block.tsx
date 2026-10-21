@@ -110,7 +110,7 @@ function CodeBlockCopyButton({
         size={size}
         aria-label={copied ? "Copied" : "Copy"}
         className={cn(className)}
-        onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
+        onClick={(event) => {
           onClick?.(event)
           navigator.clipboard
             .writeText(value)
