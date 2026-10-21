@@ -2,14 +2,14 @@ import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 import { cn } from "../utils/cn.js"
 
-import { Button } from "./ui-button.js"
+import { Button } from "./button.js"
+import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
 } from "./input-group.js"
-import { IconPlaceholder } from "./icon.js"
 
 const Combobox = ComboboxPrimitive.Root
 
@@ -29,12 +29,7 @@ function ComboboxTrigger({
       {...props}
     >
       {children}
-      <IconPlaceholder
-        lucide="ChevronDownIcon"
-        tabler="IconChevronDown"
-        hugeicons="ArrowDown01Icon"
-        phosphor="CaretDownIcon"
-        remixicon="RiArrowDownSLine"
+      <ChevronDownIcon
         className="pointer-events-none size-4 text-muted-foreground"
       />
     </ComboboxPrimitive.Trigger>
@@ -49,12 +44,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
       className={cn(className)}
       {...props}
     >
-      <IconPlaceholder
-        lucide="XIcon"
-        tabler="IconX"
-        hugeicons="Cancel01Icon"
-        phosphor="XIcon"
-        remixicon="RiCloseLine"
+      <XIcon
         className="pointer-events-none"
       />
     </ComboboxPrimitive.Clear>
@@ -166,12 +156,7 @@ function ComboboxItem({
           <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
         }
       >
-        <IconPlaceholder
-          lucide="CheckIcon"
-          tabler="IconCheck"
-          hugeicons="Tick02Icon"
-          phosphor="CheckIcon"
-          remixicon="RiCheckLine"
+        <CheckIcon
           className="pointer-events-none"
         />
       </ComboboxPrimitive.ItemIndicator>
@@ -275,12 +260,7 @@ function ComboboxChip({
           className="-ml-1 opacity-50 hover:opacity-100"
           data-slot="combobox-chip-remove"
         >
-          <IconPlaceholder
-            lucide="XIcon"
-            tabler="IconX"
-            hugeicons="Cancel01Icon"
-            phosphor="XIcon"
-            remixicon="RiCloseLine"
+          <XIcon
             className="pointer-events-none"
           />
         </ComboboxPrimitive.ChipRemove>

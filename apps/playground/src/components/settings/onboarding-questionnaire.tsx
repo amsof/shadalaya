@@ -2,7 +2,7 @@ import * as React from "react"
 import { CircleCheckIcon } from "lucide-react"
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@shadalaya/react"
-import { UiButton as Button } from "@shadalaya/react"
+import { Button } from "@shadalaya/react"
 import {
   Card,
   CardContent,

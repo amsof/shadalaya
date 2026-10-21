@@ -1,8 +1,8 @@
 import * as React from "react"
 import { cn } from "../utils/cn.js"
 import { OTPInput, OTPInputContext } from "input-otp"
+import { MinusIcon } from "lucide-react"
 
-import { IconPlaceholder } from "./icon.js"
 
 function InputOTP({
   className,
@@ -46,10 +46,7 @@ function InputOTPSlot({
   index: number
 }) {
   const inputOTPContext = React.useContext(OTPInputContext)
-  const slots = (
-    inputOTPContext as { slots?: Array<{ char?: string; hasFakeCaret?: boolean; isActive?: boolean }> } | null
-  )?.slots
-  const { char, hasFakeCaret, isActive } = slots?.[index] ?? {}
+  const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {}
 
   return (
     <div
@@ -79,12 +76,7 @@ function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
       role="separator"
       {...props}
     >
-      <IconPlaceholder
-        lucide="MinusIcon"
-        tabler="IconMinus"
-        hugeicons="MinusSignIcon"
-        phosphor="MinusIcon"
-        remixicon="RiSubtractLine"
+      <MinusIcon
       />
     </div>
   )

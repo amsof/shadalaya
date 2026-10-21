@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { UiButton as Button } from "@shadalaya/react"
+import { Button } from "@shadalaya/react"
 import {
   Card,
   CardContent,

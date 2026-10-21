@@ -1,7 +1,7 @@
 import * as React from "react"
 import { PlusIcon } from "lucide-react"
 
-import { UiButton as Button } from "@shadalaya/react"
+import { Button } from "@shadalaya/react"
 import {
   Dialog,
   DialogClose,

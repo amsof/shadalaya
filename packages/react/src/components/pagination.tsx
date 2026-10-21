@@ -1,8 +1,8 @@
 import * as React from "react"
 import { cn } from "../utils/cn.js"
 
-import { Button } from "./ui-button.js"
-import { IconPlaceholder } from "./icon.js"
+import { Button } from "./button.js"
+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -74,12 +74,7 @@ function PaginationPrevious({
       className={cn("pl-1.5!", className)}
       {...props}
     >
-      <IconPlaceholder
-        lucide="ChevronLeftIcon"
-        tabler="IconChevronLeft"
-        hugeicons="ArrowLeft01Icon"
-        phosphor="CaretLeftIcon"
-        remixicon="RiArrowLeftSLine"
+      <ChevronLeftIcon
         data-icon="inline-start"
         className="cn-rtl-flip"
       />
@@ -101,12 +96,7 @@ function PaginationNext({
       {...props}
     >
       <span className="hidden sm:block">{text}</span>
-      <IconPlaceholder
-        lucide="ChevronRightIcon"
-        tabler="IconChevronRight"
-        hugeicons="ArrowRight01Icon"
-        phosphor="CaretRightIcon"
-        remixicon="RiArrowRightSLine"
+      <ChevronRightIcon
         data-icon="inline-end"
         className="cn-rtl-flip"
       />
@@ -128,12 +118,7 @@ function PaginationEllipsis({
       )}
       {...props}
     >
-      <IconPlaceholder
-        lucide="MoreHorizontalIcon"
-        tabler="IconDots"
-        hugeicons="MoreHorizontalCircle01Icon"
-        phosphor="DotsThreeIcon"
-        remixicon="RiMoreLine"
+      <MoreHorizontalIcon
       />
       <span className="sr-only">More pages</span>
     </span>

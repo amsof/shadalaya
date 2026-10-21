@@ -2,8 +2,8 @@ import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "../utils/cn.js"
 
-import { Button } from "./ui-button.js"
-import { IconPlaceholder } from "./icon.js"
+import { Button } from "./button.js"
+import { XIcon } from "lucide-react"
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
@@ -68,12 +68,7 @@ function DialogContent({
               />
             }
           >
-            <IconPlaceholder
-              lucide="XIcon"
-              tabler="IconX"
-              hugeicons="Cancel01Icon"
-              phosphor="XIcon"
-              remixicon="RiCloseLine"
+            <XIcon
             />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>

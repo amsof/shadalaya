@@ -16,7 +16,7 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 ## Public API
 
 - Named exports from each package's `src/index.ts`. No default-export barrel.
-- `theme` exports CSS paths only: `@shadalaya/theme/tokens.css` and `@shadalaya/theme/tailwind.css`.
+- `theme` exports CSS paths only: `@shadalaya/theme/tokens.css`, `@shadalaya/theme/tailwind.css`, and the opt-in `@shadalaya/theme/atalaya.css`.
 - `react` and `react-dom` are peer dependencies of `@shadalaya/react`, not dependencies.
 - New public behavior needs a test under `packages/`. Playground code is not a test.
 
@@ -25,8 +25,8 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 - Named exports. No `"use client"`. Where modules live is in `.agents/architecture.md`.
 - CLI aliases `#components`, `#lib`, `#hooks`, and utils `#lib/cn` are `paths` in `packages/react/tsconfig.json`. Playground-local `#components`, `#lib`, and `#hooks` are `paths` in `apps/playground/tsconfig.json`.
 - Do not add `package.json#imports` for those aliases. On npm 11.16, an out-of-date lock plus version-less nested lock entries throws `Invalid Version` during install.
-- Style generated components with standard utilities such as `data-[orientation=…]`. Do not add `shadcn/tailwind.css` to theme.
-- Do not add the `cn` or `shadcn` npm packages unless a later component needs them.
+- `@shadalaya/theme` imports `shadcn/tailwind.css` from `tailwind.css` and depends on the `shadcn` package. Do not copy only the data variants and leave the base layer behind.
+- Do not add the `cn` npm package. `cn` stays the local helper. The `shadcn` package is a theme dependency, not a React dependency.
 
 ## Leave this split
 

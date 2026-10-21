@@ -1,4 +1,4 @@
-import { UiButton as Button } from "@shadalaya/react"
+import { Button } from "@shadalaya/react"
 import { Progress, ProgressLabel, ProgressValue } from "@shadalaya/react"
 import { Separator } from "@shadalaya/react"
 import {

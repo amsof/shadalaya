@@ -12,7 +12,7 @@ import { ThroughputChart } from "#components/overview/throughput-chart"
 import { VesselCarousel } from "#components/overview/vessel-carousel"
 import { PageHeader } from "#components/page-header"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@shadalaya/react"
-import { UiButton as Button } from "@shadalaya/react"
+import { Button } from "@shadalaya/react"
 
 export function OverviewPage() {
   return (

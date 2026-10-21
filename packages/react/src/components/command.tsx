@@ -9,11 +9,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./dialog.js"
+import { CheckIcon, SearchIcon } from "lucide-react"
 import {
   InputGroup,
   InputGroupAddon,
 } from "./input-group.js"
-import { IconPlaceholder } from "./icon.js"
 
 function Command({
   className,
@@ -80,12 +80,7 @@ function CommandInput({
           {...props}
         />
         <InputGroupAddon>
-          <IconPlaceholder
-            lucide="SearchIcon"
-            tabler="IconSearch"
-            hugeicons="SearchIcon"
-            phosphor="MagnifyingGlassIcon"
-            remixicon="RiSearchLine"
+          <SearchIcon
             className="size-4 shrink-0 opacity-50"
           />
         </InputGroupAddon>
@@ -167,12 +162,7 @@ function CommandItem({
       {...props}
     >
       {children}
-      <IconPlaceholder
-        lucide="CheckIcon"
-        tabler="IconCheck"
-        hugeicons="Tick02Icon"
-        phosphor="CheckIcon"
-        remixicon="RiCheckLine"
+      <CheckIcon
         className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100"
       />
     </CommandPrimitive.Item>

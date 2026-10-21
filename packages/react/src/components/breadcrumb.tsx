@@ -2,8 +2,8 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cn } from "../utils/cn.js"
+import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
-import { IconPlaceholder } from "./icon.js"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -86,12 +86,7 @@ function BreadcrumbSeparator({
       {...props}
     >
       {children ?? (
-        <IconPlaceholder
-          lucide="ChevronRightIcon"
-          tabler="IconChevronRight"
-          hugeicons="ArrowRight01Icon"
-          phosphor="CaretRightIcon"
-          remixicon="RiArrowRightSLine"
+        <ChevronRightIcon
           className="cn-rtl-flip"
         />
       )}
@@ -114,12 +109,7 @@ function BreadcrumbEllipsis({
       )}
       {...props}
     >
-      <IconPlaceholder
-        lucide="MoreHorizontalIcon"
-        tabler="IconDots"
-        hugeicons="MoreHorizontalCircle01Icon"
-        phosphor="DotsThreeIcon"
-        remixicon="RiMoreLine"
+      <MoreHorizontalIcon
       />
       <span className="sr-only">More</span>
     </span>

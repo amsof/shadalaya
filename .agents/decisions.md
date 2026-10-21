@@ -59,3 +59,27 @@ Supersedes the D008 sentence that `ui-button` stays internal.
 `@shadalaya/react` exports the existing registry button from the named barrel as `UiButton` and `uiButtonVariants`. Public `Button` stays the Atalaya button. There is no `./ui-button` subpath. The playground still must not own primitives.
 
 Do not drop `UiButton` back to an internal-only module. Do not rename it to `Button`. Do not add a `./ui-button` wildcard or subpath unless a later decision says so.
+
+## D010 — 2026-10-20 — active
+
+Supersedes D007's "do not overwrite the Atalaya Button", D008's leftover sentence that `ui-button` stays internal, D009's `UiButton` / `uiButtonVariants` export and the rule that public `Button` stays the Atalaya button, and the architecture and conventions sentences that said theme must not own the registry palette and must not import `shadcn/tailwind.css`.
+
+`@shadalaya/theme` is the stock shadcn base-nova neutral theme (`cssVariables: true`). `@shadalaya/react` components are the current base-nova registry source. Public `Button` is that registry button. There is no Atalaya button and no `UiButton`. Later look-and-feel changes are manual edits to a copied registry file, not a second component.
+
+Still in force: no `packages/ui`, no `shadcn init --monorepo`, the playground does not own primitives, no CJS build, no package bundler, no `"./*"` wildcard, relative `.js` imports, no `CLAUDE.md`.
+
+Do not restore Atalaya tokens, an Atalaya Button, or a dual button export.
+
+## D011 — 2026-10-20 — active
+
+Supersedes the D010 sentence that forbids restoring Atalaya tokens, only for an opt-in file. `tokens.css` stays the stock base-nova neutral theme.
+
+`@shadalaya/theme/atalaya.css` overrides shadcn semantic color variables with Atalaya hex values from `colors-light.css` and `colors-dark.css`. It is not imported by `tokens.css`, `tailwind.css`, or the playground. Atalaya names that shadcn does not use stay in a comment, prefixed `--atly-`. No Atalaya utilities, radius scale, or `@theme` block.
+
+Do not put those overrides back into `tokens.css`. Do not uncomment the `--atly-` block. Do not add a second button.
+
+## D012 — 2026-10-20 — active
+
+Supersedes only the D011 sentence that `@shadalaya/theme/atalaya.css` is not imported by the playground. The rest of D011 stays in force, including the stock `tokens.css` rule and "do not uncomment `--atly-`".
+
+`apps/playground/src/index.css` imports `@shadalaya/theme/atalaya.css` after `tokens.css`, so the playground demo uses the Atalaya semantic-color override and is not the stock palette. `tokens.css` and `tailwind.css` still do not import it. That import is the demo, not the published default.

@@ -2,7 +2,7 @@ import * as React from "react"
 import { ChevronDownIcon, LaptopIcon, ShieldCheckIcon, SmartphoneIcon } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@shadalaya/react"
-import { UiButton as Button } from "@shadalaya/react"
+import { Button } from "@shadalaya/react"
 import {
   Card,
   CardContent,

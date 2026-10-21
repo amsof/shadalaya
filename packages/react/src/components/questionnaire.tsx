@@ -2,8 +2,8 @@ import * as React from "react"
 import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire"
 import { cn } from "../utils/cn.js"
 
-import { buttonVariants, type Button } from "./ui-button.js"
-import { IconPlaceholder } from "./icon.js"
+import { buttonVariants, type Button } from "./button.js"
+import { CheckIcon } from "lucide-react"
 
 function Questionnaire({
   className,
@@ -123,14 +123,9 @@ function QuestionnaireChoice({
           data-slot="questionnaire-choice-indicator-dot"
           className="hidden size-2 rounded-full bg-primary-foreground group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
         />
-        <IconPlaceholder
+        <CheckIcon
           data-slot="questionnaire-choice-indicator-check"
           className="hidden size-3.5 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
-          lucide="CheckIcon"
-          tabler="IconCheck"
-          hugeicons="Tick02Icon"
-          phosphor="CheckIcon"
-          remixicon="RiCheckLine"
         />
       </span>
       <QuestionnairePrimitive.ChoiceLabel

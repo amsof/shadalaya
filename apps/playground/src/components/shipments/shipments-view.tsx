@@ -26,7 +26,7 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
 } from "@shadalaya/react"
-import { UiButton as Button } from "@shadalaya/react"
+import { Button } from "@shadalaya/react"
 import { ButtonGroup } from "@shadalaya/react"
 import { Card, CardContent, CardFooter } from "@shadalaya/react"
 import { Checkbox } from "@shadalaya/react"

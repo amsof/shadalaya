@@ -1,8 +1,8 @@
 # shadalaya
 
-UI packages for new American Software Solutions frontends. The look follows [Atalaya](https://www.npmjs.com/package/@therms/atalaya). The components follow [shadcn/ui](https://ui.shadcn.com/) composition instead of a single bundled library.
+UI packages for new American Software Solutions frontends. The theme and components are a stock [shadcn/ui](https://ui.shadcn.com/) base-nova install with `baseColor: "neutral"` and `cssVariables: true`.
 
-This is not a compatibility layer for `@therms/atalaya`. Existing apps stay on Atalaya. New apps adopt these packages on purpose.
+This is not a compatibility layer for `@therms/atalaya`. Existing apps stay on Atalaya. New apps adopt these packages on purpose. Later look-and-feel changes are manual edits to a copied registry file, not a second component.
 
 ## Packages
 
@@ -46,6 +46,8 @@ import { Button } from "@shadalaya/react"
 ```
 
 Dark mode is the `dark` class or `data-theme="dark"` on an ancestor.
+
+`@shadalaya/theme/atalaya.css` is an optional import after `tokens.css`. It overrides shadcn semantic colors with the Atalaya palette. It is not the default theme, and it does not restore Atalaya class names.
 
 ## Publishing
 

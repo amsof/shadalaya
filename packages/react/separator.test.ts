@@ -1,16 +1,17 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { Button, Dialog, Separator, UiButton, uiButtonVariants } from "./src/index.js"
+import { Button, Dialog, Separator, buttonVariants } from "./src/index.js"
 
 describe("public components", () => {
-  it("keeps the Atalaya button variants", () => {
+  it("renders the registry button", () => {
     const html = renderToStaticMarkup(
-      createElement(Button, { variant: "critical" }, "critical"),
+      createElement(Button, { variant: "destructive" }, "destructive"),
     )
 
     expect(html).toContain("bg-destructive")
-    expect(html).toContain("critical")
+    expect(html).toContain("destructive")
+    expect(buttonVariants({ size: "icon" })).toContain("size-8")
   })
 
   it("renders a horizontal separator and keeps a caller class", () => {
@@ -28,9 +29,4 @@ describe("public components", () => {
     expect(typeof Dialog).toBe("function")
   })
 
-  it("exports the registry button without replacing the Atalaya button", () => {
-    expect(typeof UiButton).toBe("function")
-    expect(Button).not.toBe(UiButton)
-    expect(uiButtonVariants({ size: "icon" })).toContain("size-8")
-  })
 })

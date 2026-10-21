@@ -2,8 +2,8 @@ import * as React from "react"
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 import { cn } from "../utils/cn.js"
 
-import { Button } from "./ui-button.js"
-import { IconPlaceholder } from "./icon.js"
+import { Button } from "./button.js"
+import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon, XIcon } from "lucide-react"
 
 const toast = ToastPrimitive.createToastManager()
 
@@ -124,12 +124,7 @@ function ToastClose({
       {...props}
     >
       {children ?? (
-        <IconPlaceholder
-          lucide="XIcon"
-          tabler="IconX"
-          hugeicons="Cancel01Icon"
-          phosphor="XIcon"
-          remixicon="RiCloseLine"
+        <XIcon
           aria-hidden="true"
         />
       )}
@@ -142,12 +137,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
 
   if (type === "success") {
     icon = (
-      <IconPlaceholder
-        lucide="CircleCheckIcon"
-        tabler="IconCircleCheck"
-        hugeicons="CheckmarkCircle02Icon"
-        phosphor="CheckCircleIcon"
-        remixicon="RiCheckboxCircleLine"
+      <CircleCheckIcon
         aria-hidden="true"
       />
     )
@@ -155,12 +145,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
 
   if (type === "info") {
     icon = (
-      <IconPlaceholder
-        lucide="InfoIcon"
-        tabler="IconInfoCircle"
-        hugeicons="InformationCircleIcon"
-        phosphor="InfoIcon"
-        remixicon="RiInformationLine"
+      <InfoIcon
         aria-hidden="true"
       />
     )
@@ -168,12 +153,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
 
   if (type === "warning") {
     icon = (
-      <IconPlaceholder
-        lucide="TriangleAlertIcon"
-        tabler="IconAlertTriangle"
-        hugeicons="Alert02Icon"
-        phosphor="WarningIcon"
-        remixicon="RiErrorWarningLine"
+      <TriangleAlertIcon
         aria-hidden="true"
       />
     )
@@ -181,12 +161,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
 
   if (type === "error") {
     icon = (
-      <IconPlaceholder
-        lucide="OctagonXIcon"
-        tabler="IconAlertOctagon"
-        hugeicons="MultiplicationSignCircleIcon"
-        phosphor="XCircleIcon"
-        remixicon="RiCloseCircleLine"
+      <OctagonXIcon
         className="text-destructive"
         aria-hidden="true"
       />
@@ -195,12 +170,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
 
   if (type === "loading") {
     icon = (
-      <IconPlaceholder
-        lucide="Loader2Icon"
-        tabler="IconLoader"
-        hugeicons="Loading03Icon"
-        phosphor="SpinnerIcon"
-        remixicon="RiLoaderLine"
+      <Loader2Icon
         className="animate-spin"
         aria-hidden="true"
       />

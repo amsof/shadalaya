@@ -2,7 +2,7 @@ import * as React from "react"
 import { format } from "date-fns"
 import { CalendarIcon, PlusIcon } from "lucide-react"
 
-import { UiButton as Button } from "@shadalaya/react"
+import { Button } from "@shadalaya/react"
 import { Calendar } from "@shadalaya/react"
 import {
   Drawer,

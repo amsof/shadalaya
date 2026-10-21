@@ -1,0 +1,158 @@
+/*
+  Opt-in Atalaya color override. Import after tokens.css.
+  Live declarations are shadcn semantic color variables only.
+  Values are from atalaya/public/colors-light.css and colors-dark.css.
+  Charts, radius, and @theme maps stay in tokens.css.
+*/
+
+:root {
+  --background: #fff;
+  --foreground: #00111af2;
+  --card: #f0f2f2;
+  --card-foreground: #00111af2;
+  --popover: #fff;
+  --popover-foreground: #00111af2;
+  --primary: #0c4494;
+  --primary-foreground: #fff;
+  --secondary: #e8ebed;
+  --secondary-foreground: #00111af2;
+  --muted: #e8ebed;
+  --muted-foreground: #00111a96;
+  --accent: #1963af94;
+  --accent-foreground: #042959;
+  --destructive: #cc3818;
+  --border: #d4dadd;
+  --input: #b9c2c4;
+  --ring: #0c4494;
+  --sidebar: #f0f2f2;
+  --sidebar-foreground: #00111af2;
+  --sidebar-primary: #0c4494;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #e8ebed;
+  --sidebar-accent-foreground: #00111af2;
+  --sidebar-border: #d4dadd;
+  --sidebar-ring: #0c4494;
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #05050a;
+  --foreground: #fffffff2;
+  --card: #0e0e0f;
+  --card-foreground: #fffffff2;
+  --popover: #1c1c1f;
+  --popover-foreground: #fffffff2;
+  --primary: #2f74e6;
+  --primary-foreground: #fffffff2;
+  --secondary: #121214;
+  --secondary-foreground: #fffffff2;
+  --muted: #121214;
+  --muted-foreground: #ffffff73;
+  --accent: #2f74e629;
+  --accent-foreground: #fffffff2;
+  --destructive: #bd3c28;
+  --border: #28282a;
+  --input: #3f3f47;
+  --ring: #2f74e6;
+  --sidebar: #0e0e0f;
+  --sidebar-foreground: #fffffff2;
+  --sidebar-primary: #2f74e6;
+  --sidebar-primary-foreground: #fffffff2;
+  --sidebar-accent: #121214;
+  --sidebar-accent-foreground: #fffffff2;
+  --sidebar-border: #28282a;
+  --sidebar-ring: #2f74e6;
+}
+
+/*
+  Atalaya color variables shadcn does not use under these names.
+  Commented so they are not applied. Prefix is atly- plus the Atalaya name.
+
+  :root
+  --atly-color-background: #fff;
+  --atly-color-border: #d4dadd;
+  --atly-color-surface-subtle: #f0f2f2;
+  --atly-color-surface: #e8ebed;
+  --atly-color-surface-strong: #dee1e3;
+  --atly-color-text-subtle: #00111a96;
+  --atly-color-text: #00111abf;
+  --atly-color-text-strong: #00111af2;
+  --atly-color-text-semantic: #fff;
+  --atly-color-main-dark: #042959;
+  --atly-color-main: #0c4494;
+  --atly-color-main-light: #335ea2;
+  --atly-color-main-faded: #1963af94;
+  --atly-color-neutral-dark: #4c5a5d;
+  --atly-color-neutral: #647477;
+  --atly-color-neutral-light: #7e8e92;
+  --atly-color-neutral-faded: #64747766;
+  --atly-color-positive-dark: #196645;
+  --atly-color-positive: #178255;
+  --atly-color-positive-light: #23a36c;
+  --atly-color-positive-faded: #17825566;
+  --atly-color-caution-dark: #c7a338;
+  --atly-color-caution: #ecc652;
+  --atly-color-caution-light: #f7d777;
+  --atly-color-caution-faded: #edc75380;
+  --atly-color-critical-dark: #b83314;
+  --atly-color-critical: #cc3818;
+  --atly-color-critical-light: #e5532f;
+  --atly-color-critical-faded: #cc381866;
+  --atly-color-info-dark: #0f5e7d;
+  --atly-color-info: #1f7da3;
+  --atly-color-info-light: #3e9ac0;
+  --atly-color-info-faded: #1f7da366;
+  --atly-color-scrollbar-track: #d4d9d9;
+  --atly-color-scrollbar-thumb: #afb3b3;
+  --atly-color-scrollbar-thumb-highlight: #bbbfbf;
+  --atly-color-input-background: #ccd5d7;
+  --atly-color-input-border: #b9c2c4;
+  --atly-color-input-background-disabled: #c9cacf;
+
+  .dark, [data-theme="dark"]
+  --atly-color-background: #05050a;
+  --atly-color-border: #28282a;
+  --atly-color-surface-subtle: #0e0e0f;
+  --atly-color-surface: #121214;
+  --atly-color-surface-strong: #1c1c1f;
+  --atly-color-text-subtle: #ffffff73;
+  --atly-color-text: #ffffffb3;
+  --atly-color-text-strong: #fffffff2;
+  --atly-color-text-semantic: #fffffff2;
+  --atly-color-main-dark: #1c4f9e;
+  --atly-color-main: #2f74e6;
+  --atly-color-main-light: #5b94f0;
+  --atly-color-main-faded: #2f74e629;
+  --atly-color-neutral-dark: #393f46;
+  --atly-color-neutral: #787e87;
+  --atly-color-neutral-light: #94989e;
+  --atly-color-neutral-faded: #787e8780;
+  --atly-color-positive-dark: #0d5938;
+  --atly-color-positive: #1f9361;
+  --atly-color-positive-light: #2dd28a;
+  --atly-color-positive-faded: #1f93614d;
+  --atly-color-caution-dark: #936110;
+  --atly-color-caution: #f6b955;
+  --atly-color-caution-light: #ffd38c;
+  --atly-color-caution-faded: #f6b9554d;
+  --atly-color-critical-dark: #451008;
+  --atly-color-critical: #bd3c28;
+  --atly-color-critical-light: #e5614c;
+  --atly-color-critical-faded: #bd3c284d;
+  --atly-color-info-dark: #084545;
+  --atly-color-info: #249da8;
+  --atly-color-info-light: #4ce5e5;
+  --atly-color-info-faded: #249da84d;
+  --atly-color-scrollbar-track: #2e3133;
+  --atly-color-scrollbar-thumb: #5b6166;
+  --atly-color-scrollbar-thumb-highlight: #666d73;
+  --atly-color-input-background: #141417;
+  --atly-color-input-border: #3f3f47;
+  --atly-color-input-background-disabled: #0d0d0f;
+  --atly-color-overlay: #0c1114bf;
+
+  Brand colors are not light/dark theme tokens.
+  --atly-color-brand-accent: #720505;
+  --atly-color-brand-primary: #02369d;
+  --atly-color-brand-secondary: #3d4b79;
+*/

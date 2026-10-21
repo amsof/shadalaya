@@ -11,7 +11,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@shadalaya/react"
-import { UiButton as Button } from "@shadalaya/react"
+import { Button } from "@shadalaya/react"
 import {
   Item,
   ItemContent,

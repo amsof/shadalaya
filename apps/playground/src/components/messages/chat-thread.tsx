@@ -21,7 +21,7 @@ import {
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@shadalaya/react"
 import { Badge } from "@shadalaya/react"
 import { Bubble, BubbleContent, BubbleReactions } from "@shadalaya/react"
-import { UiButton as Button } from "@shadalaya/react"
+import { Button } from "@shadalaya/react"
 import {
   InputGroup,
   InputGroupAddon,

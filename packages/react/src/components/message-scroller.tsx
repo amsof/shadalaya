@@ -7,8 +7,8 @@ import {
 } from "@shadcn/react/message-scroller"
 import { cn } from "../utils/cn.js"
 
-import { Button } from "./ui-button.js"
-import { IconPlaceholder } from "./icon.js"
+import { Button } from "./button.js"
+import { ArrowDownIcon } from "lucide-react"
 
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>
@@ -105,12 +105,7 @@ function MessageScrollerButton({
     >
       {children ?? (
         <>
-          <IconPlaceholder
-            lucide="ArrowDownIcon"
-            tabler="IconArrowDown"
-            hugeicons="ArrowDown02Icon"
-            phosphor="ArrowDownIcon"
-            remixicon="RiArrowDownLine"
+          <ArrowDownIcon
           />
           <span className="sr-only">
             {direction === "end" ? "Scroll to end" : "Scroll to start"}

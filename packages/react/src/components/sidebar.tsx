@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../utils/cn.js"
 
 import { useIsMobile } from "../hooks/use-mobile.js"
-import { Button } from "./ui-button.js"
+import { Button } from "./button.js"
 import { Input } from "./input.js"
 import { Separator } from "./separator.js"
 import {
@@ -16,12 +16,12 @@ import {
   SheetTitle,
 } from "./sheet.js"
 import { Skeleton } from "./skeleton.js"
+import { PanelLeftIcon } from "lucide-react"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "./tooltip.js"
-import { IconPlaceholder } from "./icon.js"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -269,12 +269,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <IconPlaceholder
-        lucide="PanelLeftIcon"
-        tabler="IconLayoutSidebar"
-        hugeicons="SidebarLeftIcon"
-        phosphor="SidebarIcon"
-        remixicon="RiSideBarLine"
+      <PanelLeftIcon
         className="cn-rtl-flip"
       />
       <span className="sr-only">Toggle Sidebar</span>
