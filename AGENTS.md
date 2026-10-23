@@ -10,7 +10,7 @@ npm workspace. The root package is private (`shadalaya`). Workspaces are `packag
 
 - `npm install`
 - `npm run build` — `npm run build -w` for `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. Not the playground. `theme` has no compile step. `core` and `react` run `tsc`.
-- `npm run typecheck` — the same three packages. Does not typecheck `apps/playground`.
+- `npm run typecheck` — builds `@shadalaya/core` first, then typechecks theme, core, and react. React resolves core types from `dist`, which is gitignored. Does not typecheck `apps/playground`.
 - `npm test` — Vitest. Includes `packages/**/*.test.ts`. Does not include `apps/playground`.
 - `npm run dev` — `npm run dev -w @shadalaya/playground`. Imports built packages, so run `npm run build` first.
 - `npm run changeset` — record a version bump. `npm run version-packages` applies it locally. Publish is the manual Bitbucket step on `main` (`npm run release`). See the Publishing section in the root README. D013 holds that.

@@ -89,3 +89,9 @@ Supersedes only the D011 sentence that `@shadalaya/theme/atalaya.css` is not imp
 `main` is the only release branch. Bitbucket (`bitbucket-pipelines.yml`, image `node:22`) is the only CI. The default pipeline and every pull request run `npm ci`, `npm run typecheck`, `npm test`, and `npm run build`. They do not publish. After verify on `main`, a manual **Publish to npm** step runs only when `BITBUCKET_BRANCH` is `main` and the secured repo variable `NPM_TOKEN` is set. It runs `npm ci`, sets the npm auth token, then `npm run release`. CI does not run `changeset version` or `version-packages`, and it does not push version commits or git tags. A person bumps versions locally and merges that commit to `main`, then starts the manual step. The procedure stays in the root README Publishing section and `.changeset/README.md`.
 
 Do not publish from any branch other than `main`, from tags, or from a custom pipeline. Do not auto-version in CI. Do not add a second CI system.
+
+## D014 — 2026-10-23 — active
+
+Root `npm run typecheck` builds `@shadalaya/core` before it typechecks `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/react` imports `@shadalaya/core`, and core exports types from `./dist/index.d.ts`. `dist` is gitignored, so a clean checkout has no declarations until that build. D013 still holds: Bitbucket stays the only CI and still runs `npm run typecheck`.
+
+Do not typecheck react against core before core's `dist` exists. Do not commit `dist` so CI can skip the build.
