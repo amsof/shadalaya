@@ -83,3 +83,9 @@ Do not put those overrides back into `tokens.css`. Do not uncomment the `--atly-
 Supersedes only the D011 sentence that `@shadalaya/theme/atalaya.css` is not imported by the playground. The rest of D011 stays in force, including the stock `tokens.css` rule and "do not uncomment `--atly-`".
 
 `apps/playground/src/index.css` imports `@shadalaya/theme/atalaya.css` after `tokens.css`, so the playground demo uses the Atalaya semantic-color override and is not the stock palette. `tokens.css` and `tailwind.css` still do not import it. That import is the demo, not the published default.
+
+## D013 — 2026-10-23 — active
+
+`main` is the only release branch. Bitbucket (`bitbucket-pipelines.yml`, image `node:22`) is the only CI. The default pipeline and every pull request run `npm ci`, `npm run typecheck`, `npm test`, and `npm run build`. They do not publish. After verify on `main`, a manual **Publish to npm** step runs only when `BITBUCKET_BRANCH` is `main` and the secured repo variable `NPM_TOKEN` is set. It runs `npm ci`, sets the npm auth token, then `npm run release`. CI does not run `changeset version` or `version-packages`, and it does not push version commits or git tags. A person bumps versions locally and merges that commit to `main`, then starts the manual step. The procedure stays in the root README Publishing section and `.changeset/README.md`.
+
+Do not publish from any branch other than `main`, from tags, or from a custom pipeline. Do not auto-version in CI. Do not add a second CI system.

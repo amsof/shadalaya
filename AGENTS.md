@@ -13,7 +13,7 @@ npm workspace. The root package is private (`shadalaya`). Workspaces are `packag
 - `npm run typecheck` — the same three packages. Does not typecheck `apps/playground`.
 - `npm test` — Vitest. Includes `packages/**/*.test.ts`. Does not include `apps/playground`.
 - `npm run dev` — `npm run dev -w @shadalaya/playground`. Imports built packages, so run `npm run build` first.
-- `npm run changeset` — record a version bump. `npm run version-packages` applies it. `npm run release` builds, then publishes.
+- `npm run changeset` — record a version bump. `npm run version-packages` applies it locally. Publish is the manual Bitbucket step on `main` (`npm run release`). See the Publishing section in the root README. D013 holds that.
 
 Run typecheck and tests before you finish a code change. Format only files you edited.
 
