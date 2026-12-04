@@ -4,5 +4,5 @@
     "noEmit": true,
     "rootDir": "."
   },
-  "include": ["src", "separator.test.ts", "pending-and-touch.test.ts"]
+  "include": ["src", "separator.test.ts", "pending-and-touch.test.ts", "layering.test.ts"]
 }

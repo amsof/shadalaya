@@ -121,3 +121,9 @@ Supersedes only the D003 sentence "Internal dependencies use `*`", for published
 `@shadalaya/react` depends on `@shadalaya/core` with a caret range on core's major, now `^1.0.0`. With `*`, a fresh install of react 1.x could pull a future core 2.x and break. A core major therefore needs a react release that widens the range. npm workspaces still link the local core, because its version satisfies the range.
 
 Do not put `*` back on a published internal dependency. Do not release a core major without a react release that accepts it. Do not add the `workspace:` protocol or a link script to keep linking.
+
+## D019 — 2026-12-04 — active
+
+The toast layer is `z-60`, one step above the `z-50` modal and popup layer. `ToastViewport` in `packages/react/src/components/toast.tsx` sets it. Dialog, Sheet, AlertDialog, and Drawer overlays and popups are `fixed z-50`. The Toaster's portal mounts once at app start. A modal's portal mounts on open, so it lands later in `body`, and at an equal z-index the later node paints on top. Toasts and their Close and action buttons were hidden under an open modal. Each toast's `z-[calc(1000-var(--toast-index))]` only orders toasts inside the viewport's stacking context, so it does not help. Toasts now also paint above popovers, menus, and tooltips, which are also `z-50`. That is intended. The `Sonner` export is untouched because sonner sets its own z-index. This is a manual edit to a copied registry file (D010). `packages/react/layering.test.ts` covers it.
+
+Do not put `ToastViewport` back to `z-50`. Do not fix toast layering by re-appending the toast portal after a modal opens, which depends on mount order. Do not drop this edit when regenerating `toast.tsx` with the shadcn CLI.
