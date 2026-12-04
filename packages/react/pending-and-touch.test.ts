@@ -76,7 +76,17 @@ describe("touch sizes", () => {
     expect(touch).toContain("data-[size=touch]:h-11")
     expect(touch).not.toMatch(/\ssize="/)
     expect(plain).toContain('data-size="default"')
-    expect(plain).toContain("data-[size=default]:h-8")
+    expect(plain).toMatch(/[" ]h-8[" ]/)
+  })
+
+  it("lets a caller's height replace the input's default", () => {
+    const html = renderToStaticMarkup(
+      createElement(Input, { className: "h-10" }),
+    )
+
+    expect(html).toMatch(/[" ]h-10[" ]/)
+    // No h-8 in any form: a variant like data-[size=default]:h-8 would beat h-10.
+    expect(html).not.toContain("h-8")
   })
 
   it("makes a select trigger 44px", () => {
