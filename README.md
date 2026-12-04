@@ -53,6 +53,6 @@ Dark mode is the `dark` class or `data-theme="dark"` on an ancestor.
 
 The `@shadalaya` org must exist on npm and the publisher must be a member. Packages set `publishConfig.access` to `public`. There is no CJS build, no patch-package, and no custom release script beyond Changesets.
 
-Versions stay independent per package. While these packages are `0.x`, a Changesets `major` bump publishes `1.0.0`. Use `minor` for breaking changes and `patch` for fixes until a `1.0.0` is intentional.
+Versions stay independent per package. From `1.0.0` they follow semver: `major` for a breaking change, `minor` for new behavior, and `patch` for fixes. `@shadalaya/react` depends on `@shadalaya/core` with a caret range on core's major, so a core major also needs a react release that widens that range.
 
 `main` is the only release branch (`baseBranch` in `.changeset/config.json`). Pull requests and other branches run verify only. A person bumps versions locally with `npm run version-packages`, commits that, and merges to `main`. Bitbucket then runs verify, and a manual **Publish to npm** step runs `npm run release`. That step refuses any branch other than `main`. It needs a secured repository variable named `NPM_TOKEN`. The pipeline does not push version commits or git tags.

@@ -26,6 +26,7 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 - CLI aliases `#components`, `#lib`, `#hooks`, and utils `#lib/cn` are `paths` in `packages/react/tsconfig.json`. Playground-local `#components`, `#lib`, and `#hooks` are `paths` in `apps/playground/tsconfig.json`.
 - Do not add `package.json#imports` for those aliases. On npm 11.16, an out-of-date lock plus version-less nested lock entries throws `Invalid Version` during install.
 - `@shadalaya/theme` imports `shadcn/tailwind.css` from `tailwind.css` and depends on the `shadcn` package. Do not copy only the data variants and leave the base layer behind.
+- `Button` has a `pending` prop, so the vendored shadcn skill's "Button has no `isPending`" rule does not apply here. Use `pending`, not `Spinner` plus `disabled` (D016). For a 44px control use `size="touch"` (D015).
 - Do not add the `cn` npm package. `cn` stays the local helper. The `shadcn` package is a theme dependency, not a React dependency.
 
 ## Leave this split

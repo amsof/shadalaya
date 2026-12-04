@@ -95,3 +95,15 @@ Do not publish from any branch other than `main`, from tags, or from a custom pi
 Root `npm run typecheck` builds `@shadalaya/core` before it typechecks `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/react` imports `@shadalaya/core`, and core exports types from `./dist/index.d.ts`. `dist` is gitignored, so a clean checkout has no declarations until that build. D013 still holds: Bitbucket stays the only CI and still runs `npm run typecheck`.
 
 Do not typecheck react against core before core's `dist` exists. Do not commit `dist` so CI can skip the build.
+
+## D015 — 2026-12-03 — active
+
+`touch` is the 44px size, and it means 44px on every component that has it: `Button` `size="touch"` (`h-11`) and `size="icon-touch"` (`size-11`), `Input` `size="touch"`, and `SelectTrigger` `size="touch"`. The name says what the size is for, a touch target. It is not `lg` because Button's registry `lg` is 36px (`h-9`) and stays that way, so an `lg` that meant 44px on Input or Select would disagree with Button. `Input`'s `size` prop replaces the native `size` attribute. `InputGroupInput` omits `size`, and `InputGroup` has no touch size and stays `h-8`. These are manual edits to copied registry files (D010) in `button.tsx`, `input.tsx`, `input-group.tsx`, and `select.tsx`.
+
+Do not rename `touch` to `lg` or `xl`. Do not give it a different height on one component. Do not change Button `lg` to 44px. Do not restore the native `size` attribute on `Input`. Do not drop these edits when regenerating those files with the shadcn CLI.
+
+## D016 — 2026-12-03 — active
+
+`Button` takes `pending`. A pending button ignores presses but keeps focus: it sets Base UI `focusableWhenDisabled`, so it renders `aria-disabled`, not `disabled`, and stays in the tab order while its action runs. It also sets `aria-busy` and `data-pending`. `pending` wins over `disabled`. A plain `disabled` button is still natively disabled. Any `aria-disabled` button fades and ignores the pointer like a `disabled` one. The spinner is a `Loader2Icon` with `aria-hidden` and `data-icon="inline-start"`, not the `Spinner` component, because `Spinner` has `role="status"` and `aria-label="Loading"`, which would join the button's accessible name. In this repo this replaces the vendored shadcn skill's rule that Button has no pending prop.
+
+Do not swap the icon for `Spinner` or give it a role or label. Do not render a pending button with native `disabled`, which drops focus mid-action. Do not let `disabled` win over `pending`.
