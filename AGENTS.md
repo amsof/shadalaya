@@ -6,6 +6,8 @@ Before you add, remove, or rewrite a module, public API, doc, or decision, read 
 
 npm workspace. The root package is private (`shadalaya`). Workspaces are `packages/*` and `apps/*`. Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/playground` is private and is not published. This is not a compatibility layer for `@therms/atalaya`.
 
+**Remember**: Code quality is not negotiable. Clear, maintainable code enables rapid development and confident refactoring.
+
 ## Commands
 
 - `npm install`
