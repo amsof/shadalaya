@@ -15,7 +15,6 @@ definitions:
           - npm run build
     - step: &publish
         name: Publish to npm
-        trigger: manual
         caches:
           - npm
         script:
