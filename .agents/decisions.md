@@ -104,6 +104,20 @@ Do not rename `touch` to `lg` or `xl`. Do not give it a different height on one 
 
 ## D016 — 2026-12-03 — active
 
-`Button` takes `pending`. A pending button ignores presses but keeps focus: it sets Base UI `focusableWhenDisabled`, so it renders `aria-disabled`, not `disabled`, and stays in the tab order while its action runs. It also sets `aria-busy` and `data-pending`. `pending` wins over `disabled`. A plain `disabled` button is still natively disabled. Any `aria-disabled` button fades and ignores the pointer like a `disabled` one. The spinner is a `Loader2Icon` with `aria-hidden` and `data-icon="inline-start"`, not the `Spinner` component, because `Spinner` has `role="status"` and `aria-label="Loading"`, which would join the button's accessible name. In this repo this replaces the vendored shadcn skill's rule that Button has no pending prop.
+`Button` takes `pending`. A pending button ignores presses but keeps focus: it sets Base UI `focusableWhenDisabled`, so it renders `aria-disabled`, not `disabled`, and stays in the tab order while its action runs. It also sets `aria-busy` and `data-pending`. `pending` wins over `disabled`. A plain `disabled` button is still natively disabled. Any `aria-disabled` button fades like a `disabled` one (`aria-disabled:opacity-50`) but keeps pointer events, so a hover tooltip on a focusable disabled button still works. Base UI already blocks its presses. The spinner is a `Loader2Icon` with `data-slot="button-spinner"`, `aria-hidden`, and `data-icon="inline-start"`, not the `Spinner` component, because `Spinner` has `role="status"` and `aria-label="Loading"`, which would join the button's accessible name. While pending, the spinner replaces the button's other direct `svg` children, such as a leading icon or an icon button's icon. A trailing `data-icon="inline-end"` icon stays. The base class `data-pending:[&>svg:not([data-slot=button-spinner]):not([data-icon=inline-end])]:hidden` does this. In this repo this replaces the vendored shadcn skill's rule that Button has no pending prop.
 
-Do not swap the icon for `Spinner` or give it a role or label. Do not render a pending button with native `disabled`, which drops focus mid-action. Do not let `disabled` win over `pending`.
+Do not swap the icon for `Spinner` or give it a role or label. Do not render a pending button with native `disabled`, which drops focus mid-action. Do not let `disabled` win over `pending`. Do not restore `aria-disabled:pointer-events-none`, which breaks hover on a focusable disabled button. Do not show the spinner next to the icon it replaces.
+
+## D017 — 2026-12-03 — active
+
+`@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react` are 1.0.0, released together. From 1.0.0 they follow semver: `major` for a breaking change, `minor` for new behavior, `patch` for a fix. This replaces the 0.x rule in the root README that used `minor` for breaking changes. Versions stay independent per package. The procedure stays in the root README Publishing section.
+
+Do not ship a breaking change as a `minor` or `patch` bump. Do not go back to the 0.x rule.
+
+## D018 — 2026-12-03 — active
+
+Supersedes only the D003 sentence "Internal dependencies use `*`", for published dependencies. The rest of D003 stays in force.
+
+`@shadalaya/react` depends on `@shadalaya/core` with a caret range on core's major, now `^1.0.0`. With `*`, a fresh install of react 1.x could pull a future core 2.x and break. A core major therefore needs a react release that widens the range. npm workspaces still link the local core, because its version satisfies the range.
+
+Do not put `*` back on a published internal dependency. Do not release a core major without a react release that accepts it. Do not add the `workspace:` protocol or a link script to keep linking.
