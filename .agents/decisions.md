@@ -107,9 +107,3 @@ Do not rename `touch` to `lg` or `xl`. Do not give it a different height on one 
 `Button` takes `pending`. A pending button ignores presses but keeps focus: it sets Base UI `focusableWhenDisabled`, so it renders `aria-disabled`, not `disabled`, and stays in the tab order while its action runs. It also sets `aria-busy` and `data-pending`. `pending` wins over `disabled`. A plain `disabled` button is still natively disabled. Any `aria-disabled` button fades and ignores the pointer like a `disabled` one. The spinner is a `Loader2Icon` with `aria-hidden` and `data-icon="inline-start"`, not the `Spinner` component, because `Spinner` has `role="status"` and `aria-label="Loading"`, which would join the button's accessible name. In this repo this replaces the vendored shadcn skill's rule that Button has no pending prop.
 
 Do not swap the icon for `Spinner` or give it a role or label. Do not render a pending button with native `disabled`, which drops focus mid-action. Do not let `disabled` win over `pending`.
-
-## D017 — 2026-12-03 — active
-
-The `build` scripts of `@shadalaya/core` and `@shadalaya/react` delete `dist` before `tsc`, with `node --eval` and `fs.rmSync` so the step needs no dependency and runs on any OS. `tsc` never removes output for deleted sources, and `prepublishOnly` runs `build`, so stale files ship: `@shadalaya/react` 0.1.0 published 20 files that no export points at (pre-D008 `dist/button`, `cn`, and `separator`, plus `components/icon` and `ui-button`). D004 still holds: `tsc` only. D014 still holds: root `npm run typecheck` builds core first, and that build now clears core's `dist` too.
-
-Do not drop the delete step to make builds faster. Do not replace it with `rimraf` or another package. Do not move it into a script that `prepublishOnly` does not run.

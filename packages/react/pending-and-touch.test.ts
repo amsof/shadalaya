@@ -44,7 +44,7 @@ describe("Button pending", () => {
 
     expect(tag).toMatch(/\sdisabled(=|\s|>)/)
     expect(tag).not.toContain("aria-busy")
-    expect(tag).not.toContain("data-pending")
+    expect(tag).not.toContain('data-pending="')
     expect(html).not.toContain("animate-spin")
   })
 
@@ -55,9 +55,23 @@ describe("Button pending", () => {
     expect(html).not.toContain("animate-spin")
   })
 
-  it("fades a button that is disabled but focusable", () => {
+  it("fades a button that is disabled but focusable, and keeps its hover", () => {
     expect(buttonVariants()).toContain("aria-disabled:opacity-50")
-    expect(buttonVariants()).toContain("aria-disabled:pointer-events-none")
+    // A tooltip on a focusable disabled button needs pointer events.
+    expect(buttonVariants()).not.toContain("aria-disabled:pointer-events-none")
+  })
+
+  it("puts the spinner in place of a leading or icon-button icon", () => {
+    const { html } = buttonTag({
+      pending: true,
+      size: "icon",
+      "aria-label": "Refresh",
+    })
+
+    expect(html).toContain('data-slot="button-spinner"')
+    expect(buttonVariants()).toContain(
+      "data-pending:[&>svg:not([data-slot=button-spinner]):not([data-icon=inline-end])]:hidden",
+    )
   })
 })
 

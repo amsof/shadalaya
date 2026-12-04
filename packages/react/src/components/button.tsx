@@ -4,7 +4,7 @@ import { Loader2Icon } from "lucide-react"
 import { cn } from "../utils/cn.js"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 data-pending:[&>svg:not([data-slot=button-spinner]):not([data-icon=inline-end])]:hidden aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -48,7 +48,8 @@ type ButtonProps = ButtonPrimitive.Props &
     /**
      * The button's action is running. It ignores presses but keeps focus
      * (`aria-disabled`, not `disabled`), sets `aria-busy`, and shows a
-     * spinner before its children. Wins over `disabled`.
+     * spinner in place of its leading or icon-button icon. A trailing
+     * (`data-icon="inline-end"`) icon stays. Wins over `disabled`.
      */
     pending?: boolean
   }
@@ -76,6 +77,7 @@ function Button({
       {/* Not `Spinner`: its role and label would join the button's name. */}
       {pending && (
         <Loader2Icon
+          data-slot="button-spinner"
           data-icon="inline-start"
           aria-hidden="true"
           className="animate-spin"
