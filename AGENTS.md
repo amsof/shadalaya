@@ -9,7 +9,7 @@ npm workspace. The root package is private (`shadalaya`). Workspaces are `packag
 ## Commands
 
 - `npm install`
-- `npm run build` — `npm run build -w` for `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. Not the playground. `theme` has no compile step. `core` and `react` run `tsc`.
+- `npm run build` — `npm run build -w` for `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. Not the playground. `theme` has no compile step. `core` and `react` delete their `dist`, then run `tsc` (D017).
 - `npm run typecheck` — builds `@shadalaya/core` first, then typechecks theme, core, and react. React resolves core types from `dist`, which is gitignored. Does not typecheck `apps/playground`.
 - `npm test` — Vitest. Includes `packages/**/*.test.ts`. Does not include `apps/playground`.
 - `npm run dev` — `npm run dev -w @shadalaya/playground`. Imports built packages, so run `npm run build` first.
