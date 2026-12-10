@@ -1,5 +1,11 @@
 # @shadalaya/theme
 
+## 1.0.1
+
+### Patch Changes
+
+- Updated dependencies to their latest compatible versions, including three majors with no required code changes: `lucide-react` (0.545.0 → 1.89.0, brand icons removed, none used here), `react-day-picker` (9.11.1 → 10.0.2, calendar classNames unchanged), and, for the playground's toolchain, `@vitejs/plugin-react` (5.1.0 → 6.3.1, Babel replaced by oxc, no Babel options were configured). `recharts` stays pinned to an exact version, now 3.11.3, matching the upstream shadcn chart registry. `typescript` is unchanged.
+
 ## 1.0.0
 
 ### Major Changes
