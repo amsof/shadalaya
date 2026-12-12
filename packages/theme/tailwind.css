@@ -1,8 +1,8 @@
 /*
   Animation utilities and the shadcn Tailwind base (data-* variants and other
   utilities the registry components assume). Token values live in tokens.css.
-  shadcn/tailwind.css is from the shadcn package (4.22.1 when this file was written).
+  shadcn.css is a local copy of the shadcn package's tailwind.css.
 */
 
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "./shadcn.css";

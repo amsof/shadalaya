@@ -127,3 +127,9 @@ Do not put `*` back on a published internal dependency. Do not release a core ma
 The toast layer is `z-60`, one step above the `z-50` modal and popup layer. `ToastViewport` in `packages/react/src/components/toast.tsx` sets it. Dialog, Sheet, AlertDialog, and Drawer overlays and popups are `fixed z-50`. The Toaster's portal mounts once at app start. A modal's portal mounts on open, so it lands later in `body`, and at an equal z-index the later node paints on top. Toasts and their Close and action buttons were hidden under an open modal. Each toast's `z-[calc(1000-var(--toast-index))]` only orders toasts inside the viewport's stacking context, so it does not help. Toasts now also paint above popovers, menus, and tooltips, which are also `z-50`. That is intended. The `Sonner` export is untouched because sonner sets its own z-index. This is a manual edit to a copied registry file (D010). `packages/react/layering.test.ts` covers it.
 
 Do not put `ToastViewport` back to `z-50`. Do not fix toast layering by re-appending the toast portal after a modal opens, which depends on mount order. Do not drop this edit when regenerating `toast.tsx` with the shadcn CLI.
+
+## D020 — 2026-12-12 — active
+
+`@shadalaya/theme` does not depend on the `shadcn` package. `packages/theme/shadcn.css` is a verbatim copy of shadcn 4.24.1 `dist/tailwind.css` under a header with the MIT license, and `packages/theme/tailwind.css` imports it. A downstream app was installing the whole shadcn CLI (`ts-morph`, `execa`, `dotenvx`, `cross-spawn`) for one CSS file. This reverses the conventions rule that theme depends on `shadcn`. The refresh steps are in `.agents/conventions.md`.
+
+Do not put `shadcn` back as a dependency, optional dependency, or peer dependency. An optional dependency still installs by default, and an optional peer could leave the import unresolved. Copy the whole file, not only the data variants.

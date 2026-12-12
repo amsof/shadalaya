@@ -25,10 +25,11 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 - Named exports. No `"use client"`. Where modules live is in `.agents/architecture.md`.
 - CLI aliases `#components`, `#lib`, `#hooks`, and utils `#lib/cn` are `paths` in `packages/react/tsconfig.json`. Playground-local `#components`, `#lib`, and `#hooks` are `paths` in `apps/playground/tsconfig.json`.
 - Do not add `package.json#imports` for those aliases. On npm 11.16, an out-of-date lock plus version-less nested lock entries throws `Invalid Version` during install.
-- `@shadalaya/theme` imports `shadcn/tailwind.css` from `tailwind.css` and depends on the `shadcn` package. Do not copy only the data variants and leave the base layer behind.
+- `@shadalaya/theme` does not depend on the `shadcn` package. `packages/theme/shadcn.css` is a verbatim copy of its `dist/tailwind.css` under a header with the version and MIT license, and `tailwind.css` imports it. Do not edit the copied CSS by hand (D020).
+- When regenerating components with the shadcn CLI, re-copy the whole of that file, update the version in the header, and check that the CLI did not re-add the `shadcn` dependency or the `shadcn/tailwind.css` import.
 - `Button` has a `pending` prop, so the vendored shadcn skill's "Button has no `isPending`" rule does not apply here. Use `pending`, not `Spinner` plus `disabled` (D016). For a 44px control use `size="touch"` (D015).
 - `ToastViewport` is `z-60`, one layer above the `z-50` modals and popups, so toasts stay clickable over an open Dialog or Sheet (D019). The vendored shadcn skill's "no manual z-index on overlay components" rule is about app usage. It does not cover this source edit.
-- Do not add the `cn` npm package. `cn` stays the local helper. The `shadcn` package is a theme dependency, not a React dependency.
+- Do not add the `cn` npm package. `cn` stays the local helper.
 
 ## Leave this split
 

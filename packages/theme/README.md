@@ -10,14 +10,14 @@ This package does not depend on `@shadalaya/react`. An app imports the CSS once.
 npm install @shadalaya/theme
 ```
 
-Peer runtime: Tailwind CSS v4. The package depends on `shadcn` and `tw-animate-css` for the animation and utility CSS that `tailwind.css` imports.
+Peer runtime: Tailwind CSS v4. The package depends on `tw-animate-css`. The shadcn utility CSS that `tailwind.css` imports is copied into the package, so installing it does not install the shadcn CLI.
 
 ## Entries
 
 | Import | What it is |
 | --- | --- |
 | `@shadalaya/theme/tokens.css` | Stock base-nova neutral palette. `:root`, `.dark`, and `[data-theme="dark"]`. |
-| `@shadalaya/theme/tailwind.css` | Imports `tw-animate-css` and `shadcn/tailwind.css`. |
+| `@shadalaya/theme/tailwind.css` | Imports `tw-animate-css` and a bundled copy of `shadcn/tailwind.css`. |
 | `@shadalaya/theme/atalaya.css` | Opt-in override of shadcn semantic colors with the Atalaya palette. |
 
 ```css

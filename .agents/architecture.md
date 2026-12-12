@@ -6,7 +6,7 @@ Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react
 
 | Path | Owns | Does not own |
 | --- | --- | --- |
-| `packages/theme` | Stock base-nova neutral tokens, `@theme` maps, `shadcn/tailwind.css`, optional `atalaya.css` | JavaScript, components |
+| `packages/theme` | Stock base-nova neutral tokens, `@theme` maps, `shadcn.css` (copy of `shadcn/tailwind.css`), optional `atalaya.css` | JavaScript, components |
 | `packages/core` | Framework-agnostic helpers | React, DOM frameworks, CSS |
 | `packages/react` | React components, local `cn`, generated primitives | Token values, an Atalaya compatibility shim |
 | `apps/playground` | Tidewater port-operations demo: shell, views, lib data and navigation, routes, public images | Published packages, primitives, the theme palette |
@@ -25,7 +25,7 @@ apps/playground  →  @shadalaya/react
                     react-resizable-panels, recharts, sonner
 
 @shadalaya/core  →  (nothing)
-@shadalaya/theme →  tw-animate-css, shadcn
+@shadalaya/theme →  tw-animate-css
 ```
 
 `react` does not depend on `theme`. An app imports `@shadalaya/theme/tokens.css` and `@shadalaya/theme/tailwind.css` itself. A later web-components package may depend on `theme` and `core`. It must not depend on `react`.
@@ -34,7 +34,7 @@ apps/playground  →  @shadalaya/react
 
 ## shadcn
 
-The shadcn CLI generates into these packages. It is not a second workspace. `packages/react/components.json` and `apps/playground/components.json` use style `base-nova`, `rsc` false, an empty `tailwind.config`, `baseColor` `neutral`, and `iconLibrary` `lucide`. Both point `tailwind.css` at `packages/theme/tokens.css`. There is no `globals.css` in `react`. `packages/theme/tailwind.css` imports `tw-animate-css` and `shadcn/tailwind.css`.
+The shadcn CLI generates into these packages. It is not a second workspace. `packages/react/components.json` and `apps/playground/components.json` use style `base-nova`, `rsc` false, an empty `tailwind.config`, `baseColor` `neutral`, and `iconLibrary` `lucide`. Both point `tailwind.css` at `packages/theme/tokens.css`. There is no `globals.css` in `react`. `packages/theme/tailwind.css` imports `tw-animate-css` and `./shadcn.css` (D020).
 
 `@shadalaya/react` holds the current `base-nova` `registry:ui` components that have source. `form` has no registry source and is not a module. Public `Button` is the registry button in `src/components/button.tsx`. There is no second button and no `./ui-button` subpath. Sonner's toaster is exported as `Sonner` because `toast.tsx` already exports `Toaster`. Icons are `lucide-react`, the same names the registry placeholder maps to `lucide`. Later look-and-feel changes are manual edits to a copied registry file, not a second component. The playground does not own primitives.
 
@@ -51,6 +51,6 @@ Public `exports` are `"."` plus one explicit subpath per public module: `./butto
 
 CLI `paths` in `packages/react/tsconfig.json`: `#components/*` → `./src/components/*`, `#lib/*` → `./src/utils/*`, `#hooks/*` → `./src/hooks/*`. D008 holds this layout.
 
-`tokens.css` is the stock base-nova neutral palette (`:root`, `.dark`, and `[data-theme="dark"]`). `tailwind.css` imports `tw-animate-css` and `shadcn/tailwind.css`. `atalaya.css` is an opt-in override of shadcn semantic color variables. The other theme files do not import it. D012 holds the playground exception.
+`tokens.css` is the stock base-nova neutral palette (`:root`, `.dark`, and `[data-theme="dark"]`). `tailwind.css` imports `tw-animate-css` and `./shadcn.css`. `atalaya.css` is an opt-in override of shadcn semantic color variables. The other theme files do not import it. D012 holds the playground exception.
 
 The playground is a Vite app with `react-router-dom`. It does not use Next.js. Views import UI from `@shadalaya/react`, not local copies. Playground `aliases.ui` and `aliases.utils` are `@shadalaya/react`. Theme CSS imports in `apps/playground/src/index.css` stay the theme package entry points. That file imports `@shadalaya/theme/atalaya.css` after `tokens.css`, so the demo is not the stock palette. It also has `@source "../../../packages/react/src"` so Tailwind v4 generates utilities used only inside `@shadalaya/react`. It does not remap theme tokens. Rejected layouts are D007. D010 holds the stock theme and registry button.
