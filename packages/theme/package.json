@@ -1,6 +1,6 @@
 {
   "name": "@shadalaya/theme",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Stock shadcn/ui base-nova neutral CSS tokens and Tailwind v4 theme for Shadalaya.",
   "license": "MIT",
   "dependencies": {
