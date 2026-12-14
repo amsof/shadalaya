@@ -1,5 +1,11 @@
 # @shadalaya/react
 
+## 1.0.3
+
+### Patch Changes
+
+- 9b84071: `DialogContent` and `AlertDialogContent` no longer grow their grid track to fit long nowrap content. Both popups now set `grid-cols-1`, so a direct child with `truncate` text truncates instead of running past the dialog's edge. A `className` with its own `grid-cols-*` still wins.
+
 ## 1.0.2
 
 ### Patch Changes
