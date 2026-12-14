@@ -15,7 +15,7 @@ npm workspace. The root package is private (`shadalaya`). Workspaces are `packag
 - `npm run typecheck` — builds `@shadalaya/core` first, then typechecks theme, core, and react. React resolves core types from `dist`, which is gitignored. Does not typecheck `apps/playground`.
 - `npm test` — Vitest. Includes `packages/**/*.test.ts`. Does not include `apps/playground`.
 - `npm run dev` — `npm run dev -w @shadalaya/playground`. Imports built packages, so run `npm run build` first.
-- `npm run changeset` — record a version bump. `npm run version-packages` applies it locally. Publish is the manual Bitbucket step on `main` (`npm run release`). See the Publishing section in the root README. D013 holds that.
+- `npm run changeset` — record a version bump. `npm run version-packages` applies it locally. Bitbucket publishes automatically on `main` after verify passes (`npm run release`), so pushing a version bump publishes it. See the Publishing section in the root README. D013 and D022 hold that.
 
 Run typecheck and tests before you finish a code change. Format only files you edited.
 

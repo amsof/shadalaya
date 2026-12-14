@@ -84,7 +84,7 @@ Supersedes only the D011 sentence that `@shadalaya/theme/atalaya.css` is not imp
 
 `apps/playground/src/index.css` imports `@shadalaya/theme/atalaya.css` after `tokens.css`, so the playground demo uses the Atalaya semantic-color override and is not the stock palette. `tokens.css` and `tailwind.css` still do not import it. That import is the demo, not the published default.
 
-## D013 — 2026-10-23 — active
+## D013 — 2026-10-23 — active; manual publish trigger superseded by D022
 
 `main` is the only release branch. Bitbucket (`bitbucket-pipelines.yml`, image `node:22`) is the only CI. The default pipeline and every pull request run `npm ci`, `npm run typecheck`, `npm test`, and `npm run build`. They do not publish. After verify on `main`, a manual **Publish to npm** step runs only when `BITBUCKET_BRANCH` is `main` and the secured repo variable `NPM_TOKEN` is set. It runs `npm ci`, sets the npm auth token, then `npm run release`. CI does not run `changeset version` or `version-packages`, and it does not push version commits or git tags. A person bumps versions locally and merges that commit to `main`, then starts the manual step. The procedure stays in the root README Publishing section and `.changeset/README.md`.
 
@@ -139,3 +139,11 @@ Do not put `shadcn` back as a dependency, optional dependency, or peer dependenc
 The `DialogContent` and `AlertDialogContent` popups set `grid-cols-1`. Both popups are grids, and their implicit `auto` track grew to a child's min-content width, so nowrap text such as `truncate` inside a plain wrapper `div` ran past the dialog's edge. A `className` with its own `grid-cols-*` still wins. These are manual edits to copied registry files (D010) in `dialog.tsx` and `alert-dialog.tsx`. `packages/react/dialog-width.test.ts` covers it. `Alert` and `AlertDialogHeader` are grids of their own and can still let nowrap content overflow inside them. That is known and was left unchanged.
 
 Do not drop `grid-cols-1` from either popup, including when regenerating those files with the shadcn CLI.
+
+## D022 — 2026-12-13 — active
+
+Supersedes only the manual trigger in D013: the **Publish to npm** step being manual, and a person starting it. The rest of D013 stays in force.
+
+The publish step runs automatically on `main` after verify passes, so pushing a version bump to `main` publishes it. Commit 637fd3d removed `trigger: manual` from `bitbucket-pipelines.yml`.
+
+Do not add `trigger: manual` back to the publish step. Do not describe publishing as a manual step.
