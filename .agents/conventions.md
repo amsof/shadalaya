@@ -29,6 +29,7 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 - When regenerating components with the shadcn CLI, re-copy the whole of that file, update the version in the header, and check that the CLI did not re-add the `shadcn` dependency or the `shadcn/tailwind.css` import.
 - `Button` has a `pending` prop, so the vendored shadcn skill's "Button has no `isPending`" rule does not apply here. Use `pending`, not `Spinner` plus `disabled` (D016). For a 44px control use `size="touch"` (D015).
 - `ToastViewport` is `z-60`, one layer above the `z-50` modals and popups, so toasts stay clickable over an open Dialog or Sheet (D019). The vendored shadcn skill's "no manual z-index on overlay components" rule is about app usage. It does not cover this source edit.
+- `DialogContent` and `AlertDialogContent` set `grid-cols-1`, so nowrap content in a direct child stays inside the popup. Keep it when regenerating `dialog.tsx` or `alert-dialog.tsx` (D021).
 - Do not add the `cn` npm package. `cn` stays the local helper.
 
 ## Leave this split

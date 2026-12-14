@@ -133,3 +133,9 @@ Do not put `ToastViewport` back to `z-50`. Do not fix toast layering by re-appen
 `@shadalaya/theme` does not depend on the `shadcn` package. `packages/theme/shadcn.css` is a verbatim copy of shadcn 4.24.1 `dist/tailwind.css` under a header with the MIT license, and `packages/theme/tailwind.css` imports it. A downstream app was installing the whole shadcn CLI (`ts-morph`, `execa`, `dotenvx`, `cross-spawn`) for one CSS file. This reverses the conventions rule that theme depends on `shadcn`. The refresh steps are in `.agents/conventions.md`.
 
 Do not put `shadcn` back as a dependency, optional dependency, or peer dependency. An optional dependency still installs by default, and an optional peer could leave the import unresolved. Copy the whole file, not only the data variants.
+
+## D021 — 2026-12-13 — active
+
+The `DialogContent` and `AlertDialogContent` popups set `grid-cols-1`. Both popups are grids, and their implicit `auto` track grew to a child's min-content width, so nowrap text such as `truncate` inside a plain wrapper `div` ran past the dialog's edge. A `className` with its own `grid-cols-*` still wins. These are manual edits to copied registry files (D010) in `dialog.tsx` and `alert-dialog.tsx`. `packages/react/dialog-width.test.ts` covers it. `Alert` and `AlertDialogHeader` are grids of their own and can still let nowrap content overflow inside them. That is known and was left unchanged.
+
+Do not drop `grid-cols-1` from either popup, including when regenerating those files with the shadcn CLI.
