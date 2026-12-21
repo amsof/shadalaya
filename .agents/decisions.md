@@ -179,3 +179,9 @@ Do not go back to `w-full`. Do not add a second `max-w-*` class to get the gutte
 Declined: a 44px close X on `SheetContent`. A downstream app asked for it, but the 44px minimum is that app's policy, not this library's. The X is `size="icon-sm"` (28px), which passes WCAG 2.2 AA's 24px target size. A caller that needs 44px sets `showCloseButton={false}` and renders `<SheetClose render={<Button size="icon-touch" />}>`.
 
 Do not add a close-button size prop to `SheetContent`. Do not change the default close button size without the user asking.
+
+## D028 — 2026-12-21 — active
+
+`NativeSelect` takes `size?: "sm" | "default" | "touch"`. `touch` sets `data-[size=touch]:h-11` and `pl-3` on the inner `<select>` (44px), so the wrapper `div` grows with it and the absolutely centred chevron stays aligned. A downstream app (DutyHire) asked for `size="lg"`, a `selectClassName` prop, or a stretched wrapper, because `min-h-11` passed in `className` lands on the wrapper `div` (as in stock shadcn), which left the select at 32px with the chevron about 6px low. We took the gap as ours: D015 says `touch` is 44px on every component with a size, and `NativeSelect` was the one size-bearing control without it. We added `touch`, not `lg`, because D015 holds that `lg` is not 44px (Button `lg` is 36px). Declined: `selectClassName`, and making the select `h-full` or `min-h-full` to follow a wrapper min-height. `className` still goes to the wrapper. This is a manual edit to a copied registry file (D010) in `native-select.tsx`. `packages/react/native-select.test.ts` covers it.
+
+Do not rename `touch` to `lg`. Do not add `selectClassName`. Do not make the select follow the wrapper's height. Do not drop this edit when regenerating `native-select.tsx` with the shadcn CLI.
