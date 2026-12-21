@@ -23,4 +23,12 @@ describe("dialog width", () => {
   ])("keeps the %s grid track inside the popup", (slot, Content) => {
     expect(popupClasses(Content({}), slot)).toContain("grid-cols-1")
   })
+
+  // `w-full` left no side margin at a 320px viewport.
+  it("keeps a side margin around the alert-dialog-content popup", () => {
+    const classes = popupClasses(AlertDialogContent({}), "alert-dialog-content")
+
+    expect(classes).toContain("w-[calc(100%-2rem)]")
+    expect(classes).not.toContain("w-full")
+  })
 })

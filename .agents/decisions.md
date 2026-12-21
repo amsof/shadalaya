@@ -96,7 +96,7 @@ Root `npm run typecheck` builds `@shadalaya/core` before it typechecks `@shadala
 
 Do not typecheck react against core before core's `dist` exists. Do not commit `dist` so CI can skip the build.
 
-## D015 — 2026-12-03 — active
+## D015 — 2026-12-03 — active; `InputGroup` no-touch-size clause superseded by D024
 
 `touch` is the 44px size, and it means 44px on every component that has it: `Button` `size="touch"` (`h-11`) and `size="icon-touch"` (`size-11`), `Input` `size="touch"`, and `SelectTrigger` `size="touch"`. The name says what the size is for, a touch target. It is not `lg` because Button's registry `lg` is 36px (`h-9`) and stays that way, so an `lg` that meant 44px on Input or Select would disagree with Button. `Input`'s `size` prop replaces the native `size` attribute. `InputGroupInput` omits `size`, and `InputGroup` has no touch size and stays `h-8`. These are manual edits to copied registry files (D010) in `button.tsx`, `input.tsx`, `input-group.tsx`, and `select.tsx`.
 
@@ -147,3 +147,35 @@ Supersedes only the manual trigger in D013: the **Publish to npm** step being ma
 The publish step runs automatically on `main` after verify passes, so pushing a version bump to `main` publishes it. Commit 637fd3d removed `trigger: manual` from `bitbucket-pipelines.yml`.
 
 Do not add `trigger: manual` back to the publish step. Do not describe publishing as a manual step.
+
+## D023 — 2026-12-20 — active
+
+An invalid `Field` colours only its label text. `fieldVariants` no longer sets `data-[invalid=true]:text-destructive` on the whole Field. `FieldLabel` and `FieldTitle` set `group-data-[invalid=true]/field:text-destructive`. `FieldError` was already `text-destructive`. `FieldDescription` keeps `text-muted-foreground`. Colour on the group cascaded into every child, so an outline `Button`, a picker trigger, and typed `Input` text inside an invalid Field turned red (computed `rgb(204, 56, 24)` in the browser). The control still shows the error through its own `aria-invalid` border and ring. This is a manual edit to a copied registry file (D010) in `field.tsx`. `packages/react/field.test.ts` covers it.
+
+Do not put `text-destructive` back on the Field root. Do not colour `FieldDescription` or the controls through the Field. Do not drop this edit when regenerating `field.tsx` with the shadcn CLI.
+
+## D024 — 2026-12-20 — active
+
+Supersedes only the D015 clause "`InputGroup` has no touch size and stays `h-8`". The rest of D015 stays in force: `touch` is 44px on every component that has it, it is not `lg`, Button `lg` stays 36px, and `InputGroupInput` still omits `size`.
+
+`InputGroup` takes `size?: "default" | "touch"`, default `"default"`, and renders `data-size`. Touch adds `data-[size=touch]:min-h-11` to the root. It is a min-height, not `h-11`, so the existing `h-auto` rules for a textarea or a block-aligned addon still let the group grow, and a single-line group is exactly 44px. `InputGroupInput` sets `h-auto`, `min-h-8`, and `self-stretch` under `group-data-[size=touch]/input-group`, so the input fills the group's height and the whole 44px is tappable, with a 32px floor when a block addon stacks the group. `InputGroupAddon` also sets `self-stretch` under the same variant. An inline icon addon is 28px tall, and its click handler is what focuses the input, so without it a tap in the strip above or below the icon did nothing (browser-confirmed). `InputGroupButton` and `InputGroupTextarea` sizes are unchanged. This is a manual edit to a copied registry file (D010) in `input-group.tsx`. `packages/react/pending-and-touch.test.ts` covers it.
+
+Do not use `h-11` for the touch group, which would clip a textarea or block addon. Do not drop `self-stretch` from the touch input or addon, which leaves dead strips in the 44px target. Do not add a `size` prop to `InputGroupInput`. Do not give the touch group a height other than 44px. Do not drop this edit when regenerating `input-group.tsx` with the shadcn CLI.
+
+## D025 — 2026-12-20 — active
+
+`AlertDialogContent` renders `<AlertDialogOverlay forceRender />`. Base UI's `DialogBackdrop` does not render when its dialog is nested inside another dialog, such as an alert dialog opened from a `Sheet`, unless it gets `forceRender`. In the browser no overlay existed and the sheet behind was not dimmed. An alert dialog demands an answer, so it always dims what is behind it. `Dialog` and `Sheet` are unchanged and keep Base UI's single backdrop when nested. This is a manual edit to a copied registry file (D010) in `alert-dialog.tsx`. `packages/react/alert-dialog-backdrop.test.ts` covers it.
+
+Do not remove `forceRender` from the alert dialog overlay. Do not add it to `Dialog` or `Sheet` without the user asking. Do not drop this edit when regenerating `alert-dialog.tsx` with the shadcn CLI.
+
+## D026 — 2026-12-20 — active
+
+The `AlertDialogContent` popup is `w-[calc(100%-2rem)]`, not `w-full`. At a 320px viewport the popup ran edge to edge (x 0 to 320). The `max-w-xs` and `sm:max-w-sm` caps and `grid-cols-1` (D021) are unchanged. It is a width, not `DialogContent`'s `max-w-[calc(100%-2rem)]`, because that would put two max-width classes in conflict with the size caps. This is a manual edit to a copied registry file (D010) in `alert-dialog.tsx`. `packages/react/dialog-width.test.ts` covers it.
+
+Do not go back to `w-full`. Do not add a second `max-w-*` class to get the gutter. Do not drop this edit when regenerating `alert-dialog.tsx` with the shadcn CLI.
+
+## D027 — 2026-12-20 — active
+
+Declined: a 44px close X on `SheetContent`. A downstream app asked for it, but the 44px minimum is that app's policy, not this library's. The X is `size="icon-sm"` (28px), which passes WCAG 2.2 AA's 24px target size. A caller that needs 44px sets `showCloseButton={false}` and renders `<SheetClose render={<Button size="icon-touch" />}>`.
+
+Do not add a close-button size prop to `SheetContent`. Do not change the default close button size without the user asking.

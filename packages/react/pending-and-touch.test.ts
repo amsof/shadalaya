@@ -1,7 +1,29 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { Button, Input, Select, SelectTrigger, buttonVariants } from "./src/index.js"
+import {
+  Button,
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  Select,
+  SelectTrigger,
+  buttonVariants,
+} from "./src/index.js"
+
+/** The opening tag of the first element with this `data-slot`. */
+function slotTag(html: string, slot: string) {
+  const tags = html.match(/<[a-z]+(?:\s+[^\s=>]+(?:="[^"]*")?)*\s*\/?>/g) ?? []
+  const tag = tags.find((t) => t.includes(` data-slot="${slot}"`))
+  if (!tag) throw new Error(`no element with data-slot="${slot}"`)
+  return tag
+}
+
+/** The class names on an opening tag. */
+function classList(tag: string) {
+  return tag.match(/\sclass="([^"]*)"/)?.[1]?.split(" ") ?? []
+}
 
 /** The rendered `<button …>` opening tag. */
 function buttonTag(props: Parameters<typeof Button>[0]) {
@@ -110,5 +132,43 @@ describe("touch sizes", () => {
 
     expect(html).toContain('data-size="touch"')
     expect(html).toContain("data-[size=touch]:h-11")
+  })
+
+  it("makes an input group at least 44px, with the input filling it", () => {
+    const html = renderToStaticMarkup(
+      createElement(
+        InputGroup,
+        { size: "touch" },
+        createElement(InputGroupAddon, null, "@"),
+        createElement(InputGroupInput),
+      ),
+    )
+    const group = slotTag(html, "input-group")
+    const addon = slotTag(html, "input-group-addon")
+    const input = slotTag(html, "input-group-control")
+
+    expect(group).toContain('data-size="touch"')
+    // A minimum, so a textarea or block addon can still grow the group.
+    expect(classList(group)).toContain("data-[size=touch]:min-h-11")
+    expect(classList(input)).toContain("group-data-[size=touch]/input-group:h-auto")
+    // Keeps the input at 32px when a block addon stacks the group.
+    expect(classList(input)).toContain("group-data-[size=touch]/input-group:min-h-8")
+    expect(classList(input)).toContain(
+      "group-data-[size=touch]/input-group:self-stretch",
+    )
+    // The addon focuses the input on click, so it fills the height too.
+    expect(classList(addon)).toContain(
+      "group-data-[size=touch]/input-group:self-stretch",
+    )
+  })
+
+  it("leaves the default input group at 32px", () => {
+    const html = renderToStaticMarkup(
+      createElement(InputGroup, null, createElement(InputGroupInput)),
+    )
+    const group = slotTag(html, "input-group")
+
+    expect(group).toContain('data-size="default"')
+    expect(classList(group)).toContain("h-8")
   })
 })
