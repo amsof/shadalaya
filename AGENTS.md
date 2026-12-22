@@ -27,6 +27,7 @@ Read these only when the task needs them. They are not loaded every turn.
 - `.agents/architecture.md` — package ownership and who may import whom. Read before adding or moving a package.
 - `.agents/conventions.md` — TypeScript and API shape used in this repo. Read before writing new source.
 - `.agents/skills/sync-agent-docs/SKILL.md` — update these docs after a change.
+- `docs/reliability-plan.md` — proposal, not decided, for making the packages reliable for downstream apps. Read before reliability work; `.agents/decisions.md` wins where they differ.
 
 ## Boundaries
 
