@@ -185,3 +185,16 @@ Do not add a close-button size prop to `SheetContent`. Do not change the default
 `NativeSelect` takes `size?: "sm" | "default" | "touch"`. `touch` sets `data-[size=touch]:h-11` and `pl-3` on the inner `<select>` (44px), so the wrapper `div` grows with it and the absolutely centred chevron stays aligned. A downstream app (DutyHire) asked for `size="lg"`, a `selectClassName` prop, or a stretched wrapper, because `min-h-11` passed in `className` lands on the wrapper `div` (as in stock shadcn), which left the select at 32px with the chevron about 6px low. We took the gap as ours: D015 says `touch` is 44px on every component with a size, and `NativeSelect` was the one size-bearing control without it. We added `touch`, not `lg`, because D015 holds that `lg` is not 44px (Button `lg` is 36px). Declined: `selectClassName`, and making the select `h-full` or `min-h-full` to follow a wrapper min-height. `className` still goes to the wrapper. This is a manual edit to a copied registry file (D010) in `native-select.tsx`. `packages/react/native-select.test.ts` covers it.
 
 Do not rename `touch` to `lg`. Do not add `selectClassName`. Do not make the select follow the wrapper's height. Do not drop this edit when regenerating `native-select.tsx` with the shadcn CLI.
+
+## D029 — 2026-12-22 — active
+
+Extends D015's `touch` (44px) to `ComboboxInput`, `ComboboxChips`, `Toggle` (and so `ToggleGroup`), and `TabsList`. Defaults are unchanged.
+
+- `ComboboxInput` passes `size` to its `InputGroup` (D024). The prop replaces the native `size` attribute, as on `Input`.
+- `ComboboxChips` touch is `min-h-11`, not `h-11`, so wrapped chips grow it. Its chips and remove buttons are 32px at touch.
+- `Toggle` touch is `h-11 min-w-11`.
+- `TabsList` touch is 44px tall for a horizontal list. Its triggers sit inset, so each has a `::before` box that makes the whole 44px tappable. Vertical triggers get `min-h-11` instead.
+
+These are manual edits to copied registry files (D010) in `combobox.tsx`, `toggle.tsx`, and `tabs.tsx`. `packages/react/control-sizes.test.ts` covers them, and `apps/playground/src/components/control-sizes.tsx` shows them.
+
+Do not use a fixed height on the touch chips. Do not drop the triggers' `::before` box, which leaves dead strips in the 44px target. Do not restore the native `size` attribute on `ComboboxInput`. Do not change the default sizes. Do not drop these edits when regenerating those files with the shadcn CLI.
