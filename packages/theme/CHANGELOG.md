@@ -1,5 +1,11 @@
 # @shadalaya/theme
 
+## 1.0.3
+
+### Patch Changes
+
+- 3ddfe83: `dark:` utilities now apply under `data-theme="dark"`, not only under `.dark`.
+
 ## 1.0.2
 
 ### Patch Changes
