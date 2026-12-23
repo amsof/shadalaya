@@ -47,10 +47,10 @@ The shadcn CLI generates into these packages. It is not a second workspace. `pac
 | `packages/react/src/hooks/use-mobile.ts` | Hook module |
 | `packages/react/src/utils/cn.ts` | Local `cn` |
 
-Public `exports` are `"."` plus one explicit subpath per public module: `./button` → `./dist/components/button.js`, `./hooks/use-mobile`, `./utils/cn`. There is no `"./*"` wildcard.
+Public `exports` are `"."` plus one explicit subpath per public module: `./button` → `./dist/components/button.js`, `./hooks/use-mobile`, `./utils/cn`. There is no `"./*"` wildcard. A new component module is also rendered in `scripts/consumer-test.mjs` (D031). Which modules carry `"use client"` is in `.agents/conventions.md`.
 
 CLI `paths` in `packages/react/tsconfig.json`: `#components/*` → `./src/components/*`, `#lib/*` → `./src/utils/*`, `#hooks/*` → `./src/hooks/*`. D008 holds this layout.
 
-`tokens.css` is the stock base-nova neutral palette (`:root`, `.dark`, and `[data-theme="dark"]`). `tailwind.css` imports `tw-animate-css` and `./shadcn.css`. `atalaya.css` is an opt-in override of shadcn semantic color variables. The other theme files do not import it. D012 holds the playground exception.
+`tokens.css` is the stock base-nova neutral palette (`:root`, `.dark`, and `[data-theme="dark"]`), and its `dark:` variant matches under both dark selectors (D032). `tailwind.css` imports `tw-animate-css` and `./shadcn.css`. `atalaya.css` is an opt-in override of shadcn semantic color variables. The other theme files do not import it. D012 holds the playground exception.
 
 The playground is a Vite app with `react-router-dom`. It does not use Next.js. Views import UI from `@shadalaya/react`, not local copies. Playground `aliases.ui` and `aliases.utils` are `@shadalaya/react`. Theme CSS imports in `apps/playground/src/index.css` stay the theme package entry points. That file imports `@shadalaya/theme/atalaya.css` after `tokens.css`, so the demo is not the stock palette. It also has `@source "../../../packages/react/src"` so Tailwind v4 generates utilities used only inside `@shadalaya/react`. It does not remap theme tokens. Rejected layouts are D007. D010 holds the stock theme and registry button.

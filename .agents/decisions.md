@@ -198,3 +198,27 @@ Extends D015's `touch` (44px) to `ComboboxInput`, `ComboboxChips`, `Toggle` (and
 These are manual edits to copied registry files (D010) in `combobox.tsx`, `toggle.tsx`, and `tabs.tsx`. `packages/react/control-sizes.test.ts` covers them, and `apps/playground/src/components/control-sizes.tsx` shows them.
 
 Do not use a fixed height on the touch chips. Do not drop the triggers' `::before` box, which leaves dead strips in the 44px target. Do not restore the native `size` attribute on `ComboboxInput`. Do not change the default sizes. Do not drop these edits when regenerating those files with the shadcn CLI.
+
+## D030 — 2026-12-23 — active
+
+Supersedes the conventions rule "No `"use client"`". A module that holds state or context, attaches handlers, or reads parts off a client object (`cmdk`, `@shadcn/react` compounds) starts with `"use client"`. A module that exports a server-callable helper, such as the `cva` variants in `button`, `badge`, and `toggle`, stays unmarked. Published `@shadalaya/react` 1.3.0 had no directives, and `next build` failed when a Server Component imported it. `components.json` stays `rsc` false, so regenerating with the shadcn CLI must not lose the directive.
+
+Do not remove the directives, including when regenerating. Do not mark a module whose helpers a server calls.
+
+## D031 — 2026-12-23 — active
+
+`npm run test:consumer` (`scripts/consumer-test.mjs`) packs `core`, `theme`, and `react`, installs the tarballs into fresh Next and Vite apps outside the workspace, and builds them. It checks that component classes and the `data-theme` `dark:` selector are in the built CSS. The Next page is a Server Component that renders something from every component module, and it throws if one is missed. It needs `npm run build` first and network. It runs in the Bitbucket verify step after the build, so it gates publish. This adds to the D013 verify steps and leaves D022 in force. Tests under `packages/` still import source, and D006 still holds. The READMEs require the app's `@source` line for `@shadalaya/react/dist`, and the script uses that same CSS setup.
+
+Do not drop it from the verify step. Do not add a component module without rendering it there. Do not run the consumer apps inside the workspace, where npm links would hide packaging faults. Do not drop the `@source` line from the READMEs.
+
+## D032 — 2026-12-23 — active
+
+The `dark:` variant in `packages/theme/tokens.css` is `&:is(.dark *, [data-theme="dark"] *)`. The variables already switched under `[data-theme="dark"]`, but `dark:` utilities matched `.dark` only. This is a manual edit to the stock theme (D010). `packages/theme/dark.test.ts` covers it.
+
+Do not restore the stock `.dark`-only variant, including when the shadcn CLI rewrites `tokens.css`.
+
+## D033 — 2026-12-23 — active
+
+`CommandDialog` renders its `sr-only` `DialogHeader`, with title and description, inside `DialogContent`. Outside it, a closed dialog left that text in the page. This is a manual edit to a copied registry file (D010) in `command.tsx`. `packages/react/command-dialog.test.ts` covers it.
+
+Do not move the header outside `DialogContent`, including when regenerating `command.tsx`.

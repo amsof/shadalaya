@@ -10,7 +10,7 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 - Relative imports in TypeScript use a `.js` suffix. Use `import type` when the syntax requires it.
 - `core` and `react` compile with `tsc`. One output file per source file. `declaration` and `sourceMap` are on. Config extends `tsconfig.base.json`.
 - `theme` ships the CSS files in the package root. It has no compile step.
-- Tests import source, not `dist/`. A test next to a package imports that package's `src/` by relative path. Do not point tests at a bundle.
+- Tests import source, not `dist/`. A test next to a package imports that package's `src/` by relative path. Do not point tests at a bundle. The exception is `npm run test:consumer`, which builds apps from the packed tarballs (D031).
 - Keep tests out of the emit `tsconfig.json`. Typecheck them with a sibling `tsconfig.test.json` (`noEmit`) and include that file in the package `typecheck` script. A new `*.test.ts` must be listed there or `npm run typecheck` will not see it.
 
 ## Public API
@@ -22,7 +22,10 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 
 ## shadcn output
 
-- Named exports. No `"use client"`. Where modules live is in `.agents/architecture.md`.
+- Named exports. Where modules live is in `.agents/architecture.md`.
+- A module that holds state or context, attaches handlers, or reads parts off a client object (`cmdk`, `@shadcn/react` compounds) starts with `"use client"`. A module that exports a server-callable helper, such as the `cva` variants in `button`, `badge`, and `toggle`, stays unmarked. Keep the directive when regenerating with the shadcn CLI (D030).
+- `CommandDialog` keeps its `DialogHeader` inside `DialogContent`. Keep that when regenerating `command.tsx` (D033).
+- The `dark:` variant in `tokens.css` matches under `.dark` and `[data-theme="dark"]`. This is a manual edit to the stock theme (D032).
 - CLI aliases `#components`, `#lib`, `#hooks`, and utils `#lib/cn` are `paths` in `packages/react/tsconfig.json`. Playground-local `#components`, `#lib`, and `#hooks` are `paths` in `apps/playground/tsconfig.json`.
 - Do not add `package.json#imports` for those aliases. On npm 11.16, an out-of-date lock plus version-less nested lock entries throws `Invalid Version` during install.
 - `@shadalaya/theme` does not depend on the `shadcn` package. `packages/theme/shadcn.css` is a verbatim copy of its `dist/tailwind.css` under a header with the version and MIT license, and `tailwind.css` imports it. Do not edit the copied CSS by hand (D020).

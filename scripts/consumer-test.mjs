@@ -1,0 +1,212 @@
+// Installs the packed packages into fresh apps outside this workspace and builds
+// them, the way a downstream app gets them. Run `npm run build` first.
+import { execFileSync } from "node:child_process"
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { dirname, join } from "node:path"
+
+const root = new URL("..", import.meta.url).pathname
+const work = mkdtempSync(join(tmpdir(), "shadalaya-consumer-"))
+
+const run = (cwd, command, args) => execFileSync(command, args, { cwd, stdio: "inherit" })
+
+function write(app, files) {
+  for (const [path, content] of Object.entries(files)) {
+    mkdirSync(dirname(join(app, path)), { recursive: true })
+    writeFileSync(join(app, path), content)
+  }
+}
+
+run(root, "npm", [
+  "pack",
+  "-w", "@shadalaya/core",
+  "-w", "@shadalaya/theme",
+  "-w", "@shadalaya/react",
+  "--pack-destination", work,
+])
+const tarballs = readdirSync(work).map((file) => join(work, file))
+
+// The same setup the READMEs give.
+const css = (source) => `@import "tailwindcss";
+@import "@shadalaya/theme/tailwind.css";
+@import "@shadalaya/theme/tokens.css";
+@source "${source}";
+`
+
+const common = ["react@19", "react-dom@19", "tailwindcss@4", "typescript@5", "@types/react@19", "@types/react-dom@19"]
+
+/** Every public component module, so a new one is covered without editing this. */
+const modules = Object.keys(
+  JSON.parse(readFileSync(join(root, "packages/react/package.json"), "utf8")).exports,
+).filter((key) => key !== "." && !key.startsWith("./hooks/") && !key.startsWith("./utils/"))
+
+// A Server Component that renders something from every module. Rendering, not only
+// importing, is what finds a missing "use client".
+const elements = `      <Sidebar />
+      <SidebarTrigger />
+      <Accordion><AccordionItem value="a"><AccordionTrigger>A</AccordionTrigger><AccordionContent>B</AccordionContent></AccordionItem></Accordion>
+      <Alert><AlertTitle>A</AlertTitle></Alert>
+      <AlertDialog><AlertDialogTrigger>Open</AlertDialogTrigger><AlertDialogContent><AlertDialogTitle>A</AlertDialogTitle><AlertDialogCancel>No</AlertDialogCancel></AlertDialogContent></AlertDialog>
+      <AspectRatio ratio={1} />
+      <Attachment><AttachmentMedia /><AttachmentContent><AttachmentTitle>A</AttachmentTitle></AttachmentContent></Attachment>
+      <Avatar><AvatarImage src="a.png" /><AvatarFallback>A</AvatarFallback></Avatar>
+      <Badge>A</Badge>
+      <Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href="/">A</BreadcrumbLink></BreadcrumbItem></BreadcrumbList></Breadcrumb>
+      <Bubble><BubbleContent>A</BubbleContent></Bubble>
+      <Button>A</Button>
+      <ButtonGroup><ButtonGroupText>A</ButtonGroupText></ButtonGroup>
+      <Calendar />
+      <Card><CardHeader><CardTitle>A</CardTitle></CardHeader></Card>
+      <Carousel><CarouselContent><CarouselItem>A</CarouselItem></CarouselContent><CarouselNext /></Carousel>
+      <ChartContainer config={{}}><div /></ChartContainer>
+      <Checkbox />
+      <CodeBlock><CodeBlockCopyButton value="x" /></CodeBlock>
+      <Collapsible><CollapsibleTrigger>A</CollapsibleTrigger><CollapsibleContent>B</CollapsibleContent></Collapsible>
+      <Combobox><ComboboxInput /></Combobox>
+      <Combobox multiple><ComboboxChips><ComboboxChipsInput /></ComboboxChips></Combobox>
+      <Command><CommandInput /><CommandList><CommandEmpty>A</CommandEmpty><CommandGroup><CommandItem>A</CommandItem></CommandGroup></CommandList></Command>
+      <CommandDialog><Command /></CommandDialog>
+      <ContextMenu><ContextMenuTrigger>A</ContextMenuTrigger></ContextMenu>
+      <Dialog><DialogTrigger>Open</DialogTrigger><DialogContent><DialogTitle>A</DialogTitle></DialogContent></Dialog>
+      <DirectionProvider direction="ltr"><span /></DirectionProvider>
+      <Drawer><DrawerTrigger>Open</DrawerTrigger></Drawer>
+      <DropdownMenu><DropdownMenuTrigger>A</DropdownMenuTrigger></DropdownMenu>
+      <Empty><EmptyHeader><EmptyTitle>A</EmptyTitle></EmptyHeader></Empty>
+      <Field><FieldLabel>A</FieldLabel><FieldError>B</FieldError></Field>
+      <HoverCard><HoverCardTrigger>A</HoverCardTrigger></HoverCard>
+      <Input />
+      <InputGroup><InputGroupAddon>@</InputGroupAddon><InputGroupInput /></InputGroup>
+      <InputOTP maxLength={1}><InputOTPGroup><InputOTPSlot index={0} /></InputOTPGroup></InputOTP>
+      <Item><ItemContent><ItemTitle>A</ItemTitle></ItemContent></Item>
+      <Kbd>K</Kbd>
+      <Label>A</Label>
+      <Marker><MarkerContent>A</MarkerContent></Marker>
+      <Menubar><MenubarMenu><MenubarTrigger>A</MenubarTrigger></MenubarMenu></Menubar>
+      <Message><MessageContent>A</MessageContent></Message>
+      <MessageScrollerProvider><MessageScroller><MessageScrollerViewport><MessageScrollerContent><MessageScrollerItem>A</MessageScrollerItem></MessageScrollerContent></MessageScrollerViewport><MessageScrollerButton /></MessageScroller></MessageScrollerProvider>
+      <NativeSelect><NativeSelectOption>A</NativeSelectOption></NativeSelect>
+      <NavigationMenu><NavigationMenuList><NavigationMenuItem><NavigationMenuLink href="/">A</NavigationMenuLink></NavigationMenuItem></NavigationMenuList></NavigationMenu>
+      <Pagination><PaginationContent><PaginationItem><PaginationLink href="/">1</PaginationLink></PaginationItem></PaginationContent></Pagination>
+      <Popover><PopoverTrigger>A</PopoverTrigger></Popover>
+      <Progress value={1} />
+      <Questionnaire><QuestionnaireItem name="a"><QuestionnaireTitle>A</QuestionnaireTitle><QuestionnaireInput /></QuestionnaireItem><QuestionnaireActions><QuestionnaireNext /></QuestionnaireActions></Questionnaire>
+      <RadioGroup><RadioGroupItem value="a" /></RadioGroup>
+      <ResizablePanelGroup><ResizablePanel>A</ResizablePanel><ResizableHandle /><ResizablePanel>B</ResizablePanel></ResizablePanelGroup>
+      <ScrollArea>A</ScrollArea>
+      <Select><SelectTrigger><SelectValue /></SelectTrigger></Select>
+      <Separator />
+      <Sheet><SheetTrigger>A</SheetTrigger></Sheet>
+      <Skeleton />
+      <Slider />
+      <Sonner />
+      <Spinner />
+      <Switch />
+      <Table><TableBody><TableRow><TableCell>A</TableCell></TableRow></TableBody></Table>
+      <Tabs><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList></Tabs>
+      <Textarea />
+      <Toaster />
+      <Toggle>A</Toggle>
+      <ToggleGroup><ToggleGroupItem value="a">A</ToggleGroupItem></ToggleGroup>
+      <TooltipProvider><Tooltip><TooltipTrigger>A</TooltipTrigger></Tooltip></TooltipProvider>
+      <Trace><TraceLine><TraceTitle>A</TraceTitle></TraceLine><TraceCollapsible><TraceCollapsibleTrigger>A</TraceCollapsibleTrigger><TraceCollapsibleContent>B</TraceCollapsibleContent></TraceCollapsible></Trace>`
+
+const names = [...new Set(["SidebarProvider", ...[...elements.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1])])]
+
+const nextPage = `${modules.map((key, i) => `import * as m${i} from "@shadalaya/react/${key.slice(2)}"`).join("\n")}
+import { ${names.join(", ")} } from "@shadalaya/react"
+
+const modules: Record<string, unknown>[] = [${modules.map((_, i) => `m${i}`).join(", ")}]
+const rendered: unknown[] = [${names.join(", ")}]
+
+// A module added to the package must be rendered below too.
+const missed = modules.filter((module) => !Object.values(module).some((value) => rendered.includes(value)))
+
+export default function Page() {
+  if (missed.length) throw new Error("Not rendered: " + missed.map((m) => Object.keys(m).join()).join("; "))
+  return (
+    <SidebarProvider>
+${elements}
+    </SidebarProvider>
+  )
+}
+`
+
+const apps = {
+  next: {
+    dependencies: ["next@16", "@tailwindcss/postcss@4", "@types/node@22"],
+    files: {
+      "package.json": `{ "name": "next-consumer", "private": true, "type": "module" }`,
+      "postcss.config.mjs": `export default { plugins: { "@tailwindcss/postcss": {} } }\n`,
+      "app/globals.css": css("../node_modules/@shadalaya/react/dist"),
+      "app/layout.tsx": `import "./globals.css"
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <html lang="en"><body>{children}</body></html>
+}
+`,
+      "app/page.tsx": nextPage,
+    },
+    build: [["npx", ["next", "build"]]],
+    output: ".next/static",
+  },
+  vite: {
+    dependencies: ["vite@8", "@tailwindcss/vite@4"],
+    files: {
+      "package.json": `{ "name": "vite-consumer", "private": true, "type": "module" }`,
+      "vite.config.js": `import tailwindcss from "@tailwindcss/vite"
+export default { plugins: [tailwindcss()] }
+`,
+      "tsconfig.json": JSON.stringify({
+        compilerOptions: {
+          target: "ES2022", module: "ESNext", moduleResolution: "bundler",
+          jsx: "react-jsx", strict: true, noEmit: true, skipLibCheck: false,
+          types: [],
+        },
+        include: ["src/main.tsx"],
+      }),
+      "index.html": `<div id="root"></div><script type="module" src="/src/main.tsx"></script>\n`,
+      "src/css.d.ts": "",
+      "src/index.css": css("../node_modules/@shadalaya/react/dist"),
+      "src/main.tsx": `/// <reference types="vite/client" />
+import { createRoot } from "react-dom/client"
+import { Button, Input, Switch } from "@shadalaya/react"
+import "./index.css"
+
+createRoot(document.getElementById("root")!).render(
+  <>
+    <Input size="touch" />
+    <Switch />
+    <Button>Save</Button>
+  </>,
+)
+`,
+    },
+    // skipLibCheck is left on for the check itself: third-party types are not ours.
+    build: [["npx", ["tsc", "-p", "tsconfig.json", "--skipLibCheck"]], ["npx", ["vite", "build"]]],
+    output: "dist",
+  },
+}
+
+function builtCss(dir) {
+  return readdirSync(dir, { recursive: true })
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(join(dir, file), "utf8"))
+    .join("\n")
+}
+
+for (const [name, { dependencies, files, build, output }] of Object.entries(apps)) {
+  console.log(`\n=== ${name} consumer ===`)
+  const app = join(work, name)
+  write(app, files)
+  run(app, "npm", ["install", "--no-audit", "--no-fund", ...tarballs, ...common, ...dependencies])
+  for (const [command, args] of build) run(app, command, args)
+
+  const styles = builtCss(join(app, output))
+  // Only the package's Switch uses this height, so it proves @source worked.
+  if (!styles.includes("18.4px")) throw new Error(`${name}: component classes are missing from the CSS`)
+  if (!/\[data-theme=("?)dark\1\] \*/.test(styles)) {
+    throw new Error(`${name}: dark: utilities do not match data-theme="dark"`)
+  }
+}
+
+rmSync(work, { recursive: true, force: true })
+console.log("\nConsumer test passed.")

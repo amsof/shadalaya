@@ -5,7 +5,7 @@
   [data-theme="dark"] is an additional selector beside .dark, with the same values.
 */
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);

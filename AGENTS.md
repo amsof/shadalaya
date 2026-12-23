@@ -14,6 +14,7 @@ npm workspace. The root package is private (`shadalaya`). Workspaces are `packag
 - `npm run build` — `npm run build -w` for `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. Not the playground. `theme` has no compile step. `core` and `react` run `tsc`.
 - `npm run typecheck` — builds `@shadalaya/core` first, then typechecks theme, core, and react. React resolves core types from `dist`, which is gitignored. Does not typecheck `apps/playground`.
 - `npm test` — Vitest. Includes `packages/**/*.test.ts`. Does not include `apps/playground`.
+- `npm run test:consumer` — `scripts/consumer-test.mjs` packs the three packages, installs them into fresh Next and Vite apps outside the workspace, and builds them. Needs `npm run build` first and network. Runs in the Bitbucket verify step, so it gates publish. It renders something from every component module, so add a new module there (D031).
 - `npm run dev` — `npm run dev -w @shadalaya/playground`. Imports built packages, so run `npm run build` first.
 - `npm run changeset` — record a version bump. `npm run version-packages` applies it locally. Bitbucket publishes automatically on `main` after verify passes (`npm run release`), so pushing a version bump publishes it. See the Publishing section in the root README. D013 and D022 hold that.
 

@@ -37,13 +37,29 @@ npm run changeset    # record a version bump
 npm run release      # build, then publish public packages
 ```
 
-Consumers import named exports and pull in theme CSS once:
+Consumers need Tailwind v4 in their app:
+
+```sh
+npm install @shadalaya/react @shadalaya/theme tailwindcss
+```
+
+```css
+/* your app's CSS entry, for example src/index.css */
+@import "tailwindcss";
+@import "@shadalaya/theme/tailwind.css";
+@import "@shadalaya/theme/tokens.css";
+
+/* Tailwind skips node_modules, so point it at the components.
+   The path is relative to this CSS file. */
+@source "../node_modules/@shadalaya/react/dist";
+```
 
 ```tsx
-import "@shadalaya/theme/tailwind.css"
-import "@shadalaya/theme/tokens.css"
+import "./index.css"
 import { Button } from "@shadalaya/react"
 ```
+
+Without the `@source` line, the components render unstyled.
 
 Dark mode is the `dark` class or `data-theme="dark"` on an ancestor.
 

@@ -21,9 +21,12 @@ Peer runtime: Tailwind CSS v4. The package depends on `tw-animate-css`. The shad
 | `@shadalaya/theme/atalaya.css` | Opt-in override of shadcn semantic colors with the Atalaya palette. |
 
 ```css
+@import "tailwindcss";
 @import "@shadalaya/theme/tailwind.css";
 @import "@shadalaya/theme/tokens.css";
 ```
+
+With `@shadalaya/react`, also add the `@source` line from its README.
 
 Dark mode is the `dark` class or `data-theme="dark"` on an ancestor.
 

@@ -7,7 +7,7 @@ This package depends on `@shadalaya/core`. It does not depend on `@shadalaya/the
 ## Install
 
 ```sh
-npm install @shadalaya/react @shadalaya/theme
+npm install @shadalaya/react @shadalaya/theme tailwindcss
 ```
 
 Peer dependencies: `react` and `react-dom` at version 18 or newer.
@@ -16,11 +16,27 @@ ESM only. `"sideEffects": false`. Compiled with `tsc`, one file per module. Ther
 
 ## Use
 
+The app needs Tailwind v4, set up with its [Vite](https://tailwindcss.com/docs/installation/using-vite) or PostCSS plugin.
+
+```css
+/* your app's CSS entry, for example src/index.css */
+@import "tailwindcss";
+@import "@shadalaya/theme/tailwind.css";
+@import "@shadalaya/theme/tokens.css";
+
+/* Tailwind skips node_modules, so point it at the components.
+   The path is relative to this CSS file. */
+@source "../node_modules/@shadalaya/react/dist";
+```
+
 ```tsx
-import "@shadalaya/theme/tailwind.css"
-import "@shadalaya/theme/tokens.css"
+import "./index.css"
 import { Button } from "@shadalaya/react"
 ```
+
+Without the `@source` line, the components render unstyled. In a monorepo with hoisted packages, the path may need more `../`.
+
+Modules that need the client are marked `"use client"`, so a Next.js server component can import them. Props that are functions, such as event handlers, still need a client component of your own.
 
 Import named exports from the package root, or from an explicit subpath such as `@shadalaya/react/button`, `@shadalaya/react/hooks/use-mobile`, or `@shadalaya/react/utils/cn`. There is no `"./*"` wildcard. Internal modules are not exported.
 

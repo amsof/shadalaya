@@ -15,6 +15,7 @@
     "build": "npm run build -w @shadalaya/theme -w @shadalaya/core -w @shadalaya/react",
     "typecheck": "npm run build -w @shadalaya/core && npm run typecheck -w @shadalaya/theme -w @shadalaya/core -w @shadalaya/react",
     "test": "vitest run",
+    "test:consumer": "node scripts/consumer-test.mjs",
     "dev": "npm run dev -w @shadalaya/playground",
     "changeset": "changeset",
     "version-packages": "changeset version",
