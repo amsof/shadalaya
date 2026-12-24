@@ -3,24 +3,25 @@ import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog
 import { cn } from "../utils/cn.js"
 
 import { Button } from "./button.js"
+import { withRef } from "../utils/with-ref.js"
 
-function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
+const AlertDialog = /*#__PURE__*/ withRef(function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
-}
+})
 
-function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
+const AlertDialogTrigger = /*#__PURE__*/ withRef(function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
   return (
     <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
   )
-}
+})
 
-function AlertDialogPortal({ ...props }: AlertDialogPrimitive.Portal.Props) {
+const AlertDialogPortal = /*#__PURE__*/ withRef(function AlertDialogPortal({ ...props }: AlertDialogPrimitive.Portal.Props) {
   return (
     <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />
   )
-}
+})
 
-function AlertDialogOverlay({
+const AlertDialogOverlay = /*#__PURE__*/ withRef(function AlertDialogOverlay({
   className,
   ...props
 }: AlertDialogPrimitive.Backdrop.Props) {
@@ -34,9 +35,9 @@ function AlertDialogOverlay({
       {...props}
     />
   )
-}
+})
 
-function AlertDialogContent({
+const AlertDialogContent = /*#__PURE__*/ withRef(function AlertDialogContent({
   className,
   size = "default",
   ...props
@@ -57,9 +58,9 @@ function AlertDialogContent({
       />
     </AlertDialogPortal>
   )
-}
+})
 
-function AlertDialogHeader({
+const AlertDialogHeader = /*#__PURE__*/ withRef(function AlertDialogHeader({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -73,9 +74,9 @@ function AlertDialogHeader({
       {...props}
     />
   )
-}
+})
 
-function AlertDialogFooter({
+const AlertDialogFooter = /*#__PURE__*/ withRef(function AlertDialogFooter({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -89,9 +90,9 @@ function AlertDialogFooter({
       {...props}
     />
   )
-}
+})
 
-function AlertDialogMedia({
+const AlertDialogMedia = /*#__PURE__*/ withRef(function AlertDialogMedia({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -105,9 +106,9 @@ function AlertDialogMedia({
       {...props}
     />
   )
-}
+})
 
-function AlertDialogTitle({
+const AlertDialogTitle = /*#__PURE__*/ withRef(function AlertDialogTitle({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
@@ -121,9 +122,9 @@ function AlertDialogTitle({
       {...props}
     />
   )
-}
+})
 
-function AlertDialogDescription({
+const AlertDialogDescription = /*#__PURE__*/ withRef(function AlertDialogDescription({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
@@ -137,9 +138,9 @@ function AlertDialogDescription({
       {...props}
     />
   )
-}
+})
 
-function AlertDialogAction({
+const AlertDialogAction = /*#__PURE__*/ withRef(function AlertDialogAction({
   className,
   ...props
 }: React.ComponentProps<typeof Button>) {
@@ -150,9 +151,9 @@ function AlertDialogAction({
       {...props}
     />
   )
-}
+})
 
-function AlertDialogCancel({
+const AlertDialogCancel = /*#__PURE__*/ withRef(function AlertDialogCancel({
   className,
   variant = "outline",
   size = "default",
@@ -167,7 +168,7 @@ function AlertDialogCancel({
       {...props}
     />
   )
-}
+})
 
 export {
   AlertDialog,

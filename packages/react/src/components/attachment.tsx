@@ -5,6 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../utils/cn.js"
 
 import { Button } from "./button.js"
+import { withRef } from "../utils/with-ref.js"
 
 const attachmentVariants = cva(
   "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
@@ -24,7 +25,7 @@ const attachmentVariants = cva(
   }
 )
 
-function Attachment({
+const Attachment = /*#__PURE__*/ withRef(function Attachment({
   className,
   state = "done",
   size = "default",
@@ -44,7 +45,7 @@ function Attachment({
       {...props}
     />
   )
-}
+})
 
 const attachmentMediaVariants = cva(
   "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-muted text-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-md group-data-[state=error]/attachment:bg-destructive/10 group-data-[state=error]/attachment:text-destructive group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5",
@@ -62,7 +63,7 @@ const attachmentMediaVariants = cva(
   }
 )
 
-function AttachmentMedia({
+const AttachmentMedia = /*#__PURE__*/ withRef(function AttachmentMedia({
   className,
   variant = "icon",
   ...props
@@ -75,9 +76,9 @@ function AttachmentMedia({
       {...props}
     />
   )
-}
+})
 
-function AttachmentContent({
+const AttachmentContent = /*#__PURE__*/ withRef(function AttachmentContent({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -91,9 +92,9 @@ function AttachmentContent({
       {...props}
     />
   )
-}
+})
 
-function AttachmentTitle({
+const AttachmentTitle = /*#__PURE__*/ withRef(function AttachmentTitle({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -107,9 +108,9 @@ function AttachmentTitle({
       {...props}
     />
   )
-}
+})
 
-function AttachmentDescription({
+const AttachmentDescription = /*#__PURE__*/ withRef(function AttachmentDescription({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -124,9 +125,9 @@ function AttachmentDescription({
       {...props}
     />
   )
-}
+})
 
-function AttachmentActions({
+const AttachmentActions = /*#__PURE__*/ withRef(function AttachmentActions({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -140,9 +141,9 @@ function AttachmentActions({
       {...props}
     />
   )
-}
+})
 
-function AttachmentAction({
+const AttachmentAction = /*#__PURE__*/ withRef(function AttachmentAction({
   className,
   variant,
   size = "icon-xs",
@@ -157,9 +158,9 @@ function AttachmentAction({
       {...props}
     />
   )
-}
+})
 
-function AttachmentTrigger({
+const AttachmentTrigger = /*#__PURE__*/ withRef(function AttachmentTrigger({
   className,
   render,
   type,
@@ -179,9 +180,9 @@ function AttachmentTrigger({
       slot: "attachment-trigger",
     },
   })
-}
+})
 
-function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
+const AttachmentGroup = /*#__PURE__*/ withRef(function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="attachment-group"
@@ -192,7 +193,7 @@ function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
 export {
   Attachment,

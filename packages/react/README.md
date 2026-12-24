@@ -12,6 +12,8 @@ npm install @shadalaya/react @shadalaya/theme tailwindcss
 
 Peer dependencies: `react` and `react-dom` at version 18 or newer.
 
+On React 18, npm and pnpm warn that `@shadcn/react` wants React 19. The install is fine: `MessageScroller` and `Questionnaire` are tested on 18. One difference there: the hidden `MessageScrollerButton` stays visible to screen readers, because React 18 drops `inert`.
+
 ESM only. `"sideEffects": false`. Compiled with `tsc`, one file per module. There is no CJS build and no bundler.
 
 ## Use

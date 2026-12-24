@@ -1,7 +1,8 @@
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Empty({ className, ...props }: React.ComponentProps<"div">) {
+const Empty = /*#__PURE__*/ withRef(function Empty({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty"
@@ -12,9 +13,9 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
+const EmptyHeader = /*#__PURE__*/ withRef(function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-header"
@@ -22,7 +23,7 @@ function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
 const emptyMediaVariants = cva(
   "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
@@ -39,7 +40,7 @@ const emptyMediaVariants = cva(
   }
 )
 
-function EmptyMedia({
+const EmptyMedia = /*#__PURE__*/ withRef(function EmptyMedia({
   className,
   variant = "default",
   ...props
@@ -52,9 +53,9 @@ function EmptyMedia({
       {...props}
     />
   )
-}
+})
 
-function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
+const EmptyTitle = /*#__PURE__*/ withRef(function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-title"
@@ -65,9 +66,9 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
+const EmptyDescription = /*#__PURE__*/ withRef(function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <div
       data-slot="empty-description"
@@ -78,9 +79,9 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
       {...props}
     />
   )
-}
+})
 
-function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
+const EmptyContent = /*#__PURE__*/ withRef(function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-content"
@@ -91,7 +92,7 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
 export {
   Empty,

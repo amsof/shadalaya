@@ -1,7 +1,8 @@
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Separator({
+const Separator = /*#__PURE__*/ withRef(function Separator({
   className,
   orientation = "horizontal",
   ...props
@@ -17,6 +18,6 @@ function Separator({
       {...props}
     />
   )
-}
+})
 
 export { Separator }

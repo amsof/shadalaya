@@ -222,3 +222,15 @@ Do not restore the stock `.dark`-only variant, including when the shadcn CLI rew
 `CommandDialog` renders its `sr-only` `DialogHeader`, with title and description, inside `DialogContent`. Outside it, a closed dialog left that text in the page. This is a manual edit to a copied registry file (D010) in `command.tsx`. `packages/react/command-dialog.test.ts` covers it.
 
 Do not move the header outside `DialogContent`, including when regenerating `command.tsx`.
+
+## D034 — 2026-12-23 — active
+
+`@shadalaya/react` supports React 18 as well as 19. Requiring React 19 in a 2.0 was rejected because some downstream apps are still on 18. React 18 strips `ref` from plain function components, so every component in `packages/react/src/components/` is wrapped in `withRef` (`packages/react/src/utils/with-ref.ts`, not exported). It uses `forwardRef` only when React is older than 19 and otherwise returns the component unchanged. `scripts/forward-refs.mjs` applies the wrapper; run it again after regenerating shadcn source (D010). These are edits to copied registry files. A new component is wrapped too.
+
+`@types/react` and `@types/react-dom` are optional peers of `@shadalaya/react`. `@shadcn/react` peers React 19, and without them npm nested React 19 types inside the package, which broke typecheck in React 18 apps.
+
+This extends D031: `scripts/consumer-test.mjs` first runs `forward-refs.mjs --check`, and also builds a React 18 app that typechecks, renders in jsdom, and checks refs. `packages/react/with-ref.test.ts` covers the helper.
+
+Known limits, accepted: on React 18, npm warns about `@shadcn/react`'s peer, and the hidden `MessageScrollerButton` stays visible to screen readers because React 18 drops `inert`.
+
+Do not drop React 18 from the peer range or require React 19 without the user asking. Do not add or regenerate a component without `withRef`. Do not export `withRef`. Do not remove the optional `@types` peers. Do not drop the React 18 app or the `--check` step from the consumer test.

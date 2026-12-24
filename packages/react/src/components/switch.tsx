@@ -1,7 +1,8 @@
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Switch({
+const Switch = /*#__PURE__*/ withRef(function Switch({
   className,
   size = "default",
   ...props
@@ -24,6 +25,6 @@ function Switch({
       />
     </SwitchPrimitive.Root>
   )
-}
+})
 
 export { Switch }

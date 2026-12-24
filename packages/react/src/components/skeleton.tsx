@@ -1,6 +1,7 @@
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
+const Skeleton = /*#__PURE__*/ withRef(function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="skeleton"
@@ -8,6 +9,6 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
 export { Skeleton }

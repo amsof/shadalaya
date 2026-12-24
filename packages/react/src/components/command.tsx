@@ -16,8 +16,9 @@ import {
   InputGroup,
   InputGroupAddon,
 } from "./input-group.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Command({
+const Command = /*#__PURE__*/ withRef(function Command({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive>) {
@@ -31,9 +32,9 @@ function Command({
       {...props}
     />
   )
-}
+})
 
-function CommandDialog({
+const CommandDialog = /*#__PURE__*/ withRef(function CommandDialog({
   title = "Command Palette",
   description = "Search for a command to run...",
   children,
@@ -65,9 +66,9 @@ function CommandDialog({
       </DialogContent>
     </Dialog>
   )
-}
+})
 
-function CommandInput({
+const CommandInput = /*#__PURE__*/ withRef(function CommandInput({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
@@ -90,9 +91,9 @@ function CommandInput({
       </InputGroup>
     </div>
   )
-}
+})
 
-function CommandList({
+const CommandList = /*#__PURE__*/ withRef(function CommandList({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
@@ -106,9 +107,9 @@ function CommandList({
       {...props}
     />
   )
-}
+})
 
-function CommandEmpty({
+const CommandEmpty = /*#__PURE__*/ withRef(function CommandEmpty({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
@@ -119,9 +120,9 @@ function CommandEmpty({
       {...props}
     />
   )
-}
+})
 
-function CommandGroup({
+const CommandGroup = /*#__PURE__*/ withRef(function CommandGroup({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Group>) {
@@ -135,9 +136,9 @@ function CommandGroup({
       {...props}
     />
   )
-}
+})
 
-function CommandSeparator({
+const CommandSeparator = /*#__PURE__*/ withRef(function CommandSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Separator>) {
@@ -148,9 +149,9 @@ function CommandSeparator({
       {...props}
     />
   )
-}
+})
 
-function CommandItem({
+const CommandItem = /*#__PURE__*/ withRef(function CommandItem({
   className,
   children,
   ...props
@@ -170,9 +171,9 @@ function CommandItem({
       />
     </CommandPrimitive.Item>
   )
-}
+})
 
-function CommandShortcut({
+const CommandShortcut = /*#__PURE__*/ withRef(function CommandShortcut({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -186,7 +187,7 @@ function CommandShortcut({
       {...props}
     />
   )
-}
+})
 
 export {
   Command,

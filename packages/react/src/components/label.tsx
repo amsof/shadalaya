@@ -1,7 +1,8 @@
 import * as React from "react"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Label({ className, ...props }: React.ComponentProps<"label">) {
+const Label = /*#__PURE__*/ withRef(function Label({ className, ...props }: React.ComponentProps<"label">) {
   return (
     <label
       data-slot="label"
@@ -12,6 +13,6 @@ function Label({ className, ...props }: React.ComponentProps<"label">) {
       {...props}
     />
   )
-}
+})
 
 export { Label }

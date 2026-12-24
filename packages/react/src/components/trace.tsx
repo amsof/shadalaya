@@ -7,8 +7,9 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "./collapsible.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Trace({ className, ...props }: React.ComponentProps<"div">) {
+const Trace = /*#__PURE__*/ withRef(function Trace({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="trace"
@@ -19,9 +20,9 @@ function Trace({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function TraceLine({
+const TraceLine = /*#__PURE__*/ withRef(function TraceLine({
   className,
   status,
   ...props
@@ -39,9 +40,9 @@ function TraceLine({
       {...props}
     />
   )
-}
+})
 
-function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
+const TraceIcon = /*#__PURE__*/ withRef(function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="trace-icon"
@@ -53,9 +54,9 @@ function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
       {...props}
     />
   )
-}
+})
 
-function TraceTitle({ className, ...props }: React.ComponentProps<"span">) {
+const TraceTitle = /*#__PURE__*/ withRef(function TraceTitle({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="trace-title"
@@ -63,9 +64,9 @@ function TraceTitle({ className, ...props }: React.ComponentProps<"span">) {
       {...props}
     />
   )
-}
+})
 
-function TraceDescription({
+const TraceDescription = /*#__PURE__*/ withRef(function TraceDescription({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -79,9 +80,9 @@ function TraceDescription({
       {...props}
     />
   )
-}
+})
 
-function TraceCollapsible({
+const TraceCollapsible = /*#__PURE__*/ withRef(function TraceCollapsible({
   className,
   ...props
 }: Omit<React.ComponentProps<typeof Collapsible>, "open"> &
@@ -101,9 +102,9 @@ function TraceCollapsible({
       {...props}
     />
   )
-}
+})
 
-function TraceCollapsibleTrigger({
+const TraceCollapsibleTrigger = /*#__PURE__*/ withRef(function TraceCollapsibleTrigger({
   className,
   children,
   ...props
@@ -124,9 +125,9 @@ function TraceCollapsibleTrigger({
       </TraceIcon>
     </CollapsibleTrigger>
   )
-}
+})
 
-function TraceCollapsibleContent({
+const TraceCollapsibleContent = /*#__PURE__*/ withRef(function TraceCollapsibleContent({
   className,
   children,
   ...props
@@ -148,7 +149,7 @@ function TraceCollapsibleContent({
       </div>
     </CollapsibleContent>
   )
-}
+})
 
 export {
   Trace,

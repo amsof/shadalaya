@@ -1,8 +1,9 @@
 import * as React from "react"
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function ScrollArea({
+const ScrollArea = /*#__PURE__*/ withRef(function ScrollArea({
   className,
   children,
   ...props
@@ -23,9 +24,9 @@ function ScrollArea({
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
   )
-}
+})
 
-function ScrollBar({
+const ScrollBar = /*#__PURE__*/ withRef(function ScrollBar({
   className,
   orientation = "vertical",
   ...props
@@ -47,6 +48,6 @@ function ScrollBar({
       />
     </ScrollAreaPrimitive.Scrollbar>
   )
-}
+})
 
 export { ScrollArea, ScrollBar }

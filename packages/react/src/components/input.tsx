@@ -1,13 +1,14 @@
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
 type InputProps = Omit<React.ComponentProps<"input">, "size"> & {
   /** `touch` is 44px tall. Replaces the native `size` attribute. */
   size?: "default" | "touch"
 }
 
-function Input({ className, type, size = "default", ...props }: InputProps) {
+const Input = /*#__PURE__*/ withRef(function Input({ className, type, size = "default", ...props }: InputProps) {
   return (
     <InputPrimitive
       type={type}
@@ -20,6 +21,6 @@ function Input({ className, type, size = "default", ...props }: InputProps) {
       {...props}
     />
   )
-}
+})
 
 export { Input }

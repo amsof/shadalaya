@@ -24,6 +24,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "./tooltip.js"
+import { withRef } from "../utils/with-ref.js"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -53,7 +54,7 @@ function useSidebar() {
   return context
 }
 
-function SidebarProvider({
+const SidebarProvider = /*#__PURE__*/ withRef(function SidebarProvider({
   defaultOpen = true,
   open: openProp,
   onOpenChange: setOpenProp,
@@ -147,9 +148,9 @@ function SidebarProvider({
       </div>
     </SidebarContext.Provider>
   )
-}
+})
 
-function Sidebar({
+const Sidebar = /*#__PURE__*/ withRef(function Sidebar({
   side = "left",
   variant = "sidebar",
   collapsible = "offcanvas",
@@ -249,9 +250,9 @@ function Sidebar({
       </div>
     </div>
   )
-}
+})
 
-function SidebarTrigger({
+const SidebarTrigger = /*#__PURE__*/ withRef(function SidebarTrigger({
   className,
   onClick,
   ...props
@@ -277,9 +278,9 @@ function SidebarTrigger({
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )
-}
+})
 
-function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
+const SidebarRail = /*#__PURE__*/ withRef(function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   const { toggleSidebar } = useSidebar()
 
   return (
@@ -302,9 +303,9 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
       {...props}
     />
   )
-}
+})
 
-function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
+const SidebarInset = /*#__PURE__*/ withRef(function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
       data-slot="sidebar-inset"
@@ -315,9 +316,9 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
       {...props}
     />
   )
-}
+})
 
-function SidebarInput({
+const SidebarInput = /*#__PURE__*/ withRef(function SidebarInput({
   className,
   ...props
 }: React.ComponentProps<typeof Input>) {
@@ -329,9 +330,9 @@ function SidebarInput({
       {...props}
     />
   )
-}
+})
 
-function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
+const SidebarHeader = /*#__PURE__*/ withRef(function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-header"
@@ -340,9 +341,9 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
+const SidebarFooter = /*#__PURE__*/ withRef(function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-footer"
@@ -351,9 +352,9 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function SidebarSeparator({
+const SidebarSeparator = /*#__PURE__*/ withRef(function SidebarSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof Separator>) {
@@ -365,9 +366,9 @@ function SidebarSeparator({
       {...props}
     />
   )
-}
+})
 
-function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
+const SidebarContent = /*#__PURE__*/ withRef(function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-content"
@@ -379,9 +380,9 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
+const SidebarGroup = /*#__PURE__*/ withRef(function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-group"
@@ -390,9 +391,9 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function SidebarGroupLabel({
+const SidebarGroupLabel = /*#__PURE__*/ withRef(function SidebarGroupLabel({
   className,
   render,
   ...props
@@ -414,9 +415,9 @@ function SidebarGroupLabel({
       sidebar: "group-label",
     },
   })
-}
+})
 
-function SidebarGroupAction({
+const SidebarGroupAction = /*#__PURE__*/ withRef(function SidebarGroupAction({
   className,
   render,
   ...props
@@ -438,9 +439,9 @@ function SidebarGroupAction({
       sidebar: "group-action",
     },
   })
-}
+})
 
-function SidebarGroupContent({
+const SidebarGroupContent = /*#__PURE__*/ withRef(function SidebarGroupContent({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -452,9 +453,9 @@ function SidebarGroupContent({
       {...props}
     />
   )
-}
+})
 
-function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
+const SidebarMenu = /*#__PURE__*/ withRef(function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="sidebar-menu"
@@ -463,9 +464,9 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
       {...props}
     />
   )
-}
+})
 
-function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
+const SidebarMenuItem = /*#__PURE__*/ withRef(function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="sidebar-menu-item"
@@ -474,7 +475,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
       {...props}
     />
   )
-}
+})
 
 const sidebarMenuButtonVariants = cva(
   "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
@@ -498,7 +499,7 @@ const sidebarMenuButtonVariants = cva(
   }
 )
 
-function SidebarMenuButton({
+const SidebarMenuButton = /*#__PURE__*/ withRef(function SidebarMenuButton({
   render,
   isActive = false,
   variant = "default",
@@ -550,9 +551,9 @@ function SidebarMenuButton({
       />
     </Tooltip>
   )
-}
+})
 
-function SidebarMenuAction({
+const SidebarMenuAction = /*#__PURE__*/ withRef(function SidebarMenuAction({
   className,
   render,
   showOnHover = false,
@@ -580,9 +581,9 @@ function SidebarMenuAction({
       sidebar: "menu-action",
     },
   })
-}
+})
 
-function SidebarMenuBadge({
+const SidebarMenuBadge = /*#__PURE__*/ withRef(function SidebarMenuBadge({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -597,9 +598,9 @@ function SidebarMenuBadge({
       {...props}
     />
   )
-}
+})
 
-function SidebarMenuSkeleton({
+const SidebarMenuSkeleton = /*#__PURE__*/ withRef(function SidebarMenuSkeleton({
   className,
   showIcon = false,
   ...props
@@ -635,9 +636,9 @@ function SidebarMenuSkeleton({
       />
     </div>
   )
-}
+})
 
-function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
+const SidebarMenuSub = /*#__PURE__*/ withRef(function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="sidebar-menu-sub"
@@ -649,9 +650,9 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
       {...props}
     />
   )
-}
+})
 
-function SidebarMenuSubItem({
+const SidebarMenuSubItem = /*#__PURE__*/ withRef(function SidebarMenuSubItem({
   className,
   ...props
 }: React.ComponentProps<"li">) {
@@ -663,9 +664,9 @@ function SidebarMenuSubItem({
       {...props}
     />
   )
-}
+})
 
-function SidebarMenuSubButton({
+const SidebarMenuSubButton = /*#__PURE__*/ withRef(function SidebarMenuSubButton({
   render,
   size = "md",
   isActive = false,
@@ -695,7 +696,7 @@ function SidebarMenuSubButton({
       active: isActive,
     },
   })
-}
+})
 
 export {
   Sidebar,

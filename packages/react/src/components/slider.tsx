@@ -1,7 +1,8 @@
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Slider({
+const Slider = /*#__PURE__*/ withRef(function Slider({
   className,
   defaultValue,
   value,
@@ -46,6 +47,6 @@ function Slider({
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
   )
-}
+})
 
 export { Slider }

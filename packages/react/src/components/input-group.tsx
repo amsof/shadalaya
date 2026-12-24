@@ -7,8 +7,9 @@ import { cn } from "../utils/cn.js"
 import { Button } from "./button.js"
 import { Input } from "./input.js"
 import { Textarea } from "./textarea.js"
+import { withRef } from "../utils/with-ref.js"
 
-function InputGroup({
+const InputGroup = /*#__PURE__*/ withRef(function InputGroup({
   className,
   size = "default",
   ...props
@@ -28,7 +29,7 @@ function InputGroup({
       {...props}
     />
   )
-}
+})
 
 const inputGroupAddonVariants = cva(
   "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm group-data-[size=touch]/input-group:self-stretch font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
@@ -51,7 +52,7 @@ const inputGroupAddonVariants = cva(
   }
 )
 
-function InputGroupAddon({
+const InputGroupAddon = /*#__PURE__*/ withRef(function InputGroupAddon({
   className,
   align = "inline-start",
   ...props
@@ -71,7 +72,7 @@ function InputGroupAddon({
       {...props}
     />
   )
-}
+})
 
 const inputGroupButtonVariants = cva(
   "flex items-center gap-2 text-sm shadow-none",
@@ -91,7 +92,7 @@ const inputGroupButtonVariants = cva(
   }
 )
 
-function InputGroupButton({
+const InputGroupButton = /*#__PURE__*/ withRef(function InputGroupButton({
   className,
   type = "button",
   variant = "ghost",
@@ -110,9 +111,9 @@ function InputGroupButton({
       {...props}
     />
   )
-}
+})
 
-function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
+const InputGroupText = /*#__PURE__*/ withRef(function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       className={cn(
@@ -122,9 +123,9 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
       {...props}
     />
   )
-}
+})
 
-function InputGroupInput({
+const InputGroupInput = /*#__PURE__*/ withRef(function InputGroupInput({
   className,
   ...props
 }: Omit<React.ComponentProps<"input">, "size">) {
@@ -138,9 +139,9 @@ function InputGroupInput({
       {...props}
     />
   )
-}
+})
 
-function InputGroupTextarea({
+const InputGroupTextarea = /*#__PURE__*/ withRef(function InputGroupTextarea({
   className,
   ...props
 }: React.ComponentProps<"textarea">) {
@@ -154,7 +155,7 @@ function InputGroupTextarea({
       {...props}
     />
   )
-}
+})
 
 export {
   InputGroup,

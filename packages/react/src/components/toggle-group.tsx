@@ -7,6 +7,7 @@ import { type VariantProps } from "class-variance-authority"
 import { cn } from "../utils/cn.js"
 
 import { toggleVariants } from "./toggle.js"
+import { withRef } from "../utils/with-ref.js"
 
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
@@ -20,7 +21,7 @@ const ToggleGroupContext = React.createContext<
   orientation: "horizontal",
 })
 
-function ToggleGroup({
+const ToggleGroup = /*#__PURE__*/ withRef(function ToggleGroup({
   className,
   variant,
   size,
@@ -54,9 +55,9 @@ function ToggleGroup({
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>
   )
-}
+})
 
-function ToggleGroupItem({
+const ToggleGroupItem = /*#__PURE__*/ withRef(function ToggleGroupItem({
   className,
   children,
   variant = "default",
@@ -84,6 +85,6 @@ function ToggleGroupItem({
       {children}
     </TogglePrimitive>
   )
-}
+})
 
 export { ToggleGroup, ToggleGroupItem }

@@ -6,6 +6,7 @@ import { cn } from "../utils/cn.js"
 
 import { Button } from "./button.js"
 import { CheckIcon, CopyIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
 const codeBlockVariants = cva(
   "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 data-[size=sm]:text-xs",
@@ -24,7 +25,7 @@ const codeBlockVariants = cva(
   }
 )
 
-function CodeBlock({
+const CodeBlock = /*#__PURE__*/ withRef(function CodeBlock({
   className,
   variant = "default",
   size = "default",
@@ -40,9 +41,9 @@ function CodeBlock({
       {...props}
     />
   )
-}
+})
 
-function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
+const CodeBlockHeader = /*#__PURE__*/ withRef(function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="code-block-header"
@@ -53,9 +54,9 @@ function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
+const CodeBlockTitle = /*#__PURE__*/ withRef(function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="code-block-title"
@@ -66,9 +67,9 @@ function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function CodeBlockActions({
+const CodeBlockActions = /*#__PURE__*/ withRef(function CodeBlockActions({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -82,9 +83,9 @@ function CodeBlockActions({
       {...props}
     />
   )
-}
+})
 
-function CodeBlockCopyButton({
+const CodeBlockCopyButton = /*#__PURE__*/ withRef(function CodeBlockCopyButton({
   value,
   variant = "ghost",
   size = "icon-xs",
@@ -134,9 +135,9 @@ function CodeBlockCopyButton({
       </span>
     </>
   )
-}
+})
 
-function CodeBlockContent({
+const CodeBlockContent = /*#__PURE__*/ withRef(function CodeBlockContent({
   className,
   children,
   style,
@@ -178,7 +179,7 @@ function CodeBlockContent({
       </code>
     </pre>
   )
-}
+})
 
 const codeBlockLineVariants = cva(
   "relative -mx-3 block min-h-lh px-3 group-data-[size=sm]/code-block:-mx-2.5 group-data-[size=sm]/code-block:px-2.5 before:min-w-6 before:text-end before:text-muted-foreground after:absolute after:start-1 after:top-0 after:text-muted-foreground after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-3 in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_'']",
@@ -197,7 +198,7 @@ const codeBlockLineVariants = cva(
   }
 )
 
-function CodeBlockLine({
+const CodeBlockLine = /*#__PURE__*/ withRef(function CodeBlockLine({
   className,
   variant = "default",
   children,
@@ -222,9 +223,9 @@ function CodeBlockLine({
       </span>
     </span>
   )
-}
+})
 
-function CodeBlockFooter({ className, ...props }: React.ComponentProps<"div">) {
+const CodeBlockFooter = /*#__PURE__*/ withRef(function CodeBlockFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="code-block-footer"
@@ -235,7 +236,7 @@ function CodeBlockFooter({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
 export {
   CodeBlock,

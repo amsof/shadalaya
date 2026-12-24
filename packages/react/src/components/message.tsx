@@ -1,7 +1,8 @@
 import * as React from "react"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function MessageGroup({ className, ...props }: React.ComponentProps<"div">) {
+const MessageGroup = /*#__PURE__*/ withRef(function MessageGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-group"
@@ -9,9 +10,9 @@ function MessageGroup({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function Message({
+const Message = /*#__PURE__*/ withRef(function Message({
   className,
   align = "start",
   ...props
@@ -27,9 +28,9 @@ function Message({
       {...props}
     />
   )
-}
+})
 
-function MessageAvatar({ className, ...props }: React.ComponentProps<"div">) {
+const MessageAvatar = /*#__PURE__*/ withRef(function MessageAvatar({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-avatar"
@@ -40,9 +41,9 @@ function MessageAvatar({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
+const MessageContent = /*#__PURE__*/ withRef(function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-content"
@@ -53,9 +54,9 @@ function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function MessageHeader({ className, ...props }: React.ComponentProps<"div">) {
+const MessageHeader = /*#__PURE__*/ withRef(function MessageHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-header"
@@ -66,9 +67,9 @@ function MessageHeader({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function MessageFooter({ className, ...props }: React.ComponentProps<"div">) {
+const MessageFooter = /*#__PURE__*/ withRef(function MessageFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-footer"
@@ -79,7 +80,7 @@ function MessageFooter({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
 export {
   MessageGroup,

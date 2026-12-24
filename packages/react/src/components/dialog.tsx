@@ -4,24 +4,25 @@ import { cn } from "../utils/cn.js"
 
 import { Button } from "./button.js"
 import { XIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
-function Dialog({ ...props }: DialogPrimitive.Root.Props) {
+const Dialog = /*#__PURE__*/ withRef(function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
-}
+})
 
-function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
+const DialogTrigger = /*#__PURE__*/ withRef(function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
-}
+})
 
-function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
+const DialogPortal = /*#__PURE__*/ withRef(function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
-}
+})
 
-function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
+const DialogClose = /*#__PURE__*/ withRef(function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
-}
+})
 
-function DialogOverlay({
+const DialogOverlay = /*#__PURE__*/ withRef(function DialogOverlay({
   className,
   ...props
 }: DialogPrimitive.Backdrop.Props) {
@@ -35,9 +36,9 @@ function DialogOverlay({
       {...props}
     />
   )
-}
+})
 
-function DialogContent({
+const DialogContent = /*#__PURE__*/ withRef(function DialogContent({
   className,
   children,
   showCloseButton = true,
@@ -76,9 +77,9 @@ function DialogContent({
       </DialogPrimitive.Popup>
     </DialogPortal>
   )
-}
+})
 
-function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+const DialogHeader = /*#__PURE__*/ withRef(function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
@@ -86,9 +87,9 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function DialogFooter({
+const DialogFooter = /*#__PURE__*/ withRef(function DialogFooter({
   className,
   showCloseButton = false,
   children,
@@ -113,9 +114,9 @@ function DialogFooter({
       )}
     </div>
   )
-}
+})
 
-function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
+const DialogTitle = /*#__PURE__*/ withRef(function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
@@ -126,9 +127,9 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
       {...props}
     />
   )
-}
+})
 
-function DialogDescription({
+const DialogDescription = /*#__PURE__*/ withRef(function DialogDescription({
   className,
   ...props
 }: DialogPrimitive.Description.Props) {
@@ -142,7 +143,7 @@ function DialogDescription({
       {...props}
     />
   )
-}
+})
 
 export {
   Dialog,

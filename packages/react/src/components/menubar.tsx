@@ -19,8 +19,9 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "./dropdown-menu.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Menubar({ className, ...props }: MenubarPrimitive.Props) {
+const Menubar = /*#__PURE__*/ withRef(function Menubar({ className, ...props }: MenubarPrimitive.Props) {
   return (
     <MenubarPrimitive
       data-slot="menubar"
@@ -31,25 +32,25 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
       {...props}
     />
   )
-}
+})
 
-function MenubarMenu({ ...props }: React.ComponentProps<typeof DropdownMenu>) {
+const MenubarMenu = /*#__PURE__*/ withRef(function MenubarMenu({ ...props }: React.ComponentProps<typeof DropdownMenu>) {
   return <DropdownMenu data-slot="menubar-menu" {...props} />
-}
+})
 
-function MenubarGroup({
+const MenubarGroup = /*#__PURE__*/ withRef(function MenubarGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuGroup>) {
   return <DropdownMenuGroup data-slot="menubar-group" {...props} />
-}
+})
 
-function MenubarPortal({
+const MenubarPortal = /*#__PURE__*/ withRef(function MenubarPortal({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPortal>) {
   return <DropdownMenuPortal data-slot="menubar-portal" {...props} />
-}
+})
 
-function MenubarTrigger({
+const MenubarTrigger = /*#__PURE__*/ withRef(function MenubarTrigger({
   className,
   ...props
 }: React.ComponentProps<typeof DropdownMenuTrigger>) {
@@ -63,9 +64,9 @@ function MenubarTrigger({
       {...props}
     />
   )
-}
+})
 
-function MenubarContent({
+const MenubarContent = /*#__PURE__*/ withRef(function MenubarContent({
   className,
   align = "start",
   alignOffset = -4,
@@ -85,9 +86,9 @@ function MenubarContent({
       {...props}
     />
   )
-}
+})
 
-function MenubarItem({
+const MenubarItem = /*#__PURE__*/ withRef(function MenubarItem({
   className,
   inset,
   variant = "default",
@@ -105,9 +106,9 @@ function MenubarItem({
       {...props}
     />
   )
-}
+})
 
-function MenubarCheckboxItem({
+const MenubarCheckboxItem = /*#__PURE__*/ withRef(function MenubarCheckboxItem({
   className,
   children,
   checked,
@@ -136,15 +137,15 @@ function MenubarCheckboxItem({
       {children}
     </MenuPrimitive.CheckboxItem>
   )
-}
+})
 
-function MenubarRadioGroup({
+const MenubarRadioGroup = /*#__PURE__*/ withRef(function MenubarRadioGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuRadioGroup>) {
   return <DropdownMenuRadioGroup data-slot="menubar-radio-group" {...props} />
-}
+})
 
-function MenubarRadioItem({
+const MenubarRadioItem = /*#__PURE__*/ withRef(function MenubarRadioItem({
   className,
   children,
   inset,
@@ -171,9 +172,9 @@ function MenubarRadioItem({
       {children}
     </MenuPrimitive.RadioItem>
   )
-}
+})
 
-function MenubarLabel({
+const MenubarLabel = /*#__PURE__*/ withRef(function MenubarLabel({
   className,
   inset,
   ...props
@@ -191,9 +192,9 @@ function MenubarLabel({
       {...props}
     />
   )
-}
+})
 
-function MenubarSeparator({
+const MenubarSeparator = /*#__PURE__*/ withRef(function MenubarSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof DropdownMenuSeparator>) {
@@ -204,9 +205,9 @@ function MenubarSeparator({
       {...props}
     />
   )
-}
+})
 
-function MenubarShortcut({
+const MenubarShortcut = /*#__PURE__*/ withRef(function MenubarShortcut({
   className,
   ...props
 }: React.ComponentProps<typeof DropdownMenuShortcut>) {
@@ -220,15 +221,15 @@ function MenubarShortcut({
       {...props}
     />
   )
-}
+})
 
-function MenubarSub({
+const MenubarSub = /*#__PURE__*/ withRef(function MenubarSub({
   ...props
 }: React.ComponentProps<typeof DropdownMenuSub>) {
   return <DropdownMenuSub data-slot="menubar-sub" {...props} />
-}
+})
 
-function MenubarSubTrigger({
+const MenubarSubTrigger = /*#__PURE__*/ withRef(function MenubarSubTrigger({
   className,
   inset,
   ...props
@@ -246,9 +247,9 @@ function MenubarSubTrigger({
       {...props}
     />
   )
-}
+})
 
-function MenubarSubContent({
+const MenubarSubContent = /*#__PURE__*/ withRef(function MenubarSubContent({
   className,
   ...props
 }: React.ComponentProps<typeof DropdownMenuSubContent>) {
@@ -262,7 +263,7 @@ function MenubarSubContent({
       {...props}
     />
   )
-}
+})
 
 export {
   Menubar,

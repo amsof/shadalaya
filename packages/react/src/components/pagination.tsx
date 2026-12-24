@@ -3,8 +3,9 @@ import { cn } from "../utils/cn.js"
 
 import { Button } from "./button.js"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
-function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
+const Pagination = /*#__PURE__*/ withRef(function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
       role="navigation"
@@ -14,9 +15,9 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
       {...props}
     />
   )
-}
+})
 
-function PaginationContent({
+const PaginationContent = /*#__PURE__*/ withRef(function PaginationContent({
   className,
   ...props
 }: React.ComponentProps<"ul">) {
@@ -27,18 +28,18 @@ function PaginationContent({
       {...props}
     />
   )
-}
+})
 
-function PaginationItem({ ...props }: React.ComponentProps<"li">) {
+const PaginationItem = /*#__PURE__*/ withRef(function PaginationItem({ ...props }: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />
-}
+})
 
 type PaginationLinkProps = {
   isActive?: boolean
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
   React.ComponentProps<"a">
 
-function PaginationLink({
+const PaginationLink = /*#__PURE__*/ withRef(function PaginationLink({
   className,
   isActive,
   size = "icon",
@@ -60,9 +61,9 @@ function PaginationLink({
       }
     />
   )
-}
+})
 
-function PaginationPrevious({
+const PaginationPrevious = /*#__PURE__*/ withRef(function PaginationPrevious({
   className,
   text = "Previous",
   ...props
@@ -81,9 +82,9 @@ function PaginationPrevious({
       <span className="hidden sm:block">{text}</span>
     </PaginationLink>
   )
-}
+})
 
-function PaginationNext({
+const PaginationNext = /*#__PURE__*/ withRef(function PaginationNext({
   className,
   text = "Next",
   ...props
@@ -102,9 +103,9 @@ function PaginationNext({
       />
     </PaginationLink>
   )
-}
+})
 
-function PaginationEllipsis({
+const PaginationEllipsis = /*#__PURE__*/ withRef(function PaginationEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -123,7 +124,7 @@ function PaginationEllipsis({
       <span className="sr-only">More pages</span>
     </span>
   )
-}
+})
 
 export {
   Pagination,

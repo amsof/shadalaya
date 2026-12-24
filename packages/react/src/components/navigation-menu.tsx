@@ -2,9 +2,10 @@ import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/naviga
 import { cva } from "class-variance-authority"
 import { cn } from "../utils/cn.js"
 import { ChevronDownIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
 
-function NavigationMenu({
+const NavigationMenu = /*#__PURE__*/ withRef(function NavigationMenu({
   align = "start",
   className,
   children,
@@ -24,9 +25,9 @@ function NavigationMenu({
       <NavigationMenuPositioner align={align} />
     </NavigationMenuPrimitive.Root>
   )
-}
+})
 
-function NavigationMenuList({
+const NavigationMenuList = /*#__PURE__*/ withRef(function NavigationMenuList({
   className,
   ...props
 }: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.List>) {
@@ -40,9 +41,9 @@ function NavigationMenuList({
       {...props}
     />
   )
-}
+})
 
-function NavigationMenuItem({
+const NavigationMenuItem = /*#__PURE__*/ withRef(function NavigationMenuItem({
   className,
   ...props
 }: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Item>) {
@@ -53,13 +54,13 @@ function NavigationMenuItem({
       {...props}
     />
   )
-}
+})
 
 const navigationMenuTriggerStyle = cva(
   "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted"
 )
 
-function NavigationMenuTrigger({
+const NavigationMenuTrigger = /*#__PURE__*/ withRef(function NavigationMenuTrigger({
   className,
   children,
   ...props
@@ -77,9 +78,9 @@ function NavigationMenuTrigger({
       />
     </NavigationMenuPrimitive.Trigger>
   )
-}
+})
 
-function NavigationMenuContent({
+const NavigationMenuContent = /*#__PURE__*/ withRef(function NavigationMenuContent({
   className,
   ...props
 }: NavigationMenuPrimitive.Content.Props) {
@@ -93,9 +94,9 @@ function NavigationMenuContent({
       {...props}
     />
   )
-}
+})
 
-function NavigationMenuPositioner({
+const NavigationMenuPositioner = /*#__PURE__*/ withRef(function NavigationMenuPositioner({
   className,
   side = "bottom",
   sideOffset = 8,
@@ -122,9 +123,9 @@ function NavigationMenuPositioner({
       </NavigationMenuPrimitive.Positioner>
     </NavigationMenuPrimitive.Portal>
   )
-}
+})
 
-function NavigationMenuLink({
+const NavigationMenuLink = /*#__PURE__*/ withRef(function NavigationMenuLink({
   className,
   ...props
 }: NavigationMenuPrimitive.Link.Props) {
@@ -138,9 +139,9 @@ function NavigationMenuLink({
       {...props}
     />
   )
-}
+})
 
-function NavigationMenuIndicator({
+const NavigationMenuIndicator = /*#__PURE__*/ withRef(function NavigationMenuIndicator({
   className,
   ...props
 }: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Icon>) {
@@ -156,7 +157,7 @@ function NavigationMenuIndicator({
       <div className="relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border shadow-md" />
     </NavigationMenuPrimitive.Icon>
   )
-}
+})
 
 export {
   NavigationMenu,

@@ -46,8 +46,9 @@ The shadcn CLI generates into these packages. It is not a second workspace. `pac
 | `packages/react/src/components/` | Registry component modules, including `button.tsx` |
 | `packages/react/src/hooks/use-mobile.ts` | Hook module |
 | `packages/react/src/utils/cn.ts` | Local `cn` |
+| `packages/react/src/utils/with-ref.ts` | Internal, not exported. `forwardRef` on React < 19, otherwise the component unchanged (D034) |
 
-Public `exports` are `"."` plus one explicit subpath per public module: `./button` → `./dist/components/button.js`, `./hooks/use-mobile`, `./utils/cn`. There is no `"./*"` wildcard. A new component module is also rendered in `scripts/consumer-test.mjs` (D031). Which modules carry `"use client"` is in `.agents/conventions.md`.
+Public `exports` are `"."` plus one explicit subpath per public module: `./button` → `./dist/components/button.js`, `./hooks/use-mobile`, `./utils/cn`. There is no `"./*"` wildcard. A new component module is also rendered in `scripts/consumer-test.mjs` (D031). `scripts/forward-refs.mjs` wraps the components in `withRef` (D034). Which modules carry `"use client"` is in `.agents/conventions.md`.
 
 CLI `paths` in `packages/react/tsconfig.json`: `#components/*` → `./src/components/*`, `#lib/*` → `./src/utils/*`, `#hooks/*` → `./src/hooks/*`. D008 holds this layout.
 

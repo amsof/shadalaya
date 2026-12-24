@@ -1,7 +1,8 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Progress({
+const Progress = /*#__PURE__*/ withRef(function Progress({
   className,
   children,
   value,
@@ -20,9 +21,9 @@ function Progress({
       </ProgressTrack>
     </ProgressPrimitive.Root>
   )
-}
+})
 
-function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
+const ProgressTrack = /*#__PURE__*/ withRef(function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
@@ -33,9 +34,9 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
       {...props}
     />
   )
-}
+})
 
-function ProgressIndicator({
+const ProgressIndicator = /*#__PURE__*/ withRef(function ProgressIndicator({
   className,
   ...props
 }: ProgressPrimitive.Indicator.Props) {
@@ -46,9 +47,9 @@ function ProgressIndicator({
       {...props}
     />
   )
-}
+})
 
-function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
+const ProgressLabel = /*#__PURE__*/ withRef(function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
   return (
     <ProgressPrimitive.Label
       className={cn("text-sm font-medium", className)}
@@ -56,9 +57,9 @@ function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
       {...props}
     />
   )
-}
+})
 
-function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
+const ProgressValue = /*#__PURE__*/ withRef(function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   return (
     <ProgressPrimitive.Value
       className={cn(
@@ -69,7 +70,7 @@ function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
       {...props}
     />
   )
-}
+})
 
 export {
   Progress,

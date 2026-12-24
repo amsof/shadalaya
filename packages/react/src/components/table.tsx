@@ -1,7 +1,8 @@
 import * as React from "react"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+const Table = /*#__PURE__*/ withRef(function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
@@ -14,9 +15,9 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
       />
     </div>
   )
-}
+})
 
-function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+const TableHeader = /*#__PURE__*/ withRef(function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
@@ -24,9 +25,9 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
       {...props}
     />
   )
-}
+})
 
-function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
+const TableBody = /*#__PURE__*/ withRef(function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
@@ -34,9 +35,9 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
       {...props}
     />
   )
-}
+})
 
-function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
+const TableFooter = /*#__PURE__*/ withRef(function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       data-slot="table-footer"
@@ -47,9 +48,9 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
       {...props}
     />
   )
-}
+})
 
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+const TableRow = /*#__PURE__*/ withRef(function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
       data-slot="table-row"
@@ -60,9 +61,9 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
       {...props}
     />
   )
-}
+})
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+const TableHead = /*#__PURE__*/ withRef(function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
       data-slot="table-head"
@@ -73,9 +74,9 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
       {...props}
     />
   )
-}
+})
 
-function TableCell({ className, ...props }: React.ComponentProps<"td">) {
+const TableCell = /*#__PURE__*/ withRef(function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
       data-slot="table-cell"
@@ -86,9 +87,9 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
       {...props}
     />
   )
-}
+})
 
-function TableCaption({
+const TableCaption = /*#__PURE__*/ withRef(function TableCaption({
   className,
   ...props
 }: React.ComponentProps<"caption">) {
@@ -99,7 +100,7 @@ function TableCaption({
       {...props}
     />
   )
-}
+})
 
 export {
   Table,

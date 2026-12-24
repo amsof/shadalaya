@@ -11,14 +11,15 @@ import { cn } from "../utils/cn.js"
 
 import { Button } from "./button.js"
 import { ArrowDownIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
-function MessageScrollerProvider(
+const MessageScrollerProvider = /*#__PURE__*/ withRef(function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>
 ) {
   return <MessageScrollerPrimitive.Provider {...props} />
-}
+})
 
-function MessageScroller({
+const MessageScroller = /*#__PURE__*/ withRef(function MessageScroller({
   className,
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Root>) {
@@ -32,9 +33,9 @@ function MessageScroller({
       {...props}
     />
   )
-}
+})
 
-function MessageScrollerViewport({
+const MessageScrollerViewport = /*#__PURE__*/ withRef(function MessageScrollerViewport({
   className,
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Viewport>) {
@@ -48,9 +49,9 @@ function MessageScrollerViewport({
       {...props}
     />
   )
-}
+})
 
-function MessageScrollerContent({
+const MessageScrollerContent = /*#__PURE__*/ withRef(function MessageScrollerContent({
   className,
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Content>) {
@@ -61,9 +62,9 @@ function MessageScrollerContent({
       {...props}
     />
   )
-}
+})
 
-function MessageScrollerItem({
+const MessageScrollerItem = /*#__PURE__*/ withRef(function MessageScrollerItem({
   className,
   scrollAnchor = false,
   ...props
@@ -79,9 +80,9 @@ function MessageScrollerItem({
       {...props}
     />
   )
-}
+})
 
-function MessageScrollerButton({
+const MessageScrollerButton = /*#__PURE__*/ withRef(function MessageScrollerButton({
   direction = "end",
   className,
   children,
@@ -116,7 +117,7 @@ function MessageScrollerButton({
       )}
     </MessageScrollerPrimitive.Button>
   )
-}
+})
 
 export {
   MessageScrollerProvider,

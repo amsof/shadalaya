@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
 const alertVariants = cva(
   "group/alert relative grid w-full gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
@@ -18,7 +19,7 @@ const alertVariants = cva(
   }
 )
 
-function Alert({
+const Alert = /*#__PURE__*/ withRef(function Alert({
   className,
   variant,
   ...props
@@ -31,9 +32,9 @@ function Alert({
       {...props}
     />
   )
-}
+})
 
-function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
+const AlertTitle = /*#__PURE__*/ withRef(function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-title"
@@ -44,9 +45,9 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function AlertDescription({
+const AlertDescription = /*#__PURE__*/ withRef(function AlertDescription({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -60,9 +61,9 @@ function AlertDescription({
       {...props}
     />
   )
-}
+})
 
-function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
+const AlertAction = /*#__PURE__*/ withRef(function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-action"
@@ -70,6 +71,6 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
 export { Alert, AlertTitle, AlertDescription, AlertAction }

@@ -5,8 +5,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../utils/cn.js"
 
 import { Separator } from "./separator.js"
+import { withRef } from "../utils/with-ref.js"
 
-function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
+const ItemGroup = /*#__PURE__*/ withRef(function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       role="list"
@@ -18,9 +19,9 @@ function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function ItemSeparator({
+const ItemSeparator = /*#__PURE__*/ withRef(function ItemSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof Separator>) {
@@ -32,7 +33,7 @@ function ItemSeparator({
       {...props}
     />
   )
-}
+})
 
 const itemVariants = cva(
   "group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-muted",
@@ -56,7 +57,7 @@ const itemVariants = cva(
   }
 )
 
-function Item({
+const Item = /*#__PURE__*/ withRef(function Item({
   className,
   variant = "default",
   size = "default",
@@ -78,7 +79,7 @@ function Item({
       size,
     },
   })
-}
+})
 
 const itemMediaVariants = cva(
   "flex shrink-0 items-center justify-center gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start [&_svg]:pointer-events-none",
@@ -97,7 +98,7 @@ const itemMediaVariants = cva(
   }
 )
 
-function ItemMedia({
+const ItemMedia = /*#__PURE__*/ withRef(function ItemMedia({
   className,
   variant = "default",
   ...props
@@ -110,9 +111,9 @@ function ItemMedia({
       {...props}
     />
   )
-}
+})
 
-function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
+const ItemContent = /*#__PURE__*/ withRef(function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item-content"
@@ -123,9 +124,9 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
+const ItemTitle = /*#__PURE__*/ withRef(function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item-title"
@@ -136,9 +137,9 @@ function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
+const ItemDescription = /*#__PURE__*/ withRef(function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="item-description"
@@ -149,9 +150,9 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
       {...props}
     />
   )
-}
+})
 
-function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
+const ItemActions = /*#__PURE__*/ withRef(function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item-actions"
@@ -159,9 +160,9 @@ function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
+const ItemHeader = /*#__PURE__*/ withRef(function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item-header"
@@ -172,9 +173,9 @@ function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
+const ItemFooter = /*#__PURE__*/ withRef(function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item-footer"
@@ -185,7 +186,7 @@ function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
 export {
   Item,

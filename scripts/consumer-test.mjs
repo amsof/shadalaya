@@ -17,6 +17,7 @@ function write(app, files) {
   }
 }
 
+run(root, "node", ["scripts/forward-refs.mjs", "--check"])
 run(root, "npm", [
   "pack",
   "-w", "@shadalaya/core",
@@ -33,7 +34,10 @@ const css = (source) => `@import "tailwindcss";
 @source "${source}";
 `
 
-const common = ["react@19", "react-dom@19", "tailwindcss@4", "typescript@5", "@types/react@19", "@types/react-dom@19"]
+const common = ["tailwindcss@4", "typescript@5"]
+const react = (major) => [
+  `react@${major}`, `react-dom@${major}`, `@types/react@${major}`, `@types/react-dom@${major}`,
+]
 
 /** Every public component module, so a new one is covered without editing this. */
 const modules = Object.keys(
@@ -131,9 +135,108 @@ ${elements}
 }
 `
 
+// React 18 strips `ref` from plain function components. This renders everything
+// in a DOM, with the popups that take refs open, and reads the refs back.
+const popups = [
+  "DialogClose", "DropdownMenuContent", "DropdownMenuItem", "PopoverContent", "PopoverTrigger",
+  "SelectContent", "SelectItem", "SelectTrigger", "SelectValue", "TooltipContent",
+  "ComboboxContent", "ComboboxItem", "ComboboxList",
+]
+const react18App = `import { JSDOM } from "jsdom"
+import * as React from "react"
+import { createRoot } from "react-dom/client"
+import { act } from "react-dom/test-utils"
+import * as lib from "@shadalaya/react"
+import { ${[...new Set([...names, ...popups])].join(", ")} } from "@shadalaya/react"
+
+const { window } = new JSDOM("", { pretendToBeVisual: true, url: "http://localhost/" })
+const observer = class { observe() {} unobserve() {} disconnect() {} takeRecords() { return [] } }
+const media = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
+for (const key of Object.getOwnPropertyNames(window)) {
+  if (!(key in globalThis)) (globalThis as any)[key] = (window as any)[key]
+}
+for (const [key, value] of Object.entries({
+  window, document: window.document, navigator: window.navigator, Event: window.Event,
+  CustomEvent: window.CustomEvent, getComputedStyle: window.getComputedStyle.bind(window),
+  matchMedia: media, ResizeObserver: observer, IntersectionObserver: observer,
+  IS_REACT_ACT_ENVIRONMENT: true,
+})) {
+  Object.defineProperty(globalThis, key, { value, configurable: true, writable: true })
+}
+Object.assign(window, { matchMedia: media, ResizeObserver: observer, IntersectionObserver: observer })
+window.Element.prototype.scrollIntoView = () => {}
+window.Element.prototype.scrollTo = () => {}
+
+const failures: string[] = []
+console.error = console.warn = (...args: unknown[]) => {
+  const text = args.map(String).join(" ")
+  if (text.includes("cannot be given refs")) failures.push(text.slice(0, 400))
+}
+
+async function render(element: React.ReactElement, check?: () => void) {
+  const root = createRoot(window.document.body.appendChild(window.document.createElement("div")))
+  await act(async () => root.render(<SidebarProvider>{element}</SidebarProvider>))
+  check?.()
+  await act(async () => root.unmount())
+}
+
+async function main() {
+  assert(React.version.startsWith("18."), "expected React 18, got " + React.version)
+
+  // Every component this package defines must forward refs, not only the ones below.
+  const thirdParty = new Set(["Combobox", "Select", "ChartTooltip", "ChartLegend", "DirectionProvider"])
+  for (const [name, value] of Object.entries(lib)) {
+    if (/^[A-Z][a-z]/.test(name) && typeof value === "function" && !thirdParty.has(name)) {
+      failures.push(name + " does not forward refs")
+    }
+  }
+
+  for (const element of [
+${elements.split("\n").map((line) => "    " + line.trim()).join(",\n")},
+    <Dialog defaultOpen><DialogContent><DialogTitle>A</DialogTitle><DialogClose render={<Button />}>x</DialogClose></DialogContent></Dialog>,
+    <DropdownMenu defaultOpen><DropdownMenuTrigger render={<Button />}>A</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>B</DropdownMenuItem></DropdownMenuContent></DropdownMenu>,
+    <Popover defaultOpen><PopoverTrigger render={<Button />}>A</PopoverTrigger><PopoverContent>B</PopoverContent></Popover>,
+    <Select defaultOpen><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="a">A</SelectItem></SelectContent></Select>,
+    <TooltipProvider><Tooltip defaultOpen><TooltipTrigger render={<Button />}>A</TooltipTrigger><TooltipContent>B</TooltipContent></Tooltip></TooltipProvider>,
+    <Combobox items={["a"]} defaultOpen><ComboboxInput /><ComboboxContent><ComboboxList>{(item: string) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}</ComboboxList></ComboboxContent></Combobox>,
+  ]) {
+    await render(element)
+  }
+
+  const refs = {
+    button: React.createRef<HTMLButtonElement>(),
+    input: React.createRef<HTMLInputElement>(),
+    textarea: React.createRef<HTMLTextAreaElement>(),
+    card: React.createRef<HTMLDivElement>(),
+  }
+  await render(
+    <>
+      <Button ref={refs.button}>A</Button>
+      <Input ref={refs.input} />
+      <Textarea ref={refs.textarea} />
+      <Card ref={refs.card} />
+    </>,
+    () => {
+      for (const [name, ref] of Object.entries(refs)) assert(ref.current, name + " ref is null")
+    },
+  )
+
+  assert(!failures.length, failures.join("\\n"))
+  process.exit(0)
+}
+
+function assert(condition: unknown, message: string): asserts condition {
+  if (condition) return
+  process.stderr.write(message + "\\n")
+  process.exit(1)
+}
+
+main().catch((error) => assert(false, String(error?.stack ?? error)))
+`
+
 const apps = {
   next: {
-    dependencies: ["next@16", "@tailwindcss/postcss@4", "@types/node@22"],
+    dependencies: [...react(19), "next@16", "@tailwindcss/postcss@4", "@types/node@22"],
     files: {
       "package.json": `{ "name": "next-consumer", "private": true, "type": "module" }`,
       "postcss.config.mjs": `export default { plugins: { "@tailwindcss/postcss": {} } }\n`,
@@ -149,7 +252,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     output: ".next/static",
   },
   vite: {
-    dependencies: ["vite@8", "@tailwindcss/vite@4"],
+    dependencies: [...react(19), "vite@8", "@tailwindcss/vite@4"],
     files: {
       "package.json": `{ "name": "vite-consumer", "private": true, "type": "module" }`,
       "vite.config.js": `import tailwindcss from "@tailwindcss/vite"
@@ -184,6 +287,21 @@ createRoot(document.getElementById("root")!).render(
     build: [["npx", ["tsc", "-p", "tsconfig.json", "--skipLibCheck"]], ["npx", ["vite", "build"]]],
     output: "dist",
   },
+  react18: {
+    dependencies: [...react(18), "jsdom@26", "@types/jsdom@21", "@types/node@22"],
+    files: {
+      "package.json": `{ "name": "react18-consumer", "private": true, "type": "module" }`,
+      "tsconfig.json": JSON.stringify({
+        compilerOptions: {
+          target: "ES2022", module: "NodeNext", jsx: "react-jsx", strict: true,
+          skipLibCheck: true, rootDir: "src", outDir: "out",
+        },
+        include: ["src"],
+      }),
+      "src/main.tsx": react18App,
+    },
+    build: [["npx", ["tsc", "-p", "tsconfig.json"]], ["node", ["out/main.js"]]],
+  },
 }
 
 function builtCss(dir) {
@@ -200,6 +318,7 @@ for (const [name, { dependencies, files, build, output }] of Object.entries(apps
   run(app, "npm", ["install", "--no-audit", "--no-fund", ...tarballs, ...common, ...dependencies])
   for (const [command, args] of build) run(app, command, args)
 
+  if (!output) continue
   const styles = builtCss(join(app, output))
   // Only the package's Switch uses this height, so it proves @source worked.
   if (!styles.includes("18.4px")) throw new Error(`${name}: component classes are missing from the CSS`)

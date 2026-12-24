@@ -6,8 +6,9 @@ import { cn } from "../utils/cn.js"
 
 import { buttonVariants, type Button } from "./button.js"
 import { CheckIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
-function Questionnaire({
+const Questionnaire = /*#__PURE__*/ withRef(function Questionnaire({
   className,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Root>) {
@@ -18,9 +19,9 @@ function Questionnaire({
       {...props}
     />
   )
-}
+})
 
-function QuestionnaireProgress({
+const QuestionnaireProgress = /*#__PURE__*/ withRef(function QuestionnaireProgress({
   className,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Progress>) {
@@ -34,9 +35,9 @@ function QuestionnaireProgress({
       {...props}
     />
   )
-}
+})
 
-function QuestionnaireItem({
+const QuestionnaireItem = /*#__PURE__*/ withRef(function QuestionnaireItem({
   className,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Item>) {
@@ -50,9 +51,9 @@ function QuestionnaireItem({
       {...props}
     />
   )
-}
+})
 
-function QuestionnaireTitle({
+const QuestionnaireTitle = /*#__PURE__*/ withRef(function QuestionnaireTitle({
   className,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Title>) {
@@ -66,9 +67,9 @@ function QuestionnaireTitle({
       {...props}
     />
   )
-}
+})
 
-function QuestionnaireDescription({
+const QuestionnaireDescription = /*#__PURE__*/ withRef(function QuestionnaireDescription({
   className,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Description>) {
@@ -79,9 +80,9 @@ function QuestionnaireDescription({
       {...props}
     />
   )
-}
+})
 
-function QuestionnaireChoices({
+const QuestionnaireChoices = /*#__PURE__*/ withRef(function QuestionnaireChoices({
   className,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Choices>) {
@@ -95,9 +96,9 @@ function QuestionnaireChoices({
       {...props}
     />
   )
-}
+})
 
-function QuestionnaireChoice({
+const QuestionnaireChoice = /*#__PURE__*/ withRef(function QuestionnaireChoice({
   children,
   className,
   ...props
@@ -142,9 +143,9 @@ function QuestionnaireChoice({
       />
     </QuestionnairePrimitive.Choice>
   )
-}
+})
 
-function QuestionnaireChoiceDescription({
+const QuestionnaireChoiceDescription = /*#__PURE__*/ withRef(function QuestionnaireChoiceDescription({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -155,9 +156,9 @@ function QuestionnaireChoiceDescription({
       {...props}
     />
   )
-}
+})
 
-function QuestionnaireInput({
+const QuestionnaireInput = /*#__PURE__*/ withRef(function QuestionnaireInput({
   className,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Input>) {
@@ -177,9 +178,9 @@ function QuestionnaireInput({
       />
     </div>
   )
-}
+})
 
-function QuestionnaireError({
+const QuestionnaireError = /*#__PURE__*/ withRef(function QuestionnaireError({
   className,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Error>) {
@@ -190,9 +191,9 @@ function QuestionnaireError({
       {...props}
     />
   )
-}
+})
 
-function QuestionnaireActions({
+const QuestionnaireActions = /*#__PURE__*/ withRef(function QuestionnaireActions({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -206,9 +207,9 @@ function QuestionnaireActions({
       {...props}
     />
   )
-}
+})
 
-function QuestionnairePrevious({
+const QuestionnairePrevious = /*#__PURE__*/ withRef(function QuestionnairePrevious({
   children,
   className,
   size = "default",
@@ -231,9 +232,9 @@ function QuestionnairePrevious({
       {children ?? "Previous"}
     </QuestionnairePrimitive.Previous>
   )
-}
+})
 
-function QuestionnaireSkip({
+const QuestionnaireSkip = /*#__PURE__*/ withRef(function QuestionnaireSkip({
   children,
   className,
   size = "default",
@@ -256,9 +257,9 @@ function QuestionnaireSkip({
       {children ?? "Skip"}
     </QuestionnairePrimitive.Skip>
   )
-}
+})
 
-function QuestionnaireNext({
+const QuestionnaireNext = /*#__PURE__*/ withRef(function QuestionnaireNext({
   children,
   className,
   size = "default",
@@ -281,9 +282,9 @@ function QuestionnaireNext({
       {children ?? "Next"}
     </QuestionnairePrimitive.Next>
   )
-}
+})
 
-function QuestionnaireSubmit({
+const QuestionnaireSubmit = /*#__PURE__*/ withRef(function QuestionnaireSubmit({
   children,
   className,
   size = "default",
@@ -306,7 +307,7 @@ function QuestionnaireSubmit({
       {children ?? "Submit"}
     </QuestionnairePrimitive.Submit>
   )
-}
+})
 
 export {
   Questionnaire,

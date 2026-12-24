@@ -11,8 +11,9 @@ import {
 
 import { Button, buttonVariants } from "./button.js"
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
-function Calendar({
+const Calendar = /*#__PURE__*/ withRef(function Calendar({
   className,
   classNames,
   showOutsideDays = true,
@@ -187,9 +188,9 @@ function Calendar({
       {...props}
     />
   )
-}
+})
 
-function CalendarDayButton({
+const CalendarDayButton = /*#__PURE__*/ withRef(function CalendarDayButton({
   className,
   day,
   modifiers,
@@ -225,6 +226,6 @@ function CalendarDayButton({
       {...props}
     />
   )
-}
+})
 
 export { Calendar, CalendarDayButton }

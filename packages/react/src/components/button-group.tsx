@@ -4,6 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../utils/cn.js"
 
 import { Separator } from "./separator.js"
+import { withRef } from "../utils/with-ref.js"
 
 const buttonGroupVariants = cva(
   "flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-lg [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
@@ -22,7 +23,7 @@ const buttonGroupVariants = cva(
   }
 )
 
-function ButtonGroup({
+const ButtonGroup = /*#__PURE__*/ withRef(function ButtonGroup({
   className,
   orientation,
   ...props
@@ -36,9 +37,9 @@ function ButtonGroup({
       {...props}
     />
   )
-}
+})
 
-function ButtonGroupText({
+const ButtonGroupText = /*#__PURE__*/ withRef(function ButtonGroupText({
   className,
   render,
   ...props
@@ -59,9 +60,9 @@ function ButtonGroupText({
       slot: "button-group-text",
     },
   })
-}
+})
 
-function ButtonGroupSeparator({
+const ButtonGroupSeparator = /*#__PURE__*/ withRef(function ButtonGroupSeparator({
   className,
   orientation = "vertical",
   ...props
@@ -77,7 +78,7 @@ function ButtonGroupSeparator({
       {...props}
     />
   )
-}
+})
 
 export {
   ButtonGroup,

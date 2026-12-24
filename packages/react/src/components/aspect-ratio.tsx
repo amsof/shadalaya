@@ -1,6 +1,7 @@
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function AspectRatio({
+const AspectRatio = /*#__PURE__*/ withRef(function AspectRatio({
   ratio,
   className,
   ...props
@@ -17,6 +18,6 @@ function AspectRatio({
       {...props}
     />
   )
-}
+})
 
 export { AspectRatio }

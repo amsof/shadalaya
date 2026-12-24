@@ -1,9 +1,10 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import { cn } from "../utils/cn.js"
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
 
-function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
+const Accordion = /*#__PURE__*/ withRef(function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
@@ -11,9 +12,9 @@ function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
       {...props}
     />
   )
-}
+})
 
-function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
+const AccordionItem = /*#__PURE__*/ withRef(function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
@@ -21,9 +22,9 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
       {...props}
     />
   )
-}
+})
 
-function AccordionTrigger({
+const AccordionTrigger = /*#__PURE__*/ withRef(function AccordionTrigger({
   className,
   children,
   ...props
@@ -50,9 +51,9 @@ function AccordionTrigger({
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )
-}
+})
 
-function AccordionContent({
+const AccordionContent = /*#__PURE__*/ withRef(function AccordionContent({
   className,
   children,
   ...props
@@ -73,6 +74,6 @@ function AccordionContent({
       </div>
     </AccordionPrimitive.Panel>
   )
-}
+})
 
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }

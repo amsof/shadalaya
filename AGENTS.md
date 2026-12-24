@@ -14,7 +14,7 @@ npm workspace. The root package is private (`shadalaya`). Workspaces are `packag
 - `npm run build` — `npm run build -w` for `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. Not the playground. `theme` has no compile step. `core` and `react` run `tsc`.
 - `npm run typecheck` — builds `@shadalaya/core` first, then typechecks theme, core, and react. React resolves core types from `dist`, which is gitignored. Does not typecheck `apps/playground`.
 - `npm test` — Vitest. Includes `packages/**/*.test.ts`. Does not include `apps/playground`.
-- `npm run test:consumer` — `scripts/consumer-test.mjs` packs the three packages, installs them into fresh Next and Vite apps outside the workspace, and builds them. Needs `npm run build` first and network. Runs in the Bitbucket verify step, so it gates publish. It renders something from every component module, so add a new module there (D031).
+- `npm run test:consumer` — `scripts/consumer-test.mjs` packs the three packages, installs them into fresh Next, Vite, and React 18 apps outside the workspace, and builds them (the React 18 app is also typechecked and rendered). Needs `npm run build` first and network. Runs in the Bitbucket verify step, so it gates publish. It renders something from every component module, so add a new module there (D031). It first runs `node scripts/forward-refs.mjs --check` (D034).
 - `npm run dev` — `npm run dev -w @shadalaya/playground`. Imports built packages, so run `npm run build` first.
 - `npm run changeset` — record a version bump. `npm run version-packages` applies it locally. Bitbucket publishes automatically on `main` after verify passes (`npm run release`), so pushing a version bump publishes it. See the Publishing section in the root README. D013 and D022 hold that.
 
@@ -33,6 +33,7 @@ Read these only when the task needs them. They are not loaded every turn.
 ## Boundaries
 
 - `@shadalaya/theme` is CSS only. `@shadalaya/core` has no React. `@shadalaya/react` depends on `core` and does not bundle theme CSS. The app imports the theme CSS once. The map is in `.agents/architecture.md`.
+- `@shadalaya/react` supports React 18 and 19. Every component is wrapped for refs; see `.agents/conventions.md` before adding or regenerating one (D034).
 - Do not add a CJS build, a package bundler, Turborepo, Nx, or a custom link script. D003 and D004 hold that.
 - shadcn generates into the existing packages. D007 holds the rejected layouts. D008 holds the React source directories and public subpaths. D010 holds the stock theme and registry button.
 - Do not add `CLAUDE.md`, Copilot instruction files, or Cursor rules to mirror this file. D001 holds that.

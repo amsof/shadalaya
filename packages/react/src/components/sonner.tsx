@@ -3,9 +3,10 @@
 import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
 
-const Toaster = ({ ...props }: ToasterProps) => {
+const Toaster = /*#__PURE__*/ withRef(({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme()
 
   return (
@@ -55,6 +56,6 @@ const Toaster = ({ ...props }: ToasterProps) => {
       {...props}
     />
   )
-}
+})
 
 export { Toaster }

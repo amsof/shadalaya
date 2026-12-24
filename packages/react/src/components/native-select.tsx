@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cn } from "../utils/cn.js"
 import { ChevronDownIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
 
 type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
@@ -8,7 +9,7 @@ type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
   size?: "sm" | "default" | "touch"
 }
 
-function NativeSelect({
+const NativeSelect = /*#__PURE__*/ withRef(function NativeSelect({
   className,
   size = "default",
   ...props
@@ -35,9 +36,9 @@ function NativeSelect({
       />
     </div>
   )
-}
+})
 
-function NativeSelectOption({
+const NativeSelectOption = /*#__PURE__*/ withRef(function NativeSelectOption({
   className,
   ...props
 }: React.ComponentProps<"option">) {
@@ -48,9 +49,9 @@ function NativeSelectOption({
       {...props}
     />
   )
-}
+})
 
-function NativeSelectOptGroup({
+const NativeSelectOptGroup = /*#__PURE__*/ withRef(function NativeSelectOptGroup({
   className,
   ...props
 }: React.ComponentProps<"optgroup">) {
@@ -61,6 +62,6 @@ function NativeSelectOptGroup({
       {...props}
     />
   )
-}
+})
 
 export { NativeSelect, NativeSelectOptGroup, NativeSelectOption }

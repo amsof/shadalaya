@@ -1,8 +1,9 @@
 import { cn } from "../utils/cn.js"
 import { Loader2Icon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
 
-function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+const Spinner = /*#__PURE__*/ withRef(function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
     <Loader2Icon
       data-slot="spinner"
@@ -12,6 +13,6 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
       {...props}
     />
   )
-}
+})
 
 export { Spinner }

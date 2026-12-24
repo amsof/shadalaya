@@ -2,19 +2,20 @@ import * as React from "react"
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu"
 import { cn } from "../utils/cn.js"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
 
-function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props) {
+const ContextMenu = /*#__PURE__*/ withRef(function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
-}
+})
 
-function ContextMenuPortal({ ...props }: ContextMenuPrimitive.Portal.Props) {
+const ContextMenuPortal = /*#__PURE__*/ withRef(function ContextMenuPortal({ ...props }: ContextMenuPrimitive.Portal.Props) {
   return (
     <ContextMenuPrimitive.Portal data-slot="context-menu-portal" {...props} />
   )
-}
+})
 
-function ContextMenuTrigger({
+const ContextMenuTrigger = /*#__PURE__*/ withRef(function ContextMenuTrigger({
   className,
   ...props
 }: ContextMenuPrimitive.Trigger.Props) {
@@ -25,9 +26,9 @@ function ContextMenuTrigger({
       {...props}
     />
   )
-}
+})
 
-function ContextMenuContent({
+const ContextMenuContent = /*#__PURE__*/ withRef(function ContextMenuContent({
   className,
   align = "start",
   alignOffset = 4,
@@ -59,15 +60,15 @@ function ContextMenuContent({
       </ContextMenuPrimitive.Positioner>
     </ContextMenuPrimitive.Portal>
   )
-}
+})
 
-function ContextMenuGroup({ ...props }: ContextMenuPrimitive.Group.Props) {
+const ContextMenuGroup = /*#__PURE__*/ withRef(function ContextMenuGroup({ ...props }: ContextMenuPrimitive.Group.Props) {
   return (
     <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props} />
   )
-}
+})
 
-function ContextMenuLabel({
+const ContextMenuLabel = /*#__PURE__*/ withRef(function ContextMenuLabel({
   className,
   inset,
   ...props
@@ -85,9 +86,9 @@ function ContextMenuLabel({
       {...props}
     />
   )
-}
+})
 
-function ContextMenuItem({
+const ContextMenuItem = /*#__PURE__*/ withRef(function ContextMenuItem({
   className,
   inset,
   variant = "default",
@@ -108,15 +109,15 @@ function ContextMenuItem({
       {...props}
     />
   )
-}
+})
 
-function ContextMenuSub({ ...props }: ContextMenuPrimitive.SubmenuRoot.Props) {
+const ContextMenuSub = /*#__PURE__*/ withRef(function ContextMenuSub({ ...props }: ContextMenuPrimitive.SubmenuRoot.Props) {
   return (
     <ContextMenuPrimitive.SubmenuRoot data-slot="context-menu-sub" {...props} />
   )
-}
+})
 
-function ContextMenuSubTrigger({
+const ContextMenuSubTrigger = /*#__PURE__*/ withRef(function ContextMenuSubTrigger({
   className,
   inset,
   children,
@@ -140,9 +141,9 @@ function ContextMenuSubTrigger({
       />
     </ContextMenuPrimitive.SubmenuTrigger>
   )
-}
+})
 
-function ContextMenuSubContent({
+const ContextMenuSubContent = /*#__PURE__*/ withRef(function ContextMenuSubContent({
   ...props
 }: React.ComponentProps<typeof ContextMenuContent>) {
   return (
@@ -153,9 +154,9 @@ function ContextMenuSubContent({
       {...props}
     />
   )
-}
+})
 
-function ContextMenuCheckboxItem({
+const ContextMenuCheckboxItem = /*#__PURE__*/ withRef(function ContextMenuCheckboxItem({
   className,
   children,
   checked,
@@ -184,9 +185,9 @@ function ContextMenuCheckboxItem({
       {children}
     </ContextMenuPrimitive.CheckboxItem>
   )
-}
+})
 
-function ContextMenuRadioGroup({
+const ContextMenuRadioGroup = /*#__PURE__*/ withRef(function ContextMenuRadioGroup({
   ...props
 }: ContextMenuPrimitive.RadioGroup.Props) {
   return (
@@ -195,9 +196,9 @@ function ContextMenuRadioGroup({
       {...props}
     />
   )
-}
+})
 
-function ContextMenuRadioItem({
+const ContextMenuRadioItem = /*#__PURE__*/ withRef(function ContextMenuRadioItem({
   className,
   children,
   inset,
@@ -224,9 +225,9 @@ function ContextMenuRadioItem({
       {children}
     </ContextMenuPrimitive.RadioItem>
   )
-}
+})
 
-function ContextMenuSeparator({
+const ContextMenuSeparator = /*#__PURE__*/ withRef(function ContextMenuSeparator({
   className,
   ...props
 }: ContextMenuPrimitive.Separator.Props) {
@@ -237,9 +238,9 @@ function ContextMenuSeparator({
       {...props}
     />
   )
-}
+})
 
-function ContextMenuShortcut({
+const ContextMenuShortcut = /*#__PURE__*/ withRef(function ContextMenuShortcut({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -253,7 +254,7 @@ function ContextMenuShortcut({
       {...props}
     />
   )
-}
+})
 
 export {
   ContextMenu,

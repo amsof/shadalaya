@@ -4,9 +4,10 @@ import * as React from "react"
 import { cn } from "../utils/cn.js"
 import { OTPInput, OTPInputContext } from "input-otp"
 import { MinusIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
 
-function InputOTP({
+const InputOTP = /*#__PURE__*/ withRef(function InputOTP({
   className,
   containerClassName,
   ...props
@@ -25,9 +26,9 @@ function InputOTP({
       {...props}
     />
   )
-}
+})
 
-function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
+const InputOTPGroup = /*#__PURE__*/ withRef(function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-group"
@@ -38,9 +39,9 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
-function InputOTPSlot({
+const InputOTPSlot = /*#__PURE__*/ withRef(function InputOTPSlot({
   index,
   className,
   ...props
@@ -68,9 +69,9 @@ function InputOTPSlot({
       )}
     </div>
   )
-}
+})
 
-function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
+const InputOTPSeparator = /*#__PURE__*/ withRef(function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-separator"
@@ -82,6 +83,6 @@ function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
       />
     </div>
   )
-}
+})
 
 export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator }

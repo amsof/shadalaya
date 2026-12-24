@@ -1,9 +1,10 @@
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { cn } from "../utils/cn.js"
 import { CheckIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
 
-function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
+const Checkbox = /*#__PURE__*/ withRef(function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
@@ -22,6 +23,6 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
-}
+})
 
 export { Checkbox }

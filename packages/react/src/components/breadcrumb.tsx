@@ -3,9 +3,10 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cn } from "../utils/cn.js"
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+import { withRef } from "../utils/with-ref.js"
 
 
-function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
+const Breadcrumb = /*#__PURE__*/ withRef(function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
       aria-label="breadcrumb"
@@ -14,9 +15,9 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
       {...props}
     />
   )
-}
+})
 
-function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
+const BreadcrumbList = /*#__PURE__*/ withRef(function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return (
     <ol
       data-slot="breadcrumb-list"
@@ -27,9 +28,9 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
       {...props}
     />
   )
-}
+})
 
-function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
+const BreadcrumbItem = /*#__PURE__*/ withRef(function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="breadcrumb-item"
@@ -37,9 +38,9 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
       {...props}
     />
   )
-}
+})
 
-function BreadcrumbLink({
+const BreadcrumbLink = /*#__PURE__*/ withRef(function BreadcrumbLink({
   className,
   render,
   ...props
@@ -57,9 +58,9 @@ function BreadcrumbLink({
       slot: "breadcrumb-link",
     },
   })
-}
+})
 
-function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
+const BreadcrumbPage = /*#__PURE__*/ withRef(function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="breadcrumb-page"
@@ -70,9 +71,9 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       {...props}
     />
   )
-}
+})
 
-function BreadcrumbSeparator({
+const BreadcrumbSeparator = /*#__PURE__*/ withRef(function BreadcrumbSeparator({
   children,
   className,
   ...props
@@ -92,9 +93,9 @@ function BreadcrumbSeparator({
       )}
     </li>
   )
-}
+})
 
-function BreadcrumbEllipsis({
+const BreadcrumbEllipsis = /*#__PURE__*/ withRef(function BreadcrumbEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -114,7 +115,7 @@ function BreadcrumbEllipsis({
       <span className="sr-only">More</span>
     </span>
   )
-}
+})
 
 export {
   Breadcrumb,

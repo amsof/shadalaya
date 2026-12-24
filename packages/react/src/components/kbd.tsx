@@ -1,6 +1,7 @@
 import { cn } from "../utils/cn.js"
+import { withRef } from "../utils/with-ref.js"
 
-function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
+const Kbd = /*#__PURE__*/ withRef(function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd
       data-slot="kbd"
@@ -11,9 +12,9 @@ function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
       {...props}
     />
   )
-}
+})
 
-function KbdGroup({ className, ...props }: React.ComponentProps<"div">) {
+const KbdGroup = /*#__PURE__*/ withRef(function KbdGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <kbd
       data-slot="kbd-group"
@@ -21,6 +22,6 @@ function KbdGroup({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
+})
 
 export { Kbd, KbdGroup }

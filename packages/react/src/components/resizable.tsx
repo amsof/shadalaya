@@ -1,7 +1,8 @@
 import { cn } from "../utils/cn.js"
 import * as ResizablePrimitive from "react-resizable-panels"
+import { withRef } from "../utils/with-ref.js"
 
-function ResizablePanelGroup({
+const ResizablePanelGroup = /*#__PURE__*/ withRef(function ResizablePanelGroup({
   className,
   ...props
 }: ResizablePrimitive.GroupProps) {
@@ -15,13 +16,13 @@ function ResizablePanelGroup({
       {...props}
     />
   )
-}
+})
 
-function ResizablePanel({ ...props }: ResizablePrimitive.PanelProps) {
+const ResizablePanel = /*#__PURE__*/ withRef(function ResizablePanel({ ...props }: ResizablePrimitive.PanelProps) {
   return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />
-}
+})
 
-function ResizableHandle({
+const ResizableHandle = /*#__PURE__*/ withRef(function ResizableHandle({
   withHandle,
   className,
   ...props
@@ -42,6 +43,6 @@ function ResizableHandle({
       )}
     </ResizablePrimitive.Separator>
   )
-}
+})
 
 export { ResizableHandle, ResizablePanel, ResizablePanelGroup }

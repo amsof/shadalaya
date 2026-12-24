@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "../utils/cn.js"
 import * as RechartsPrimitive from "recharts"
 import type { TooltipValueType } from "recharts"
+import { withRef } from "../utils/with-ref.js"
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
@@ -38,7 +39,7 @@ function useChart() {
   return context
 }
 
-function ChartContainer({
+const ChartContainer = /*#__PURE__*/ withRef(function ChartContainer({
   id,
   className,
   children,
@@ -78,9 +79,9 @@ function ChartContainer({
       </div>
     </ChartContext.Provider>
   )
-}
+})
 
-const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
+const ChartStyle = /*#__PURE__*/ withRef(({ id, config }: { id: string; config: ChartConfig }) => {
   const colorConfig = Object.entries(config).filter(
     ([, config]) => config.theme ?? config.color
   )
@@ -111,11 +112,11 @@ ${colorConfig
       }}
     />
   )
-}
+})
 
 const ChartTooltip = RechartsPrimitive.Tooltip
 
-function ChartTooltipContent({
+const ChartTooltipContent = /*#__PURE__*/ withRef(function ChartTooltipContent({
   active,
   payload,
   className,
@@ -267,11 +268,11 @@ function ChartTooltipContent({
       </div>
     </div>
   )
-}
+})
 
 const ChartLegend = RechartsPrimitive.Legend
 
-function ChartLegendContent({
+const ChartLegendContent = /*#__PURE__*/ withRef(function ChartLegendContent({
   className,
   hideIcon = false,
   payload,
@@ -324,7 +325,7 @@ function ChartLegendContent({
         })}
     </div>
   )
-}
+})
 
 function getPayloadConfigFromPayload(
   config: ChartConfig,

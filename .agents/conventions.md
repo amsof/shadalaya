@@ -17,7 +17,8 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 
 - Named exports from each package's `src/index.ts`. No default-export barrel.
 - `theme` exports CSS paths only: `@shadalaya/theme/tokens.css`, `@shadalaya/theme/tailwind.css`, and the opt-in `@shadalaya/theme/atalaya.css`.
-- `react` and `react-dom` are peer dependencies of `@shadalaya/react`, not dependencies.
+- `react` and `react-dom` are peer dependencies of `@shadalaya/react`, not dependencies. `@types/react` and `@types/react-dom` are optional peers. Keep them: `@shadcn/react` peers React 19, and without them npm nested React 19 types inside the package and broke typecheck in React 18 apps (D034).
+- React 18 and 19 are both supported. Every component in `packages/react/src/components/` is wrapped in `withRef` (`src/utils/with-ref.ts`), so `ref` is not lost on 18. Wrap a new component. After regenerating with the shadcn CLI, run `node scripts/forward-refs.mjs`; `--check` only reports (D034).
 - New public behavior needs a test under `packages/`. Playground code is not a test.
 
 ## shadcn output
