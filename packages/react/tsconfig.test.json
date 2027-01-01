@@ -4,5 +4,5 @@
     "noEmit": true,
     "rootDir": "."
   },
-  "include": ["src", "separator.test.ts", "pending-and-touch.test.ts", "layering.test.ts", "dialog-width.test.ts", "field.test.ts", "alert-dialog-backdrop.test.ts", "control-sizes.test.ts", "command-dialog.test.ts", "with-ref.test.ts"]
+  "include": ["src", "separator.test.ts", "pending-and-touch.test.ts", "layering.test.ts", "dialog-width.test.ts", "field.test.ts", "alert-dialog-backdrop.test.ts", "control-sizes.test.ts", "command-dialog.test.ts", "with-ref.test.ts", "popover-anchor.test.ts"]
 }
