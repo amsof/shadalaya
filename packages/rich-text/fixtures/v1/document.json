@@ -1,0 +1,131 @@
+{
+  "v": 1,
+  "profile": "document",
+  "text": "Shift handover\nRead this first\n\nQuoted\ntwice\nconst a = 1 < 2\n\nrun(a)\nWet floor\nAn info callout has no tone saved\nNorth gate, closed",
+  "doc": {
+    "content": [
+      {
+        "attrs": {
+          "level": 2,
+          "textAlign": "center"
+        },
+        "content": [
+          {
+            "text": "Shift handover",
+            "type": "text"
+          }
+        ],
+        "type": "heading"
+      },
+      {
+        "content": [
+          {
+            "text": "Read ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "attrs": {
+                  "color": "yellow"
+                },
+                "type": "highlight"
+              }
+            ],
+            "text": "this first",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      },
+      {
+        "type": "paragraph"
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "text": "Quoted",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          },
+          {
+            "content": [
+              {
+                "text": "twice",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "blockquote"
+      },
+      {
+        "attrs": {
+          "language": "ts"
+        },
+        "content": [
+          {
+            "text": "const a = 1 < 2\n\nrun(a)",
+            "type": "text"
+          }
+        ],
+        "type": "codeBlock"
+      },
+      {
+        "type": "horizontalRule"
+      },
+      {
+        "attrs": {
+          "tone": "warning"
+        },
+        "content": [
+          {
+            "content": [
+              {
+                "text": "Wet floor",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "callout"
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "text": "An info callout has no tone saved",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "callout"
+      },
+      {
+        "attrs": {
+          "alt": "North gate, closed",
+          "fileId": "f_123",
+          "height": 800,
+          "width": 1200
+        },
+        "type": "image"
+      },
+      {
+        "attrs": {
+          "fileId": "f_124"
+        },
+        "type": "image"
+      }
+    ],
+    "type": "doc"
+  }
+}

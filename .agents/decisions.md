@@ -244,3 +244,13 @@ The repository is `github.com/amsof/shadalaya`, public. It moved from Bitbucket 
 Publishing uses npm trusted publishing (OIDC), not a token. Each public package has a trusted publisher for the repository `amsof/shadalaya` and the workflow file `release.yml`, with no environment. `scripts/trust-github-publisher.sh` creates them; a person runs it, because npm asks for two-factor. `scripts/check-npm-trust.mjs` fails the publish job early when one is missing. Each public `package.json` has `repository`, `homepage`, and `bugs`. npm provenance needs `repository.url` to match the GitHub repository.
 
 Do not add `bitbucket-pipelines.yml` or an `NPM_TOKEN` back. Do not rename the repository or `release.yml` without updating and rerunning the trust script. Do not set `registry-url` in `setup-node`: it writes an empty token and npm then skips OIDC. Do not add a public package without its trusted publisher and those `package.json` fields.
+
+## D037 — 2027-01-01 — active
+
+The saved rich text format is its own package, `@shadalaya/rich-text`, separate from `core`, so the format has its own version history. Web, mobile, and servers share it. Version 1 is Tiptap-shaped JSON limited by `packages/rich-text/src/spec.ts`.
+
+Unknown nodes, marks, attributes, and enum values pass by default and are kept, so an older client does not lose what a newer one saved. Adding to the spec is therefore not a new `v`. `schema/v1.json` is generated: change `spec.ts`, then run `npx vitest run json-schema -u`. Every node and mark appears in a fixture.
+
+The package is `"private": true` at 0.0.0 until a person has published it once by hand and run `scripts/trust-github-publisher.sh`. Both steps skip or refuse a private package, so that person removes `private` in their local checkout first. `scripts/check-npm-trust.mjs` fails the whole publish job when a public package is not trusted (D035). Its first public version is 0.1.0. D017's 1.0.0 covers only `theme`, `core`, and `react`.
+
+Do not store HTML, Markdown, or Quill Delta, or add a second format for plain text only. Do not move the format into `core`. Do not reject or drop unknown content by default. Do not edit `schema/v1.json` by hand. Do not remove `private` on `main` before the first publish and the trust script.
