@@ -244,3 +244,9 @@ The repository is `github.com/amsof/shadalaya`, public. It moved from Bitbucket 
 Publishing uses npm trusted publishing (OIDC), not a token. Each public package has a trusted publisher for the repository `amsof/shadalaya` and the workflow file `release.yml`, with no environment. `scripts/trust-github-publisher.sh` creates them; a person runs it, because npm asks for two-factor. `scripts/check-npm-trust.mjs` fails the publish job early when one is missing. Each public `package.json` has `repository`, `homepage`, and `bugs`. npm provenance needs `repository.url` to match the GitHub repository.
 
 Do not add `bitbucket-pipelines.yml` or an `NPM_TOKEN` back. Do not rename the repository or `release.yml` without updating and rerunning the trust script. Do not set `registry-url` in `setup-node`: it writes an empty token and npm then skips OIDC. Do not add a public package without its trusted publisher and those `package.json` fields.
+
+## D036 — 2027-01-01 — active
+
+`PopoverContent` takes `anchor`, like `align` and `side`, and passes it to the Base UI Positioner. The coming `@shadalaya/react-editor` opens its @mention menu at the text cursor, which is not an element, so the trigger cannot place it. A second popover component was rejected because it would duplicate the styling. This is a manual edit to a copied registry file (D010) in `popover.tsx`. `packages/react/popover-anchor.test.ts` covers it.
+
+Do not add a second popover for cursor-anchored menus. Do not drop this edit when regenerating `popover.tsx` with the shadcn CLI.

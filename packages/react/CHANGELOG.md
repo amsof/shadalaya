@@ -1,5 +1,11 @@
 # @shadalaya/react
 
+## 1.4.0
+
+### Minor Changes
+
+- `PopoverContent` takes `anchor`, like `align` and `side`. It positions the popover against an element, a ref, or any object with `getBoundingClientRect`, instead of the trigger. A suggestion menu can use it to open at the text cursor.
+
 ## 1.3.2
 
 ### Patch Changes
