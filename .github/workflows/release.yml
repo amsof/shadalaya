@@ -1,0 +1,56 @@
+name: release
+
+# npm trusts this file by name: each @shadalaya/* package has a trusted
+# publisher for amsof/shadalaya, release.yml, no environment. Renaming this file
+# or the repository breaks publishing until scripts/trust-github-publisher.sh is
+# updated and run again. There is no npm token.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+concurrency:
+  group: release-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:consumer
+
+  publish:
+    name: Publish to npm
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      # Node 24 ships an npm that supports trusted publishing. Do not set
+      # registry-url: it writes an empty auth token and npm then skips OIDC.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: node scripts/check-npm-trust.mjs
+      - run: npm run release
