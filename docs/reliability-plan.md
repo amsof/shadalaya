@@ -20,7 +20,7 @@ The evidence column describes the state when the plan was written. The status co
 | 4 | No module says `"use client"`. | Expected to fail when imported from a Next.js server component. **Not yet tested.** | Fixed and published. Reproduced: 1.3.0 broke `next build`. |
 | 5 | `CommandDialog` renders its title outside `DialogContent`. | Read in source. Likely leaves the dialog without an accessible name. **Not yet tested.** | Suspicion about the accessible name was wrong. The real bug, title and description left in the page while closed, is fixed and published. |
 | 6 | Nothing tests the packages as a consumer gets them. | Tests import source and render to static markup. CI does not build the playground. Problems 1 to 3 pass CI. | Partly fixed. `npm run test:consumer` builds Next and Vite apps from the tarballs, and typechecks and renders a React 18 app in jsdom. Browser tests and a CI playground build are not done. |
-| 7 | A push to `main` publishes with no check of the packed tarball. | `bitbucket-pipelines.yml`. | Fixed in the repo. The consumer test runs in the verify step, so it gates publish. |
+| 7 | A push to `main` publishes with no check of the packed tarball. | `bitbucket-pipelines.yml`, since replaced by `.github/workflows/release.yml` (D035). | Fixed in the repo. The consumer test runs in the verify step, so it gates publish. |
 
 ## Phase 0: ship what is ready
 

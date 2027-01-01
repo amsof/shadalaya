@@ -84,13 +84,13 @@ Supersedes only the D011 sentence that `@shadalaya/theme/atalaya.css` is not imp
 
 `apps/playground/src/index.css` imports `@shadalaya/theme/atalaya.css` after `tokens.css`, so the playground demo uses the Atalaya semantic-color override and is not the stock palette. `tokens.css` and `tailwind.css` still do not import it. That import is the demo, not the published default.
 
-## D013 — 2026-10-23 — active; manual publish trigger superseded by D022
+## D013 — 2026-10-23 — active; manual publish trigger superseded by D022; Bitbucket and `NPM_TOKEN` superseded by D035
 
 `main` is the only release branch. Bitbucket (`bitbucket-pipelines.yml`, image `node:22`) is the only CI. The default pipeline and every pull request run `npm ci`, `npm run typecheck`, `npm test`, and `npm run build`. They do not publish. After verify on `main`, a manual **Publish to npm** step runs only when `BITBUCKET_BRANCH` is `main` and the secured repo variable `NPM_TOKEN` is set. It runs `npm ci`, sets the npm auth token, then `npm run release`. CI does not run `changeset version` or `version-packages`, and it does not push version commits or git tags. A person bumps versions locally and merges that commit to `main`, then starts the manual step. The procedure stays in the root README Publishing section and `.changeset/README.md`.
 
 Do not publish from any branch other than `main`, from tags, or from a custom pipeline. Do not auto-version in CI. Do not add a second CI system.
 
-## D014 — 2026-10-23 — active
+## D014 — 2026-10-23 — active; Bitbucket mention superseded by D035
 
 Root `npm run typecheck` builds `@shadalaya/core` before it typechecks `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/react` imports `@shadalaya/core`, and core exports types from `./dist/index.d.ts`. `dist` is gitignored, so a clean checkout has no declarations until that build. D013 still holds: Bitbucket stays the only CI and still runs `npm run typecheck`.
 
@@ -140,7 +140,7 @@ The `DialogContent` and `AlertDialogContent` popups set `grid-cols-1`. Both popu
 
 Do not drop `grid-cols-1` from either popup, including when regenerating those files with the shadcn CLI.
 
-## D022 — 2026-12-13 — active
+## D022 — 2026-12-13 — active; Bitbucket mention superseded by D035
 
 Supersedes only the manual trigger in D013: the **Publish to npm** step being manual, and a person starting it. The rest of D013 stays in force.
 
@@ -205,7 +205,7 @@ Supersedes the conventions rule "No `"use client"`". A module that holds state o
 
 Do not remove the directives, including when regenerating. Do not mark a module whose helpers a server calls.
 
-## D031 — 2026-12-23 — active
+## D031 — 2026-12-23 — active; Bitbucket mention superseded by D035
 
 `npm run test:consumer` (`scripts/consumer-test.mjs`) packs `core`, `theme`, and `react`, installs the tarballs into fresh Next and Vite apps outside the workspace, and builds them. It checks that component classes and the `data-theme` `dark:` selector are in the built CSS. The Next page is a Server Component that renders something from every component module, and it throws if one is missed. It needs `npm run build` first and network. It runs in the Bitbucket verify step after the build, so it gates publish. This adds to the D013 verify steps and leaves D022 in force. Tests under `packages/` still import source, and D006 still holds. The READMEs require the app's `@source` line for `@shadalaya/react/dist`, and the script uses that same CSS setup.
 
@@ -234,3 +234,13 @@ This extends D031: `scripts/consumer-test.mjs` first runs `forward-refs.mjs --ch
 Known limits, accepted: on React 18, npm warns about `@shadcn/react`'s peer, and the hidden `MessageScrollerButton` stays visible to screen readers because React 18 drops `inert`.
 
 Do not drop React 18 from the peer range or require React 19 without the user asking. Do not add or regenerate a component without `withRef`. Do not export `withRef`. Do not remove the optional `@types` peers. Do not drop the React 18 app or the `--check` step from the consumer test.
+
+## D035 — 2026-12-31 — active
+
+Supersedes only the Bitbucket and `NPM_TOKEN` parts of D013, and the Bitbucket mentions in D014, D022, and D031. The rest of those entries stays in force: `main` only, automatic publish after verify, no auto-versioning, and no version commits or tags pushed from CI.
+
+The repository is `github.com/amsof/shadalaya`, public. It moved from Bitbucket (`thermsio/shadalaya`) because the user asked. `.github/workflows/release.yml` is the only CI. Every push and pull request runs verify on Node 22: `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, and `npm run test:consumer`. A push to `main` then runs the **Publish to npm** job on Node 24: `npm ci`, `node scripts/check-npm-trust.mjs`, and `npm run release`.
+
+Publishing uses npm trusted publishing (OIDC), not a token. Each public package has a trusted publisher for the repository `amsof/shadalaya` and the workflow file `release.yml`, with no environment. `scripts/trust-github-publisher.sh` creates them; a person runs it, because npm asks for two-factor. `scripts/check-npm-trust.mjs` fails the publish job early when one is missing. Each public `package.json` has `repository`, `homepage`, and `bugs`. npm provenance needs `repository.url` to match the GitHub repository.
+
+Do not add `bitbucket-pipelines.yml` or an `NPM_TOKEN` back. Do not rename the repository or `release.yml` without updating and rerunning the trust script. Do not set `registry-url` in `setup-node`: it writes an empty token and npm then skips OIDC. Do not add a public package without its trusted publisher and those `package.json` fields.
