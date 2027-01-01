@@ -8,17 +8,17 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 - The private root package has `"version": "0.0.0"`. npm install fails without it. Do not remove it.
 - Do not add `allowScripts`. `npm approve-scripts` writes a field that makes `npm install` throw `Invalid Version`. esbuild's binary still runs via its optional native package.
 - Relative imports in TypeScript use a `.js` suffix. Use `import type` when the syntax requires it.
-- `core`, `rich-text`, and `react` compile with `tsc`. One output file per source file. `declaration` and `sourceMap` are on. Config extends `tsconfig.base.json`.
+- `core`, `rich-text`, `react`, and `react-editor` compile with `tsc`. One output file per source file. `declaration` and `sourceMap` are on. Config extends `tsconfig.base.json`.
 - `theme` ships the CSS files in the package root. It has no compile step.
-- Tests import source, not `dist/`. A test next to a package imports that package's `src/` by relative path. Do not point tests at a bundle. The exception is `npm run test:consumer`, which builds apps from the packed tarballs (D031).
-- Keep tests out of the emit `tsconfig.json`. Typecheck them with a sibling `tsconfig.test.json` (`noEmit`) and include that file in the package `typecheck` script. A new `*.test.ts` must be listed there or `npm run typecheck` will not see it.
+- Tests import source, not `dist/`. A test next to a package imports that package's `src/` by relative path. `@shadalaya/*` imports inside that source resolve to source too, through the aliases in `vitest.config.ts`. Do not point tests at a bundle. The exception is `npm run test:consumer`, which builds apps from the packed tarballs (D031).
+- Keep tests out of the emit `tsconfig.json`. Typecheck them with a sibling `tsconfig.test.json` (`noEmit`) and include that file in the package `typecheck` script. A test that needs a real browser is named `*.browser.test.tsx` (D039). A new test file (`.ts` or `.tsx`) must be listed there or `npm run typecheck` will not see it.
 
 ## Public API
 
 - Named exports from each package's `src/index.ts`. No default-export barrel.
 - `theme` exports CSS paths only: `@shadalaya/theme/tokens.css`, `@shadalaya/theme/tailwind.css`, and the opt-in `@shadalaya/theme/atalaya.css`.
-- `react` and `react-dom` are peer dependencies of `@shadalaya/react`, not dependencies. `@types/react` and `@types/react-dom` are optional peers. Keep them: `@shadcn/react` peers React 19, and without them npm nested React 19 types inside the package and broke typecheck in React 18 apps (D034).
-- React 18 and 19 are both supported. Every component in `packages/react/src/components/` is wrapped in `withRef` (`src/utils/with-ref.ts`), so `ref` is not lost on 18. Wrap a new component. After regenerating with the shadcn CLI, run `node scripts/forward-refs.mjs`; `--check` only reports (D034).
+- `react` and `react-dom` are peer dependencies of `@shadalaya/react` and `@shadalaya/react-editor`, not dependencies. `@types/react` and `@types/react-dom` are optional peers. Keep them: `@shadcn/react` peers React 19, and without them npm nested React 19 types inside the package and broke typecheck in React 18 apps (D034).
+- React 18 and 19 are both supported. Every component in `packages/react/src/components/`, `packages/react-editor/src/components/`, and `packages/react-editor/src/lib/` is wrapped in `withRef` (the package's `src/utils/with-ref.ts`), so `ref` is not lost on 18. Wrap a new component. After regenerating with the shadcn CLI, run `node scripts/forward-refs.mjs`; `--check` only reports (D034).
 - New public behavior needs a test under `packages/`. Playground code is not a test.
 
 ## shadcn output

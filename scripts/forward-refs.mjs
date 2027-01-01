@@ -1,15 +1,22 @@
-// Wraps every component in packages/react in `withRef`, so refs work on React 18.
+// Wraps every component in packages/react and packages/react-editor in `withRef`, so refs work on React 18.
 // Run it again after regenerating shadcn source. `--check` only reports.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs"
 import ts from "typescript"
 
-const dir = new URL("../packages/react/src/components/", import.meta.url)
+const dirs = ["react/src/components/", "react-editor/src/components/", "react-editor/src/lib/"].map(
+  (path) => new URL(`../packages/${path}`, import.meta.url),
+)
+const files = dirs.flatMap((dir) =>
+  readdirSync(dir)
+    .filter((name) => name.endsWith(".tsx"))
+    .map((name) => new URL(name, dir)),
+)
 const check = process.argv.includes("--check")
 const isComponentName = (name) => /^[A-Z][a-z]/.test(name)
 const unwrapped = []
 
-for (const file of readdirSync(dir).filter((name) => name.endsWith(".tsx"))) {
-  const url = new URL(file, dir)
+for (const url of files) {
+  const file = url.pathname.split("/packages/")[1]
   let source = readFileSync(url, "utf8")
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
   const edits = []

@@ -32,7 +32,7 @@ The split is `theme`, `core`, and `react`. `react` depends on `core`. `theme` is
 
 Do not merge the packages back into one publishable bundle. Do not make `core` import React. Do not add a shim that pretends Shadalaya is Atalaya.
 
-## D006 — 2026-10-20 — active
+## D006 — 2026-10-20 — active; include pattern superseded by D039
 
 Vitest is the test runner. Root `npm test` runs it. The include is `packages/**/*.test.ts`. The playground is not part of `npm test`. A change is not done until `npm test` passes, and new public behavior has a test.
 
@@ -254,3 +254,19 @@ Unknown nodes, marks, attributes, and enum values pass by default and are kept, 
 The package is `"private": true` at 0.0.0 until a person has published it once by hand and run `scripts/trust-github-publisher.sh`. Both steps skip or refuse a private package, so that person removes `private` in their local checkout first. `scripts/check-npm-trust.mjs` fails the whole publish job when a public package is not trusted (D035). Its first public version is 0.1.0. D017's 1.0.0 covers only `theme`, `core`, and `react`.
 
 Do not store HTML, Markdown, or Quill Delta, or add a second format for plain text only. Do not move the format into `core`. Do not reject or drop unknown content by default. Do not edit `schema/v1.json` by hand. Do not remove `private` on `main` before the first publish and the trust script.
+
+## D038 — 2027-01-01 — active
+
+Rich text editors and `EditorViewer` are their own package, `@shadalaya/react-editor`, on Tiptap 3. It is separate from `react` so apps without an editor do not install Tiptap. Mentions will live here, and `Textarea` in `react` is unchanged. It saves only `@shadalaya/rich-text` (D037), and is private until its first publish by the same steps as D037.
+
+Tiptap opens a document with one unknown node as an empty page, and saving that would erase it. So content an editor cannot show is carried in placeholders (`unsupportedBlock`, `unsupportedInline`, `unsupportedMark`, and `extra` attributes) and saved back. The document resets only when the value changes from outside. `maxLength` is our own extension, because Tiptap's CharacterCount cuts saved documents that are too long. The code mark does not exclude other marks. All `@tiptap/*` packages are pinned to one exact version and upgraded together.
+
+editorcn is MIT. ReUI and shadcn/studio blocks are paid.
+
+Do not move the editor into `react`. Do not drop content an editor cannot show. Do not use Tiptap's CharacterCount. Do not use version ranges for `@tiptap/*`. Do not copy source from ReUI or shadcn/studio blocks.
+
+## D039 — 2027-01-01 — active
+
+Extends D006 and replaces its include pattern. Vitest stays the only runner, with two projects in `vitest.config.ts`. `unit` runs `packages/**/*.test.{ts,tsx}`. `browser` runs `*.browser.test.tsx` in real Chrome through Playwright. It uses the installed Google Chrome (`channel: "chrome"`), which GitHub runners have, so CI installs no browser.
+
+Do not add a Playwright test runner or a browser download step to CI.
