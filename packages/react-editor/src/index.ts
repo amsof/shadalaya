@@ -1,4 +1,5 @@
 export { CommentEditor, type CommentEditorProps } from "./components/comment-editor.js"
+export { DocumentEditor, type DocumentEditorProps } from "./components/document-editor.js"
 export {
   Editor,
   EditorCharacterCount,

@@ -142,11 +142,21 @@ const EditorAlignSelect = /*#__PURE__*/ withRef(function EditorAlignSelect() {
   )
 })
 
+const EditorCalloutSelect = /*#__PURE__*/ withRef(function EditorCalloutSelect() {
+  return (
+    <EditorCommandSelect
+      label="Callout"
+      commands={["removeCallout", "calloutInfo", "calloutSuccess", "calloutWarning", "calloutDanger"]}
+    />
+  )
+})
+
 export {
   EditorAlignSelect,
   EditorBlockquote,
   EditorBold,
   EditorBulletList,
+  EditorCalloutSelect,
   EditorCode,
   EditorCodeBlock,
   EditorCommandSelect,

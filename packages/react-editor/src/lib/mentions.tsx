@@ -7,6 +7,7 @@ import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tip
 import { useEditorContext } from "../hooks/use-editor-context.js"
 import { renderMention, type AnyMention, type MentionValue } from "../mention.js"
 import { withRef } from "../utils/with-ref.js"
+import { fold } from "./fold.js"
 import type { SuggestionOption, SuggestionSource } from "./suggestion-menu.js"
 
 /** More than anyone scrolls through. Typing narrows the list. */
@@ -60,9 +61,6 @@ export const MentionNode = Node.create({
     }
   },
 })
-
-/** Ignores case and accents, so `jose` finds José. */
-const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
 
 export function mentionSource(definition: AnyMention): SuggestionSource {
   const { kind, trigger, items, toMention, renderItem, onCreate } = definition

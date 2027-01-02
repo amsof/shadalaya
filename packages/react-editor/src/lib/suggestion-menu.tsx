@@ -22,7 +22,11 @@ export type SuggestionSource = {
   trigger: string
   label: string
   debounce: number
-  search: (query: string, signal: AbortSignal) => readonly SuggestionOption[] | Promise<readonly SuggestionOption[]>
+  search: (
+    query: string,
+    signal: AbortSignal,
+    editor: Editor,
+  ) => readonly SuggestionOption[] | Promise<readonly SuggestionOption[]>
 }
 
 type OpenMenu = {
@@ -71,6 +75,11 @@ export function suggestionExtension(
           editor: this.editor,
           char: trigger,
           pluginKey: key,
+          // Code is full of these characters, and holds only text.
+          allow: ({ state, range }) => {
+            const $from = state.doc.resolve(range.from + 1)
+            return !$from.parent.type.spec.code && !state.schema.marks.code?.isInSet($from.marks())
+          },
           // The menu searches by itself, to keep results with the query they answer.
           render: () => ({
             onStart: open,
@@ -139,7 +148,7 @@ export const SuggestionMenu = /*#__PURE__*/ withRef(function SuggestionMenu({
     }
     const search = async () => {
       try {
-        finish(await source.search(query, abort.signal))
+        finish(await source.search(query, abort.signal, editor))
       } catch {
         finish([], true)
       }
@@ -149,7 +158,7 @@ export const SuggestionMenu = /*#__PURE__*/ withRef(function SuggestionMenu({
       clearTimeout(timer)
       abort.abort()
     }
-  }, [name, query])
+  }, [editor, name, query])
 
   const isOpen = Boolean(menu && source)
   React.useEffect(() => {
