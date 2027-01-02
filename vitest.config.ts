@@ -5,12 +5,12 @@ const source = (path: string) => new URL(`./packages/${path}`, import.meta.url).
 
 // Tests run on source, so a package's imports of the others must not resolve to `dist`.
 const alias = [
-  { find: /^@shadalaya\/(core|rich-text|react)$/, replacement: source("$1/src/index.ts") },
+  { find: /^@shadalaya\/(core|rich-text|react|react-editor)$/, replacement: source("$1/src/index.ts") },
   { find: /^@shadalaya\/react\/(utils|hooks)\/(.+)$/, replacement: source("react/src/$1/$2.ts") },
   { find: /^@shadalaya\/react\/([^/]+)$/, replacement: source("react/src/components/$1.tsx") },
 ]
-const exclude = ["apps/**", "**/dist/**", "**/node_modules/**"]
-const browserTests = "packages/**/*.browser.test.tsx"
+const exclude = ["apps/playground/**", "**/dist/**", "**/node_modules/**"]
+const browserTests = "{packages,apps}/**/*.browser.test.tsx"
 
 export default defineConfig({
   test: {
