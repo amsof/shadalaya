@@ -1,6 +1,6 @@
 # Architecture
 
-Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/rich-text` and `@shadalaya/react-editor` are ready for release but still private until their first publish (D042). `@shadalaya/playground` is a private Vite app. It is not published.
+Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/rich-text` and `@shadalaya/react-editor` are ready for release but still private until their first publish (D042). `@shadalaya/playground` and `@shadalaya/editor-webview` are private Vite apps. They are not published.
 
 ## Packages
 
@@ -12,6 +12,7 @@ Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react
 | `packages/react` | React components, local `cn`, generated primitives | Token values, an Atalaya compatibility shim |
 | `packages/react-editor` | Rich text editors and `EditorViewer`, on Tiptap 3 | The saved format, primitives, `Textarea` |
 | `apps/playground` | Tidewater port-operations demo: shell, views, lib data and navigation, routes, public images | Published packages, primitives, the theme palette |
+| `apps/editor-webview` | The editor as one offline `dist/editor.html` for iOS, Android, and Flutter WebViews: the message contract (`src/bridge.ts`), the page (`src/app.tsx`), the single-file build and its Content-Security-Policy (`vite.config.ts`) (D047) | Editor features, the saved format, native app code |
 
 ## Imports
 
@@ -19,6 +20,9 @@ Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react
 apps/playground  →  @shadalaya/react, @shadalaya/react-editor
                  →  @shadalaya/theme   (CSS only)
                  →  date-fns, lucide-react, react-router-dom, recharts
+
+apps/editor-webview → @shadalaya/react-editor, @shadalaya/rich-text
+                    → @shadalaya/theme   (CSS only)
 
 @shadalaya/react →  @shadalaya/core
                  →  @base-ui/react
