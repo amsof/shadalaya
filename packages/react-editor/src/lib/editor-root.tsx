@@ -10,6 +10,7 @@ import { Text } from "@tiptap/extension-text"
 import { Dropcursor, Gapcursor, Placeholder, UndoRedo } from "@tiptap/extensions"
 import { Plugin } from "@tiptap/pm/state"
 import { useEditor, useEditorState } from "@tiptap/react"
+import { Redo2Icon, Undo2Icon } from "lucide-react"
 import * as React from "react"
 import { EditorContext, type EditorContextValue } from "../hooks/use-editor-context.js"
 import { useLabel } from "../hooks/use-label.js"
@@ -17,7 +18,7 @@ import type { AnyMention } from "../mention.js"
 import { withRef } from "../utils/with-ref.js"
 import { contentStyles } from "./content-styles.js"
 import { fromTiptap, toTiptap } from "./document.js"
-import { assertInProfile, type EditorFeature } from "./feature.js"
+import { assertInProfile, type EditorCommand, type EditorFeature } from "./feature.js"
 import { maxLengthExtension } from "./max-length.js"
 import { MentionNode, mentionSource } from "./mentions.js"
 import { SuggestionController, SuggestionMenu, suggestionExtension } from "./suggestion-menu.js"
@@ -64,6 +65,23 @@ export type EditorRootProps = TextboxProps &
 
 const noMentions: readonly AnyMention[] = []
 const empty = { type: "doc" }
+
+const historyCommands = {
+  undo: {
+    label: "Undo",
+    icon: Undo2Icon,
+    shortcut: "Mod-Z",
+    run: (editor) => editor.chain().focus().undo().run(),
+    isEnabled: (editor) => editor.can().undo(),
+  },
+  redo: {
+    label: "Redo",
+    icon: Redo2Icon,
+    shortcut: "Mod-Shift-Z",
+    run: (editor) => editor.chain().focus().redo().run(),
+    isEnabled: (editor) => editor.can().redo(),
+  },
+} satisfies Record<string, EditorCommand>
 
 const placeholderStyles =
   "[&_.is-editor-empty]:before:pointer-events-none [&_.is-editor-empty]:before:float-left [&_.is-editor-empty]:before:h-0 [&_.is-editor-empty]:before:text-muted-foreground [&_.is-editor-empty]:before:content-[attr(data-placeholder)]"
@@ -142,7 +160,8 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
       extensions,
       suggestions,
       save,
-      commands: Object.assign({}, ...initialFeatures.map((feature) => feature.commands)),
+      commands: Object.assign({}, historyCommands, ...initialFeatures.map((feature) => feature.commands)),
+      overlays: initialFeatures.flatMap(({ name, Overlay }) => (Overlay ? [<Overlay key={name} />] : [])),
     }
   })
 
@@ -236,6 +255,7 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
         {...props}
       >
         {children}
+        {setup.overlays}
         {editor && mentions.length > 0 && (
           <SuggestionMenu editor={editor} controller={setup.suggestions} sources={sources} size={size} />
         )}

@@ -1,6 +1,7 @@
 import { inProfile, markSpecs, nodeSpecs, type MarkName, type NodeName, type Profile } from "@shadalaya/rich-text"
 import type { AnyExtension, Editor } from "@tiptap/core"
 import type { LucideIcon } from "lucide-react"
+import type * as React from "react"
 
 export type EditorCommand = {
   label: string
@@ -20,6 +21,8 @@ export type EditorFeature = {
   saves?: { nodes?: readonly NodeName[]; marks?: readonly MarkName[] }
   extensions: () => AnyExtension[]
   commands?: Readonly<Record<string, EditorCommand>>
+  /** Rendered once inside the editor, for a popover of this feature. */
+  Overlay?: React.ComponentType
 }
 
 /** Describes one thing an editor can do. See "Adding a feature" in the README. */

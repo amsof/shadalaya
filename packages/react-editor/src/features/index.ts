@@ -1,9 +1,15 @@
+export { blockquote, codeBlock, horizontalRule } from "./blocks.js"
 export { bold } from "./bold.js"
 export { code } from "./code.js"
-export { italic } from "./italic.js"
-export { strike } from "./strike.js"
-export { underline } from "./underline.js"
 export { defaultFeatures } from "./defaults.js"
+export { heading } from "./heading.js"
+export { highlight } from "./highlight.js"
+export { italic } from "./italic.js"
+export { link } from "./link.js"
+export { lists } from "./lists.js"
+export { strike } from "./strike.js"
+export { textAlign } from "./text-align.js"
+export { underline } from "./underline.js"
 export {
   defineEditorFeature,
   type EditorCommand,

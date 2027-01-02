@@ -1,5 +1,4 @@
 import {
-  markSpecs,
   nodeSpecs,
   type Mention,
   type RichText,
@@ -9,6 +8,7 @@ import {
 import { cn } from "@shadalaya/react/utils/cn"
 import * as React from "react"
 import { contentStyles } from "../lib/content-styles.js"
+import { isSafeHref } from "../lib/link-href.js"
 import { unsupportedLabel } from "../lib/unsupported-label.js"
 import { renderMention, type AnyMention } from "../mention.js"
 import { withRef } from "../utils/with-ref.js"
@@ -137,14 +137,12 @@ function renderNode(node: RichTextNode, options: Options, inline: boolean): Reac
   }
 }
 
-const safeHref = new RegExp(markSpecs.link.attrs.href.pattern)
-
 function renderMark(children: React.ReactNode, { type, attrs }: RichTextMark): React.ReactNode {
   switch (type) {
     case "link": {
       const href = attrs?.href
       // The value may not have been through `parseRichText`.
-      if (typeof href !== "string" || !safeHref.test(href)) return children
+      if (!isSafeHref(href)) return children
       return (
         <a href={href} target="_blank" rel="noopener noreferrer nofollow">
           {children}

@@ -20,5 +20,6 @@ export const contentStyles = [
   "[&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em]",
   "[&_[data-unsupported-block]]:rounded-md [&_[data-unsupported-block]]:border [&_[data-unsupported-block]]:border-dashed [&_[data-unsupported-block]]:px-2.5 [&_[data-unsupported-block]]:py-1.5 [&_[data-unsupported-block]]:text-muted-foreground",
   "[&_[data-unsupported-inline]]:rounded-sm [&_[data-unsupported-inline]]:border [&_[data-unsupported-inline]]:border-dashed [&_[data-unsupported-inline]]:px-1 [&_[data-unsupported-inline]]:text-muted-foreground",
+  "[&_.selection]:bg-primary/20",
   "[&_.ProseMirror-selectednode]:ring-2 [&_.ProseMirror-selectednode]:ring-ring/50",
 ].join(" ")
