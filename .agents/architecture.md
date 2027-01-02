@@ -1,6 +1,6 @@
 # Architecture
 
-Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/rich-text` and `@shadalaya/react-editor` are ready for release but still private until their first publish (D042). `@shadalaya/playground` and `@shadalaya/editor-webview` are private Vite apps. They are not published.
+Public packages are `@shadalaya/theme`, `@shadalaya/core`, `@shadalaya/rich-text`, `@shadalaya/react`, and `@shadalaya/react-editor`. `@shadalaya/playground` and `@shadalaya/editor-webview` are private Vite apps. They are not published.
 
 ## Packages
 

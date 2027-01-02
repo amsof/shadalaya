@@ -4,7 +4,7 @@ After any change to this repo, start a background subagent to update agent docs 
 
 Before you add, remove, or rewrite a module, public API, doc, or decision, read `.agents/decisions.md`. Do not reintroduce, duplicate, or undo a decision recorded there unless the user asks for that change. When they do, append a new entry that supersedes the old one. Do not delete history.
 
-npm workspace. The root package is private (`shadalaya`). Workspaces are `packages/*` and `apps/*`. Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/rich-text` and `@shadalaya/react-editor` are ready for release but still private until their first publish (D042). `@shadalaya/playground` and `@shadalaya/editor-webview` are private apps and are not published. This is not a compatibility layer for `@therms/atalaya`.
+npm workspace. The root package is private (`shadalaya`). Workspaces are `packages/*` and `apps/*`. Public packages are `@shadalaya/theme`, `@shadalaya/core`, `@shadalaya/rich-text`, `@shadalaya/react`, and `@shadalaya/react-editor`. `@shadalaya/playground` and `@shadalaya/editor-webview` are private apps and are not published. This is not a compatibility layer for `@therms/atalaya`.
 
 **Remember**: Code quality is not negotiable. Clear, maintainable code enables rapid development and confident refactoring.
 

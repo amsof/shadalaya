@@ -4,4 +4,4 @@
 
 ### Minor Changes
 
-- First release: `CommentEditor`, `MentionInput`, `EditorViewer`, and the parts to compose an editor with. Every field saves `@shadalaya/rich-text`.
+- First release: `CommentEditor`, `DocumentEditor`, `MentionInput`, `EditorViewer`, and the parts to compose an editor with. Every field saves `@shadalaya/rich-text`.
