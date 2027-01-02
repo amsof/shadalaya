@@ -1,6 +1,7 @@
 {
   "name": "@shadalaya/rich-text",
   "version": "0.1.0",
+  "private": true,
   "description": "The saved rich text format shared by Shadalaya web editors, mobile apps and servers.",
   "license": "MIT",
   "repository": {

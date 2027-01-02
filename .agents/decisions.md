@@ -298,7 +298,7 @@ Do not build a toolbar button that bypasses feature commands. Do not render noth
 
 ## D042 — 2027-01-02 — active
 
-Supersedes the "private until first publish" parts of D037 and D038. `@shadalaya/rich-text` and `@shadalaya/react-editor` are public at 0.1.0, and `react-editor` depends on `rich-text` `^0.1.0`. The PR that makes them public must not merge until both are published by hand from its branch and trusted with `scripts/trust-github-publisher.sh`. Otherwise `scripts/check-npm-trust.mjs` stops publishing for every package (D035).
+`@shadalaya/rich-text` and `@shadalaya/react-editor` are versioned 0.1.0 and stay `"private": true` (D037, D038), and `react-editor` depends on `rich-text` `^0.1.0`. A separate PR only removes `private`, so that other work can merge meanwhile. It must not merge until a person has published both by hand from its branch and trusted them with `scripts/trust-github-publisher.sh`. Otherwise `scripts/check-npm-trust.mjs` stops publishing for every package (D035).
 
 `isEmpty` accepts `null`, because `null` is an empty field. `defineMention` is one signature with a conditional `toMention`. Overloads were rejected because they lose the item type of an inline async search.
 
