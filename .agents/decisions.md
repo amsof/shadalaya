@@ -296,7 +296,7 @@ A link saves only `href`, limited to `http`, `https`, `mailto`, and `tel`. `pack
 
 Do not build a toolbar button that bypasses feature commands. Do not render nothing for a missing command. Do not write our own roving focus. Do not save `target`, `rel`, `class`, or `title` on links, or check addresses anywhere else. Do not add a second comment editor for the selection toolbar.
 
-## D042 — 2027-01-02 — active
+## D042 — 2027-01-02 — active; `defineMention` signature superseded by D047
 
 `@shadalaya/rich-text` and `@shadalaya/react-editor` are versioned 0.1.0 and stay `"private": true` (D037, D038), and `react-editor` depends on `rich-text` `^0.1.0`. A separate PR only removes `private`, so that other work can merge meanwhile. It must not merge until a person has published both by hand from its branch and trusted them with `scripts/trust-github-publisher.sh`. Otherwise `scripts/check-npm-trust.mjs` stops publishing for every package (D035).
 
@@ -347,3 +347,13 @@ The handle follows the mouse pointer, or else the cursor, so it also works by to
 Moving a block up or down moves its neighbor to the other side instead, so the cursor stays where it is in the text.
 
 Do not add Tiptap's drag-handle extension. Do not make the handle a tab stop. Do not open its menu on press. Do not make the move commands delete and reinsert the block itself.
+
+## D047 — 2027-01-02 — active
+
+`apps/editor-webview` is a private Vite app that builds the editor as one offline file, `dist/editor.html`, for iOS, Android, and Flutter WebViews. It is an app, not a package, so D004's rule against bundling packages still holds. Root `build`, `typecheck`, and `npm test` cover it. This extends D039: browser tests may also live in `apps/editor-webview`.
+
+The message types in `src/bridge.ts` are a contract with installed apps, which keep sending what they were built with. An `init` value the page cannot read gives an `error` message and opens no editor, because people would fill in an empty field and save over what is there. The page's Content-Security-Policy lets it load only images, so a saved document cannot make it call anywhere else.
+
+`defineMention` is overloads again, which supersedes that part of D042. The overload with a required `toMention` comes first, because a missing property rules it out before TypeScript settles the item type. The conditional type lost the item type of an inline search without `toMention`. `packages/react-editor/mention.test.ts` covers both.
+
+Do not remove or change a message, only add. Do not show an empty field for an unreadable value. Do not loosen the policy beyond images. Do not bundle the packages because this app is bundled. Do not reorder the `defineMention` overloads or bring back the conditional type.

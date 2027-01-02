@@ -25,6 +25,7 @@ packages/rich-text
 packages/react
 packages/react-editor
 apps/playground
+apps/editor-webview    # the editor as one file, for mobile apps
 ```
 
 npm workspaces. TypeScript compiles each JS package with `tsc` (one file per module, no bundler). Theme ships CSS as-is.

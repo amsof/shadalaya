@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "@shadalaya/theme/tailwind.css";
+@import "@shadalaya/theme/tokens.css";
+@import "@shadalaya/theme/atalaya.css";
+
+@source "../../../packages/react/src";
+@source "../../../packages/react-editor/src";
+
+/* iOS zooms in on a field with smaller text, and does not zoom out again. */
+[data-slot="editor-textbox"],
+input {
+  font-size: 1rem;
+}

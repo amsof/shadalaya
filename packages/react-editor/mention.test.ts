@@ -25,6 +25,14 @@ it("needs toMention only when items have no id and label", () => {
   })
   expect(tags.toMention({ id: "1", label: "safety", uses: 3 })).toEqual({ id: "1", label: "safety" })
 
+  const found = defineMention({
+    kind: "tag",
+    trigger: "#",
+    items: async ({ query }) => [{ id: query, label: query, uses: 3 }],
+    renderItem: ({ uses }) => uses.toFixed(),
+  })
+  expectTypeOf(found.toMention).parameter(0).toEqualTypeOf<{ id: string; label: string; uses: number }>()
+
   // @ts-expect-error A person has no label.
   defineMention({ kind: "user", trigger: "@", items: ({ query, signal }) => search(query, signal) })
 
