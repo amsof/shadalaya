@@ -39,7 +39,7 @@ import { DocumentEditor } from "@shadalaya/react-editor"
 <DocumentEditor value={value} onValueChange={setValue} placeholder="Type / to insert a block" />
 ```
 
-Everything in a comment, plus headings, alignment, highlights, quotes, callouts, images, code blocks and dividers. Typing `/` opens a menu of blocks. It saves the `document` profile. For another set of buttons, [compose an editor](#compose-an-editor).
+Everything in a comment, plus headings, alignment, highlights, quotes, callouts, images, tables, code blocks and dividers. Typing `/` opens a menu of blocks. It saves the `document` profile. For another set of buttons, [compose an editor](#compose-an-editor).
 
 ### Images
 
@@ -146,9 +146,9 @@ A shortcut the editor uses, such as Ctrl+B or Cmd+K, does not reach the page aro
 | --- | --- |
 | `EditorUndo`, `EditorRedo` | Any profile |
 | `EditorBold`, `EditorItalic`, `EditorUnderline`, `EditorStrike`, `EditorCode`, `EditorLink`, `EditorBulletList`, `EditorOrderedList`, `EditorTaskList` | `comment` or `document` |
-| `EditorHeadingSelect`, `EditorAlignSelect`, `EditorCalloutSelect`, `EditorHighlight`, `EditorBlockquote`, `EditorCodeBlock`, `EditorImage`, `EditorHorizontalRule` | `document` |
+| `EditorHeadingSelect`, `EditorAlignSelect`, `EditorCalloutSelect`, `EditorHighlight`, `EditorBlockquote`, `EditorCodeBlock`, `EditorImage`, `EditorTableMenu`, `EditorHorizontalRule` | `document` |
 
-Each is an `EditorButton` or an `EditorCommandSelect` for commands of the features, and so is a control for a feature of yours. `useEditorCommand(name)` gives a command's state and `run` for any other markup.
+Each is an `EditorButton`, an `EditorCommandSelect` (one of several) or an `EditorCommandMenu` (actions) for commands of the features, and so is a control for a feature of yours. `useEditorCommand(name)` gives a command's state and `run` for any other markup.
 
 ## Show a saved field
 

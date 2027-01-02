@@ -21,6 +21,7 @@ import {
   EditorOrderedList,
   EditorRedo,
   EditorStrike,
+  EditorTableMenu,
   EditorTaskList,
   EditorUnderline,
   EditorUndo,
@@ -65,6 +66,7 @@ const DocumentEditor = /*#__PURE__*/ withRef(function DocumentEditor({
           <EditorCodeBlock />
           {props.uploadFile && <EditorImage />}
           <EditorHorizontalRule />
+          <EditorTableMenu />
         </EditorToolbarGroup>
       </EditorToolbar>
       <EditorContent />

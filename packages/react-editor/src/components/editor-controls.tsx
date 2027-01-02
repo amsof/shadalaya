@@ -5,14 +5,18 @@ import { Button } from "@shadalaya/react/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@shadalaya/react/dropdown-menu"
 import { useEditorState } from "@tiptap/react"
-import { ChevronDownIcon } from "lucide-react"
+import { ChevronDownIcon, TableIcon, type LucideIcon } from "lucide-react"
 import * as React from "react"
 import { useEditorContext } from "../hooks/use-editor-context.js"
+import type { EditorCommand } from "../lib/feature.js"
 import { withRef } from "../utils/with-ref.js"
 import { EditorButton, type EditorButtonProps } from "./editor-toolbar.js"
 
@@ -75,41 +79,53 @@ export type EditorCommandSelectProps = {
   commands: readonly [string, ...string[]]
 }
 
+/** What both menus open from. A tab stop of the toolbar, so it keeps the arrow keys. */
+const MenuTrigger = /*#__PURE__*/ withRef(function MenuTrigger({
+  icon: Icon,
+  ...props
+}: { icon: LucideIcon | undefined } & Toolbar.Button.Props) {
+  const { editable, size } = useEditorContext()
+  return (
+    <DropdownMenuTrigger
+      render={
+        <Toolbar.Button
+          disabled={!editable}
+          render={<Button variant="ghost" size={size === "touch" ? "touch" : "sm"} />}
+          {...props}
+        />
+      }
+    >
+      {Icon && <Icon />}
+      <ChevronDownIcon data-icon="inline-end" className="opacity-50" />
+    </DropdownMenuTrigger>
+  )
+})
+
+function findCommand(commands: Readonly<Record<string, EditorCommand>>, name: string): EditorCommand {
+  const command = commands[name]
+  if (!command) {
+    throw new Error(`This editor has no "${name}" command. Add the feature that defines it to \`features\`.`)
+  }
+  return command
+}
+
 /** A menu of commands that exclude each other. Use it inside `EditorToolbar` or `EditorBubbleMenu`. */
 const EditorCommandSelect = /*#__PURE__*/ withRef(function EditorCommandSelect({
   label,
   commands: names,
 }: EditorCommandSelectProps) {
-  const { editor, commands, editable, size } = useEditorContext()
-  const options = names.map((name) => {
-    const command = commands[name]
-    if (!command) {
-      throw new Error(`This editor has no "${name}" command. Add the feature that defines it to \`features\`.`)
-    }
-    return { name, ...command }
-  })
+  const { editor, commands } = useEditorContext()
+  const options = names.map((name) => ({ name, ...findCommand(commands, name) }))
   const active =
     useEditorState({
       editor,
       selector: ({ editor }) => options.find((option) => editor && option.isActive?.(editor))?.name,
     }) ?? names[0]
   const current = options.find((option) => option.name === active)!
-  const Icon = current.icon
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Toolbar.Button
-            aria-label={`${label}: ${current.label}`}
-            disabled={!editable}
-            render={<Button variant="ghost" size={size === "touch" ? "touch" : "sm"} />}
-          />
-        }
-      >
-        {Icon && <Icon />}
-        <ChevronDownIcon data-icon="inline-end" className="opacity-50" />
-      </DropdownMenuTrigger>
+      <MenuTrigger icon={current.icon} aria-label={`${label}: ${current.label}`} />
       {/* Choosing returns to the text, not to the button. */}
       <DropdownMenuContent className="w-auto" finalFocus={() => editor?.view.dom ?? true}>
         <DropdownMenuRadioGroup
@@ -125,6 +141,68 @@ const EditorCommandSelect = /*#__PURE__*/ withRef(function EditorCommandSelect({
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
+  )
+})
+
+export type EditorCommandMenuProps = {
+  label: string
+  icon: LucideIcon
+  /** Commands in groups. Those that cannot run at the cursor are left out. */
+  commands: readonly (readonly string[])[]
+}
+
+/** A menu of actions. Use it inside `EditorToolbar` or `EditorBubbleMenu`. */
+const EditorCommandMenu = /*#__PURE__*/ withRef(function EditorCommandMenu({
+  label,
+  icon,
+  commands: groups,
+}: EditorCommandMenuProps) {
+  const { editor, commands } = useEditorContext()
+  const available = useEditorState({
+    editor,
+    selector: ({ editor }) =>
+      groups
+        .map((names) => names.filter((name) => editor && (findCommand(commands, name).isEnabled?.(editor) ?? true)))
+        .filter((names) => names.length),
+  })
+  return (
+    <DropdownMenu>
+      <MenuTrigger icon={icon} aria-label={label} disabled={!available?.length} />
+      <DropdownMenuContent className="w-auto" finalFocus={() => editor?.view.dom ?? true}>
+        {available?.map((names, i) => (
+          <React.Fragment key={names.join()}>
+            {i > 0 && <DropdownMenuSeparator />}
+            <DropdownMenuGroup>
+              {names.map((name) => {
+                const { label, icon: Icon, run } = findCommand(commands, name)
+                return (
+                  <DropdownMenuItem key={name} onClick={() => editor && run(editor)}>
+                    {Icon && <Icon />}
+                    {label}
+                  </DropdownMenuItem>
+                )
+              })}
+            </DropdownMenuGroup>
+          </React.Fragment>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+})
+
+/** Inserts a table, or changes the one the cursor is in. */
+const EditorTableMenu = /*#__PURE__*/ withRef(function EditorTableMenu() {
+  return (
+    <EditorCommandMenu
+      label="Table"
+      icon={TableIcon}
+      commands={[
+        ["insertTable"],
+        ["addRowBefore", "addRowAfter", "addColumnBefore", "addColumnAfter"],
+        ["toggleHeaderRow"],
+        ["deleteRow", "deleteColumn", "deleteTable"],
+      ]}
+    />
   )
 })
 
@@ -163,6 +241,7 @@ export {
   EditorCalloutSelect,
   EditorCode,
   EditorCodeBlock,
+  EditorCommandMenu,
   EditorCommandSelect,
   EditorHeadingSelect,
   EditorHighlight,
@@ -173,6 +252,7 @@ export {
   EditorOrderedList,
   EditorRedo,
   EditorStrike,
+  EditorTableMenu,
   EditorTaskList,
   EditorUnderline,
   EditorUndo,
