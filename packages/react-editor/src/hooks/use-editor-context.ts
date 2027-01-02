@@ -4,12 +4,14 @@ import type { RichText } from "@shadalaya/rich-text"
 import type { Editor } from "@tiptap/core"
 import * as React from "react"
 import type { EditorCommand } from "../lib/feature.js"
+import type { AnyMention } from "../mention.js"
 
 export type EditorContextValue = {
   /** The Tiptap editor, for anything custom. Null on the server and in the first render. */
   editor: Editor | null
   /** Every command of the editor's features, by name. */
   commands: Readonly<Record<string, EditorCommand>>
+  mentions: readonly AnyMention[]
   /** What the editor would save now. */
   getValue: () => RichText
   maxLength: number | undefined

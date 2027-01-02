@@ -37,7 +37,7 @@ Read these only when the task needs them. They are not loaded every turn.
 - Do not add a CJS build, a package bundler, Turborepo, Nx, or a custom link script. D003 and D004 hold that.
 - shadcn generates into the existing packages. D007 holds the rejected layouts. D008 holds the React source directories and public subpaths. D010 holds the stock theme and registry button.
 - Read D037 before changing the saved rich text format. `packages/rich-text/README.md` has the format rules and the steps to change it.
-- Read D038 before changing the editor package or upgrading Tiptap. `packages/react-editor/README.md` has the API and how to add a feature.
+- Read D038 before changing the editor package or upgrading Tiptap. `packages/react-editor/README.md` has the API and how to add a feature. Read D040 before changing mentions or the suggestion menu.
 - Do not add `CLAUDE.md`, Copilot instruction files, or Cursor rules to mirror this file. D001 holds that.
 - `packages/*/dist/` is gitignored build output and may be stale. Do not treat it as source, and do not rebuild or delete it unless asked.
 

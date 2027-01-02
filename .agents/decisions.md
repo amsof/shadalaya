@@ -276,3 +276,13 @@ Do not move the editor into `react`. Do not drop content an editor cannot show. 
 Extends D006 and replaces its include pattern. Vitest stays the only runner, with two projects in `vitest.config.ts`. `unit` runs `packages/**/*.test.{ts,tsx}`. `browser` runs `*.browser.test.tsx` in real Chrome through Playwright. It uses the installed Google Chrome (`channel: "chrome"`), which GitHub runners have, so CI installs no browser.
 
 Do not add a Playwright test runner or a browser download step to CI.
+
+## D040 — 2027-01-01 — active
+
+`defineMention` lives in `packages/react-editor/src/mention.ts` without `"use client"`, so a server component can pass definitions to `EditorViewer`. `editor-viewer.tsx` imports it, so it must not import Tiptap.
+
+The mention node is our own. `@tiptap/extension-mention` was rejected because we would have replaced its attributes, Backspace, and HTML. Only `@tiptap/suggestion` is used. The node is in every editor, so mentions show even where nobody can add one.
+
+The suggestion menu, which a later slash menu will share, uses our `Popover` with `anchor` (D036). It does its own searching instead of using Tiptap's `items`, and stores results with the trigger and query they answer, so results of `@` never appear under `#`. While a list loads, Enter does nothing. Escape stops propagating, so a surrounding Dialog stays open. Focus stays in the text.
+
+Do not add `"use client"` or a Tiptap import to `mention.ts`. Do not add `@tiptap/extension-mention`. Do not search through Tiptap's `items`. Do not build a second menu for slash commands.

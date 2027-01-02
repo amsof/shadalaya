@@ -28,6 +28,7 @@ apps/playground  →  @shadalaya/react
 
 @shadalaya/react-editor → @shadalaya/react, @shadalaya/rich-text
                         → @tiptap/*, lucide-react
+                        → @floating-ui/dom   (peer of @tiptap/suggestion)
 
 @shadalaya/core  →  (nothing)
 @shadalaya/rich-text → (nothing)
@@ -68,6 +69,7 @@ The playground is a Vite app with `react-router-dom`. It does not use Next.js. V
 
 | Path | Role |
 | --- | --- |
+| `packages/react-editor/src/mention.ts` | Public `defineMention`. No `"use client"` and no Tiptap (D040) |
 | `packages/react-editor/src/components/` | Public components |
 | `packages/react-editor/src/features/` | One file per feature |
 | `packages/react-editor/src/hooks/` | Hooks. Only `use-editor-context` is public |
