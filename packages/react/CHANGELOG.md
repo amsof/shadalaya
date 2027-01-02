@@ -1,5 +1,11 @@
 # @shadalaya/react
 
+## 1.4.1
+
+### Patch Changes
+
+- A `DialogContent` or `AlertDialogContent` taller than the screen now stops 1rem from the top and bottom and scrolls. Before, it ran off both edges, so its title and buttons could not be reached. A `max-h-*` or `overflow-*` class of your own still wins.
+
 ## 1.4.0
 
 ### Minor Changes

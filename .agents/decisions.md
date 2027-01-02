@@ -357,3 +357,9 @@ The message types in `src/bridge.ts` are a contract with installed apps, which k
 `defineMention` is overloads again, which supersedes that part of D042. The overload with a required `toMention` comes first, because a missing property rules it out before TypeScript settles the item type. The conditional type lost the item type of an inline search without `toMention`. `packages/react-editor/mention.test.ts` covers both.
 
 Do not remove or change a message, only add. Do not show an empty field for an unreadable value. Do not loosen the policy beyond images. Do not bundle the packages because this app is bundled. Do not reorder the `defineMention` overloads or bring back the conditional type.
+
+## D048 — 2027-01-02 — active
+
+The `DialogContent` and `AlertDialogContent` popups set `max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain`. A centered popup taller than the screen ran off the top and bottom, so its title and buttons could not be reached (a downstream app's 912px dialog on a 1280x720 screen). A `className` with its own `max-h-*` or `overflow-*` still wins, and `CommandDialog` relies on that for its `overflow-hidden`. The whole popup scrolls, including the header, footer, and close X. A pinned footer is undecided and not part of this. Opening focuses the first tabbable element, so a tall popup whose only controls are in the footer, typical for an alert dialog, opens scrolled to the bottom. That is known and was left unchanged. Measured in Chrome at 1280x720, 375x667, and 667x375. These are manual edits to copied registry files (D010) in `dialog.tsx` and `alert-dialog.tsx`. `packages/react/dialog-height.test.ts` covers it.
+
+Do not remove the height limit or the scrolling from either popup. Do not make them override a caller's `max-h-*` or `overflow-*`. Do not drop these edits when regenerating those files with the shadcn CLI.
