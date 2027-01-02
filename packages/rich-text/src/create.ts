@@ -12,11 +12,11 @@ export function createRichText(doc: RichTextNode, profile: Profile): RichText {
   return { v: 1, profile, text: toPlainText({ doc: normal }), doc: normal }
 }
 
-/** True when there is nothing to read or look at, so a form can treat it as not filled in. */
-export function isEmpty(value: Pick<RichText, "doc">): boolean {
+/** True when there is nothing to read or look at, so a form can treat it as not filled in. So is `null`. */
+export function isEmpty(value: Pick<RichText, "doc"> | null | undefined): boolean {
   const shows = (node: RichTextNode): boolean =>
     node.type === "text" ? Boolean(node.text?.trim()) : !blank.has(node.type) || (node.content ?? []).some(shows)
-  return !shows(value.doc)
+  return !value || !shows(value.doc)
 }
 
 /** Nodes that show nothing by themselves. Any other node, unknown ones included, counts as content. */

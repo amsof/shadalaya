@@ -1,6 +1,6 @@
 {
   "name": "@shadalaya/react-editor",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Rich text editors and a viewer for Shadalaya, saving @shadalaya/rich-text.",
   "license": "MIT",
@@ -80,7 +80,7 @@
     "@base-ui/react": "^1.9.0",
     "@floating-ui/dom": "^1.0.0",
     "@shadalaya/react": "^1.4.0",
-    "@shadalaya/rich-text": "*",
+    "@shadalaya/rich-text": "^0.1.0",
     "@tiptap/core": "3.35.4",
     "@tiptap/extension-blockquote": "3.35.4",
     "@tiptap/extension-bold": "3.35.4",

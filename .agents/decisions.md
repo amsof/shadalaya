@@ -295,3 +295,15 @@ A link saves only `href`, limited to `http`, `https`, `mailto`, and `tel`. `pack
 `CommentEditor` takes `toolbar="top" | "selection"` instead of having a second component. Controls for document blocks exist, but there is no `DocumentEditor` yet. Callout, image, and table features come later.
 
 Do not build a toolbar button that bypasses feature commands. Do not render nothing for a missing command. Do not write our own roving focus. Do not save `target`, `rel`, `class`, or `title` on links, or check addresses anywhere else. Do not add a second comment editor for the selection toolbar.
+
+## D042 — 2027-01-02 — active
+
+`@shadalaya/rich-text` and `@shadalaya/react-editor` are versioned 0.1.0 and stay `"private": true` (D037, D038), and `react-editor` depends on `rich-text` `^0.1.0`. A separate PR only removes `private`, so that other work can merge meanwhile. It must not merge until a person has published both by hand from its branch and trusted them with `scripts/trust-github-publisher.sh`. Otherwise `scripts/check-npm-trust.mjs` stops publishing for every package (D035).
+
+`isEmpty` accepts `null`, because `null` is an empty field. `defineMention` is one signature with a conditional `toMention`. Overloads were rejected because they lose the item type of an inline async search.
+
+A Ctrl or Cmd shortcut the editor handles stops at the text area, because apps, and our own `Sidebar` with Ctrl+B, listen for the same keys on `window`. Shortcuts it does not handle still reach the app.
+
+This extends D031 and D034: the consumer test also packs both new packages and renders every editor module. For React 18 it sets up jsdom in a module imported before the library, because Base UI checks for `document` when it loads. Before this, its popups never mounted in that test.
+
+Do not merge a newly public package before it is published and trusted. Do not turn `defineMention` back into overloads. Do not let a handled shortcut reach `window`. Do not import the library before the jsdom setup.

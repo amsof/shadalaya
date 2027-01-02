@@ -73,7 +73,7 @@ A mention's `label` is its name at the time of writing. An app can look up the c
 | --- | --- |
 | `parseRichText(input, { profile, strict })` | Validates untrusted input. Unknown content is listed in `result.unknown`; `strict` rejects it |
 | `createRichText(doc, profile)` | Wraps a document you built yourself |
-| `toPlainText(value)`, `getMentions(value, kind?)`, `isEmpty(value)` | Read a saved field |
+| `toPlainText(value)`, `getMentions(value, kind?)`, `isEmpty(value)` | Read a saved field. `isEmpty(null)` is true |
 | `normalizeDoc(doc)` | Normal form of a document, to compare two |
 | `upgradeRichText(saved)` | Brings an older version up to date. `parseRichText` does this already |
 | `nodeSpecs`, `markSpecs`, `profiles` | The spec itself |

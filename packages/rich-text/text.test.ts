@@ -37,6 +37,11 @@ describe("getMentions", () => {
 })
 
 describe("isEmpty", () => {
+  it("is true for a field that was never filled in", () => {
+    expect(isEmpty(null)).toBe(true)
+    expect(isEmpty(undefined)).toBe(true)
+  })
+
   it.each<[string, RichTextNode, boolean]>([
     ["an empty paragraph", p(), true],
     ["only spaces and line breaks", p(text("  "), { type: "hardBreak" }), true],

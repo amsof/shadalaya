@@ -185,6 +185,17 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
     editor?.setEditable(editable, false)
   }, [editor, editable])
 
+  // Ctrl+B and Ctrl+K are often an app's own shortcuts too. One the editor used ends here.
+  React.useEffect(() => {
+    if (!editor) return
+    const textbox = editor.view.dom
+    const contain = (event: KeyboardEvent) => {
+      if (event.defaultPrevented && (event.metaKey || event.ctrlKey)) event.stopPropagation()
+    }
+    textbox.addEventListener("keydown", contain)
+    return () => textbox.removeEventListener("keydown", contain)
+  }, [editor])
+
   const labelId = useLabel(editor, id)
   React.useEffect(() => {
     const attributes = {
