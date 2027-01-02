@@ -1,3 +1,4 @@
+import tailwindcss from "@tailwindcss/vite"
 import { playwright } from "@vitest/browser-playwright"
 import { defineConfig } from "vitest/config"
 
@@ -24,6 +25,8 @@ export default defineConfig({
         },
       },
       {
+        // For tests that import a stylesheet to measure layout.
+        plugins: [tailwindcss()],
         resolve: { alias },
         test: {
           name: "browser",

@@ -358,8 +358,20 @@ The message types in `src/bridge.ts` are a contract with installed apps, which k
 
 Do not remove or change a message, only add. Do not show an empty field for an unreadable value. Do not loosen the policy beyond images. Do not bundle the packages because this app is bundled. Do not reorder the `defineMention` overloads or bring back the conditional type.
 
-## D048 — 2027-01-02 — active
+## D048 — 2027-01-02 — active; undecided pinned footer superseded by D049
 
 The `DialogContent` and `AlertDialogContent` popups set `max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain`. A centered popup taller than the screen ran off the top and bottom, so its title and buttons could not be reached (a downstream app's 912px dialog on a 1280x720 screen). A `className` with its own `max-h-*` or `overflow-*` still wins, and `CommandDialog` relies on that for its `overflow-hidden`. The whole popup scrolls, including the header, footer, and close X. A pinned footer is undecided and not part of this. Opening focuses the first tabbable element, so a tall popup whose only controls are in the footer, typical for an alert dialog, opens scrolled to the bottom. That is known and was left unchanged. Measured in Chrome at 1280x720, 375x667, and 667x375. These are manual edits to copied registry files (D010) in `dialog.tsx` and `alert-dialog.tsx`. `packages/react/dialog-height.test.ts` covers it.
 
 Do not remove the height limit or the scrolling from either popup. Do not make them override a caller's `max-h-*` or `overflow-*`. Do not drop these edits when regenerating those files with the shadcn CLI.
+
+## D049 — 2027-01-02 — active
+
+`DialogBody` and `AlertDialogBody` are opt-in, and Cory asked for them. In a popup taller than the screen, the body scrolls while the title, close X, and footer stay in view. A tall popup whose only controls are in the footer now opens at the top. This settles the pinned footer D048 left undecided. A popup without a body is unchanged, so D048's whole-popup scrolling stays the default.
+
+The body must be a direct child of the Content, or of a `form` that is. A popup that contains a body becomes a flex column, and a direct-child `form` becomes `display: contents`, so the form's own layout classes do not apply. Pinning needs a viewport at least 24rem high. On a shorter one, such as a landscape phone or high zoom, pinned parts would leave no room, so the whole popup scrolls instead.
+
+A sticky footer on every dialog was rejected: it changes every app visibly, needs an opaque background, and the X still scrolls away. Making the Content a non-scrolling wrapper was rejected because it breaks the `className` apps put on it.
+
+These are manual edits to copied registry files (D010) in `dialog.tsx` and `alert-dialog.tsx`. `packages/react/dialog-body.browser.test.tsx` covers them by measuring layout in Chrome. For that, the `browser` project (D039) has the Tailwind plugin, and a test imports `packages/react/browser-test.css`.
+
+Do not pin the footer in a popup without a body. Do not make the Content a non-scrolling wrapper. Do not pin below 24rem. Do not drop these edits when regenerating those files with the shadcn CLI.

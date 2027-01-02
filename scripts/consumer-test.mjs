@@ -55,7 +55,7 @@ const elements = `      <Sidebar />
       <SidebarTrigger />
       <Accordion><AccordionItem value="a"><AccordionTrigger>A</AccordionTrigger><AccordionContent>B</AccordionContent></AccordionItem></Accordion>
       <Alert><AlertTitle>A</AlertTitle></Alert>
-      <AlertDialog><AlertDialogTrigger>Open</AlertDialogTrigger><AlertDialogContent><AlertDialogTitle>A</AlertDialogTitle><AlertDialogCancel>No</AlertDialogCancel></AlertDialogContent></AlertDialog>
+      <AlertDialog><AlertDialogTrigger>Open</AlertDialogTrigger><AlertDialogContent><AlertDialogTitle>A</AlertDialogTitle><AlertDialogBody>B</AlertDialogBody><AlertDialogCancel>No</AlertDialogCancel></AlertDialogContent></AlertDialog>
       <AspectRatio ratio={1} />
       <Attachment><AttachmentMedia /><AttachmentContent><AttachmentTitle>A</AttachmentTitle></AttachmentContent></Attachment>
       <Avatar><AvatarImage src="a.png" /><AvatarFallback>A</AvatarFallback></Avatar>
@@ -76,7 +76,7 @@ const elements = `      <Sidebar />
       <Command><CommandInput /><CommandList><CommandEmpty>A</CommandEmpty><CommandGroup><CommandItem>A</CommandItem></CommandGroup></CommandList></Command>
       <CommandDialog><Command /></CommandDialog>
       <ContextMenu><ContextMenuTrigger>A</ContextMenuTrigger></ContextMenu>
-      <Dialog><DialogTrigger>Open</DialogTrigger><DialogContent><DialogTitle>A</DialogTitle></DialogContent></Dialog>
+      <Dialog><DialogTrigger>Open</DialogTrigger><DialogContent><DialogTitle>A</DialogTitle><DialogBody>B</DialogBody></DialogContent></Dialog>
       <DirectionProvider direction="ltr"><span /></DirectionProvider>
       <Drawer><DrawerTrigger>Open</DrawerTrigger></Drawer>
       <DropdownMenu><DropdownMenuTrigger>A</DropdownMenuTrigger></DropdownMenu>

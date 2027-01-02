@@ -1,0 +1,5 @@
+/* The styles an app has, for browser tests that measure layout. */
+@import "tailwindcss";
+@import "../theme/tailwind.css";
+@import "../theme/tokens.css";
+@source "./src";
