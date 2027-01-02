@@ -73,7 +73,7 @@ The playground is a Vite app with `react-router-dom`. It does not use Next.js. V
 | `packages/react-editor/src/components/` | Public components |
 | `packages/react-editor/src/features/` | One file per feature, or per small group such as `blocks.ts`. `comment.ts` and `defaults.ts` list them by profile |
 | `packages/react-editor/src/hooks/` | Hooks. Only `use-editor-context` and `use-editor-command` are public |
-| `packages/react-editor/src/lib/` | Internal. `document.ts` converts between the saved format and Tiptap. `link-href.ts` checks link addresses for the editor and the viewer, so it must not import Tiptap (D041). `image.tsx` has the image node and its popover, and `uploads.ts` has uploads in progress (D044) |
+| `packages/react-editor/src/lib/` | Internal. `document.ts` converts between the saved format and Tiptap. `link-href.ts` checks link addresses for the editor and the viewer, so it must not import Tiptap (D041). `image.tsx` has the image node and its popover, and `uploads.ts` has uploads in progress (D044). `block-handle.tsx` has the handle beside a block and its menu (D046) |
 | `packages/react-editor/src/utils/with-ref.ts` | Private copy of `react`'s helper, which stays unexported (D034) |
 
 `editor-viewer.tsx` must not import Tiptap, or a module that does, so a page that only displays content does not load the editor.

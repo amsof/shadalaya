@@ -337,3 +337,13 @@ Tiptap's table nodes are narrowed to what the format saves. A row needs a cell, 
 A table inserted at the end of the document gets a paragraph below it, so there is somewhere to type. Tiptap's TrailingNode was rejected because it would add an empty paragraph to every saved document.
 
 Do not add a floating table menu. Do not add cell alignment, column widths, or cell merging to the editor alone. Do not drop saved spans. Do not add TrailingNode.
+
+## D046 — 2027-01-02 — active
+
+The feature `blockActions` moves, duplicates, and deletes whole blocks. Its handle, `packages/react-editor/src/lib/block-handle.tsx`, is our own. Tiptap's drag-handle extension was rejected because it requires Tiptap's collaboration packages and Yjs.
+
+The handle follows the mouse pointer, or else the cursor, so it also works by touch. It acts on top-level blocks only. It is not a tab stop, because Alt+Shift+↑ and ↓ move blocks from the text. Its menu opens on click, not on press, because a press can start a drag.
+
+Moving a block up or down moves its neighbor to the other side instead, so the cursor stays where it is in the text.
+
+Do not add Tiptap's drag-handle extension. Do not make the handle a tab stop. Do not open its menu on press. Do not make the move commands delete and reinsert the block itself.
