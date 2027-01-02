@@ -11,7 +11,7 @@ export const contentStyles = [
   "[&_hr]:my-4 [&_hr]:border-border",
   "[&_[data-callout]]:rounded-md [&_[data-callout]]:border-l-4 [&_[data-callout]]:bg-muted [&_[data-callout]]:px-3 [&_[data-callout]]:py-2 [&_[data-callout=success]]:border-green-500 [&_[data-callout=warning]]:border-amber-500 [&_[data-callout=danger]]:border-destructive",
   "[&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-md",
-  "[&_table]:w-full [&_table]:border-collapse [&_:is(td,th)]:border [&_:is(td,th)]:px-2 [&_:is(td,th)]:py-1 [&_:is(td,th)]:text-left [&_:is(td,th)]:align-top [&_th]:bg-muted [&_th]:font-medium",
+  "[&_.tableWrapper]:overflow-x-auto [&_.selectedCell]:bg-primary/15 [&_table]:w-full [&_table]:border-collapse [&_:is(td,th)]:min-w-24 [&_:is(td,th)]:border [&_:is(td,th)]:px-2 [&_:is(td,th)]:py-1 [&_:is(td,th)]:text-left [&_:is(td,th)]:align-top [&_th]:bg-muted [&_th]:font-medium",
   "[&_mark]:rounded-sm [&_mark]:px-0.5 [&_mark]:text-inherit [&_mark]:bg-yellow-200 dark:[&_mark]:bg-yellow-500/40",
   "[&_mark[data-color=green]]:bg-green-200 dark:[&_mark[data-color=green]]:bg-green-500/40 [&_mark[data-color=blue]]:bg-blue-200 dark:[&_mark[data-color=blue]]:bg-blue-500/40",
   "[&_mark[data-color=pink]]:bg-pink-200 dark:[&_mark[data-color=pink]]:bg-pink-500/40 [&_mark[data-color=purple]]:bg-purple-200 dark:[&_mark[data-color=purple]]:bg-purple-500/40 [&_mark[data-color=orange]]:bg-orange-200 dark:[&_mark[data-color=orange]]:bg-orange-500/40",

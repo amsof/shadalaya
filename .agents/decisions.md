@@ -327,3 +327,13 @@ An upload in progress or failed is a ProseMirror decoration, not a node, so a sa
 An image pasted from another page by URL is dropped. A paste that also has text is taken as text, because spreadsheets add a picture of the copied cells. The pixel size is saved when the browser can read it, so mobile can lay out before loading.
 
 Do not save a URL on an image. Do not put an unfinished upload in the document. Do not rewrite the upload UI as a React component. Do not upload the picture from a paste that has text.
+
+## D045 — 2027-01-02 — active
+
+Table actions are in a toolbar menu, `EditorTableMenu`, not a floating menu over the table, so keyboard and touch can reach them and they cover no text. It is built on `EditorCommandMenu`, a generic menu of actions that joins D041's `EditorButton` and `EditorCommandSelect`. Commands that cannot run at the cursor are left out. This replaces D041's note that tables come later.
+
+Tiptap's table nodes are narrowed to what the format saves. A row needs a cell, cells have no alignment, pasted column widths are ignored, and columns cannot be resized. Merging cells is not offered, because few people find it and every platform has to draw it, but saved spans are kept.
+
+A table inserted at the end of the document gets a paragraph below it, so there is somewhere to type. Tiptap's TrailingNode was rejected because it would add an empty paragraph to every saved document.
+
+Do not add a floating table menu. Do not add cell alignment, column widths, or cell merging to the editor alone. Do not drop saved spans. Do not add TrailingNode.

@@ -11,6 +11,7 @@ export { link } from "./link.js"
 export { lists } from "./lists.js"
 export { slashMenu } from "./slash-menu.js"
 export { strike } from "./strike.js"
+export { table } from "./table.js"
 export { textAlign } from "./text-align.js"
 export { underline } from "./underline.js"
 export {
