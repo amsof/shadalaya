@@ -1,6 +1,6 @@
 {
   "name": "@shadalaya/react",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "React components for Shadalaya. Stock shadcn/ui base-nova registry source.",
   "license": "MIT",
   "repository": {

@@ -4,6 +4,7 @@ import { PlusIcon } from "lucide-react"
 import { Button } from "@shadalaya/react"
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -79,63 +80,65 @@ export function NewShipmentDialog({
         <PlusIcon data-icon="inline-start" />
         New shipment
       </DialogTrigger>
-      <DialogContent className="sm:max-w-lg">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <DialogContent className="gap-6 sm:max-w-lg">
+        <form onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle>Register a shipment</DialogTitle>
             <DialogDescription>
               Add an inbound or outbound box to the register. It will appear as in transit.
             </DialogDescription>
           </DialogHeader>
-          <FieldGroup>
-            <Field data-invalid={containerError ? true : undefined}>
-              <FieldLabel htmlFor="container">Container number</FieldLabel>
-              <Input
-                id="container"
-                name="container"
-                placeholder="MSKU 702 114 6"
-                className="font-mono uppercase"
-                aria-invalid={containerError ? true : undefined}
-                required
-              />
-              {containerError ? (
-                <FieldError>{containerError}</FieldError>
-              ) : (
-                <FieldDescription>Owner code, serial number and check digit.</FieldDescription>
-              )}
-            </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field>
-                <FieldLabel htmlFor="vessel">Vessel</FieldLabel>
-                <Input id="vessel" name="vessel" placeholder="Maersk Halifax" />
+          <DialogBody>
+            <FieldGroup>
+              <Field data-invalid={containerError ? true : undefined}>
+                <FieldLabel htmlFor="container">Container number</FieldLabel>
+                <Input
+                  id="container"
+                  name="container"
+                  placeholder="MSKU 702 114 6"
+                  className="font-mono uppercase"
+                  aria-invalid={containerError ? true : undefined}
+                  required
+                />
+                {containerError ? (
+                  <FieldError>{containerError}</FieldError>
+                ) : (
+                  <FieldDescription>Owner code, serial number and check digit.</FieldDescription>
+                )}
               </Field>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field>
+                  <FieldLabel htmlFor="vessel">Vessel</FieldLabel>
+                  <Input id="vessel" name="vessel" placeholder="Maersk Halifax" />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="weight">Gross weight (t)</FieldLabel>
+                  <Input id="weight" name="weight" type="number" step="0.1" min="0" placeholder="24.6" />
+                </Field>
+              </div>
               <Field>
-                <FieldLabel htmlFor="weight">Gross weight (t)</FieldLabel>
-                <Input id="weight" name="weight" type="number" step="0.1" min="0" placeholder="24.6" />
+                <FieldLabel>Carrier</FieldLabel>
+                <Select value={carrier} onValueChange={(value) => setCarrier(value as string)}>
+                  <SelectTrigger className="w-full" aria-label="Carrier">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {carriers.map((name) => (
+                        <SelectItem key={name} value={name}>
+                          {name}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
               </Field>
-            </div>
-            <Field>
-              <FieldLabel>Carrier</FieldLabel>
-              <Select value={carrier} onValueChange={(value) => setCarrier(value as string)}>
-                <SelectTrigger className="w-full" aria-label="Carrier">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {carriers.map((name) => (
-                      <SelectItem key={name} value={name}>
-                        {name}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <PortSelect label="Origin" value={origin} onChange={setOrigin} />
-              <PortSelect label="Destination" value={destination} onChange={setDestination} />
-            </div>
-          </FieldGroup>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <PortSelect label="Origin" value={origin} onChange={setOrigin} />
+                <PortSelect label="Destination" value={destination} onChange={setDestination} />
+              </div>
+            </FieldGroup>
+          </DialogBody>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" type="button" />}>Cancel</DialogClose>
             <Button type="submit">Register</Button>

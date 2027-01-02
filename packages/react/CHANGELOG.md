@@ -1,5 +1,11 @@
 # @shadalaya/react
 
+## 1.5.0
+
+### Minor Changes
+
+- Add `DialogBody` and `AlertDialogBody`. In a dialog taller than the screen, the body scrolls while the title, the close X and the footer stay in view, and the dialog opens at the top. Dialogs without one are unchanged.
+
 ## 1.4.1
 
 ### Patch Changes

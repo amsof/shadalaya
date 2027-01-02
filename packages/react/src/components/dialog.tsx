@@ -52,7 +52,7 @@ const DialogContent = /*#__PURE__*/ withRef(function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full grid-cols-1 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto overscroll-contain rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full grid-cols-1 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto overscroll-contain has-data-[slot=dialog-body]:flex has-data-[slot=dialog-body]:flex-col *:[form]:has-data-[slot=dialog-body]:contents rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className
         )}
         {...props}
@@ -84,6 +84,22 @@ const DialogHeader = /*#__PURE__*/ withRef(function DialogHeader({ className, ..
     <div
       data-slot="dialog-header"
       className={cn("flex flex-col gap-2", className)}
+      {...props}
+    />
+  )
+})
+
+/** The part of a tall dialog that scrolls, while the header, footer and close button stay in view. Put it straight inside `DialogContent`, or inside a `form` that is. */
+const DialogBody = /*#__PURE__*/ withRef(function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="dialog-body"
+      className={cn(
+        // The negative margins and matching padding keep focus rings from being cut off.
+        // A screen too short to pin anything scrolls the whole popup instead.
+        "-mx-4 -my-1 grid grid-cols-1 gap-4 px-4 py-1 [@media(min-height:24rem)]:overflow-y-auto [@media(min-height:24rem)]:overscroll-contain",
+        className
+      )}
       {...props}
     />
   )
@@ -147,6 +163,7 @@ const DialogDescription = /*#__PURE__*/ withRef(function DialogDescription({
 
 export {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,

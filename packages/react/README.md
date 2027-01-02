@@ -42,6 +42,8 @@ Modules that need the client are marked `"use client"`, so a Next.js server comp
 
 Import named exports from the package root, or from an explicit subpath such as `@shadalaya/react/button`, `@shadalaya/react/hooks/use-mobile`, or `@shadalaya/react/utils/cn`. There is no `"./*"` wildcard. Internal modules are not exported.
 
+To keep a tall dialog's title, close X and buttons in view while the rest scrolls, put the rest in `DialogBody` (or `AlertDialogBody`), between the header and the footer. The body must be a direct child of `DialogContent`, or of a `form` that is. That form's own layout classes stop applying, so set a different gap on `DialogContent`.
+
 `Button` is the registry button. Sonner's toaster is exported as `Sonner` because `toast` already exports `Toaster`. `cn` is the local `clsx` + `tailwind-merge` helper, also re-exported from the root. Theme helpers (`isThemeMode`, `themeModes`, `ThemeMode`) are re-exported from `@shadalaya/core`.
 
 Primitives come from `@base-ui/react`, not Radix. Icons are `lucide-react`.
