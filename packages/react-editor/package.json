@@ -1,7 +1,6 @@
 {
   "name": "@shadalaya/react-editor",
   "version": "0.1.0",
-  "private": true,
   "description": "Rich text editors and a viewer for Shadalaya, saving @shadalaya/rich-text.",
   "license": "MIT",
   "repository": {
