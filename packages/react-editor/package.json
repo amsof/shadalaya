@@ -27,6 +27,10 @@
       "types": "./dist/components/comment-editor.d.ts",
       "import": "./dist/components/comment-editor.js"
     },
+    "./document-editor": {
+      "types": "./dist/components/document-editor.d.ts",
+      "import": "./dist/components/document-editor.js"
+    },
     "./editor-bubble-menu": {
       "types": "./dist/components/editor-bubble-menu.d.ts",
       "import": "./dist/components/editor-bubble-menu.js"

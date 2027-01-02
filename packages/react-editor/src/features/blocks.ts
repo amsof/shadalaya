@@ -13,6 +13,7 @@ export const blockquote = defineEditorFeature({
       label: "Quote",
       icon: TextQuoteIcon,
       shortcut: "Mod-Shift-B",
+      slash: "blockquote",
       run: (editor) => editor.chain().focus().toggleBlockquote().run(),
       isActive: (editor) => editor.isActive("blockquote"),
       isEnabled: (editor) => editor.can().toggleBlockquote(),
@@ -29,6 +30,7 @@ export const codeBlock = defineEditorFeature({
       label: "Code block",
       icon: SquareCodeIcon,
       shortcut: "Mod-Alt-C",
+      slash: "pre",
       run: (editor) => editor.chain().focus().toggleCodeBlock().run(),
       isActive: (editor) => editor.isActive("codeBlock"),
       isEnabled: (editor) => editor.can().toggleCodeBlock(),
@@ -44,6 +46,7 @@ export const horizontalRule = defineEditorFeature({
     insertHorizontalRule: {
       label: "Divider",
       icon: MinusIcon,
+      slash: "line separator hr",
       run: (editor) => editor.chain().focus().setHorizontalRule().run(),
       isEnabled: (editor) => editor.can().setHorizontalRule(),
     },

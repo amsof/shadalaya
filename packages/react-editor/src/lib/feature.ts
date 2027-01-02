@@ -2,6 +2,7 @@ import { inProfile, markSpecs, nodeSpecs, type MarkName, type NodeName, type Pro
 import type { AnyExtension, Editor } from "@tiptap/core"
 import type { LucideIcon } from "lucide-react"
 import type * as React from "react"
+import type { SuggestionSource } from "./suggestion-menu.js"
 
 export type EditorCommand = {
   label: string
@@ -9,6 +10,8 @@ export type EditorCommand = {
   /** Shown with the label, for example `Mod-Shift-H`. The extension is what handles the keys. */
   shortcut?: string
   run: (editor: Editor) => void
+  /** Lists the command in the slash menu. The text holds other words to find it by, and may be empty. */
+  slash?: string
   /** Whether the command's effect is on at the cursor. Leave it out for a one-time action. */
   isActive?: (editor: Editor) => boolean
   /** Whether it can run now. Defaults to always. */
@@ -21,6 +24,8 @@ export type EditorFeature = {
   saves?: { nodes?: readonly NodeName[]; marks?: readonly MarkName[] }
   extensions: () => AnyExtension[]
   commands?: Readonly<Record<string, EditorCommand>>
+  /** A menu that opens when a character is typed. Gets the commands of every feature. */
+  suggestion?: (commands: Readonly<Record<string, EditorCommand>>) => SuggestionSource
   /** Rendered once inside the editor, for a popover of this feature. */
   Overlay?: React.ComponentType
 }

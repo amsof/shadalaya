@@ -307,3 +307,13 @@ A Ctrl or Cmd shortcut the editor handles stops at the text area, because apps, 
 This extends D031 and D034: the consumer test also packs both new packages and renders every editor module. For React 18 it sets up jsdom in a module imported before the library, because Base UI checks for `document` when it loads. Before this, its popups never mounted in that test.
 
 Do not merge a newly public package before it is published and trusted. Do not turn `defineMention` back into overloads. Do not let a handled shortcut reach `window`. Do not import the library before the jsdom setup.
+
+## D043 — 2027-01-02 — active
+
+`DocumentEditor` is the ready-made editor for the `document` profile. This replaces D041's note that there is none yet, and its note that callouts come later. It takes no `features` prop; another set of buttons is composed with `Editor`.
+
+The slash menu is a feature, `slashMenu`. It lists every command that has a `slash` text, from all features, and hides those that cannot run at the cursor. So a custom feature joins it without registration. It reuses the mention suggestion menu (D040) through the feature field `suggestion`, which any feature can use for a menu on another character. Suggestion menus never open in code, where the trigger characters are ordinary text. The order of `defaultFeatures.document` is the order of the slash menu.
+
+A callout is one node with a `tone`, changed through a command select, `EditorCalloutSelect`.
+
+Do not add a separate list of slash menu items or a second popup. Do not open suggestion menus in code. Do not add a node per callout tone. Do not add `features` to `DocumentEditor`. Do not reorder `defaultFeatures.document` without meaning to reorder the menu.

@@ -130,6 +130,12 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
     const save = (doc: ReturnType<TiptapEditor["getJSON"]>) =>
       fromTiptap(doc, initialProfile, shown.current?.profile)
 
+    const commands: Record<string, EditorCommand> = Object.assign(
+      {},
+      historyCommands,
+      ...initialFeatures.map((feature) => feature.commands),
+    )
+    const sources = initialFeatures.flatMap(({ suggestion }) => suggestion?.(commands) ?? [])
     const suggestions = new SuggestionController()
     const extensions: AnyExtension[] = [
       Document,
@@ -152,7 +158,7 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
         return true
       }),
       MentionNode,
-      suggestionExtension(mentions.map(mentionSource), suggestions),
+      suggestionExtension([...mentions.map(mentionSource), ...sources], suggestions),
       ...unsupportedExtensions,
       ...initialFeatures.flatMap((feature) => feature.extensions()),
     ]
@@ -160,7 +166,8 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
       extensions,
       suggestions,
       save,
-      commands: Object.assign({}, historyCommands, ...initialFeatures.map((feature) => feature.commands)),
+      commands,
+      sources,
       overlays: initialFeatures.flatMap(({ name, Overlay }) => (Overlay ? [<Overlay key={name} />] : [])),
     }
   })
@@ -237,7 +244,10 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
       .run()
   }, [editor, value])
 
-  const sources = React.useMemo(() => mentions.map(mentionSource), [mentions])
+  const sources = React.useMemo(
+    () => [...mentions.map(mentionSource), ...setup.sources],
+    [mentions, setup],
+  )
   const context = React.useMemo<EditorContextValue>(
     () => ({
       editor,
@@ -267,7 +277,7 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
       >
         {children}
         {setup.overlays}
-        {editor && mentions.length > 0 && (
+        {editor && sources.length > 0 && (
           <SuggestionMenu editor={editor} controller={setup.suggestions} sources={sources} size={size} />
         )}
         {name !== undefined && <FormValue name={name} disabled={disabled} context={context} />}

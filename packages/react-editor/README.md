@@ -31,6 +31,16 @@ import { CommentEditor, EditorFooter } from "@shadalaya/react-editor"
 
 Bold, italic, underline, strikethrough, code, links and three kinds of list, by button, shortcut or Markdown typing. `toolbar="selection"` shows the buttons above selected text instead of at the top. It saves the `comment` profile.
 
+## Documents
+
+```tsx
+import { DocumentEditor } from "@shadalaya/react-editor"
+
+<DocumentEditor value={value} onValueChange={setValue} placeholder="Type / to insert a block" />
+```
+
+Everything in a comment, plus headings, alignment, highlights, quotes, callouts, code blocks and dividers. Typing `/` opens a menu of blocks. It saves the `document` profile. For another set of buttons, [compose an editor](#compose-an-editor).
+
 ## Mentions and tags
 
 `MentionInput` is a text box for short messages. Each thing people can mention is defined once:
@@ -94,7 +104,7 @@ const [value, setValue] = useState<RichText | null>(null)
 
 `profile`, `features`, and the kinds and triggers of `mentions` are read when the editor mounts. Give the editor a new `key` to change them.
 
-`MentionInput` and `CommentEditor` take the same props except `profile` and `features`. Inside any editor, `useEditorContext()` gives the Tiptap `editor`, the `commands` of its features, and `getValue()`.
+`MentionInput`, `CommentEditor` and `DocumentEditor` take the same props except `profile` and `features`. Inside any editor, `useEditorContext()` gives the Tiptap `editor`, the `commands` of its features, and `getValue()`.
 
 ### Toolbars
 
@@ -121,7 +131,7 @@ A shortcut the editor uses, such as Ctrl+B or Cmd+K, does not reach the page aro
 | --- | --- |
 | `EditorUndo`, `EditorRedo` | Any profile |
 | `EditorBold`, `EditorItalic`, `EditorUnderline`, `EditorStrike`, `EditorCode`, `EditorLink`, `EditorBulletList`, `EditorOrderedList`, `EditorTaskList` | `comment` or `document` |
-| `EditorHeadingSelect`, `EditorAlignSelect`, `EditorHighlight`, `EditorBlockquote`, `EditorCodeBlock`, `EditorHorizontalRule` | `document` |
+| `EditorHeadingSelect`, `EditorAlignSelect`, `EditorCalloutSelect`, `EditorHighlight`, `EditorBlockquote`, `EditorCodeBlock`, `EditorHorizontalRule` | `document` |
 
 Each is an `EditorButton` or an `EditorCommandSelect` for commands of the features, and so is a control for a feature of yours. `useEditorCommand(name)` gives a command's state and `run` for any other markup.
 
@@ -160,6 +170,6 @@ export const bold = defineEditorFeature({
 })
 ```
 
-`<EditorButton command="toggleBold" />` is its button. A feature that needs a popover of its own renders it from `Overlay`.
+`<EditorButton command="toggleBold" />` is its button. Give a command `slash: "other words to find it by"` and it is in the `/` menu as well. A feature with a menu of its own for another character returns it from `suggestion`. A feature that needs a popover of its own renders it from `Overlay`.
 
 The Tiptap node or mark must have the same name as in the format. All `@tiptap/*` packages are pinned to one exact version, because they only work together at the same version. Upgrade them in one step.

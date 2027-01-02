@@ -123,6 +123,7 @@ const componentsIn = (jsx) => [...new Set([...jsx.matchAll(/<([A-Z]\w*)/g)].map(
 const names = [...new Set(["SidebarProvider", ...componentsIn(elements)])]
 
 const editorElements = `      <CommentEditor aria-label="Comment" />
+      <DocumentEditor aria-label="Page" />
       <MentionInput aria-label="Message" />
       <Editor aria-label="Document"><EditorToolbar><EditorBold /><EditorHeadingSelect /></EditorToolbar><EditorContent /><EditorBubbleMenu><EditorLink /></EditorBubbleMenu></Editor>
       <EditorViewer value={saved} mentions={[people]} />`

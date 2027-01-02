@@ -4,27 +4,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shadalaya/react/tabs"
 import {
   CommentEditor,
   defineMention,
-  Editor,
-  EditorAlignSelect,
-  EditorBlockquote,
-  EditorBold,
-  EditorBulletList,
+  DocumentEditor,
   EditorCharacterCount,
-  EditorCodeBlock,
-  EditorContent,
   EditorFooter,
-  EditorHeadingSelect,
-  EditorHighlight,
-  EditorHorizontalRule,
-  EditorItalic,
-  EditorLink,
-  EditorOrderedList,
-  EditorRedo,
-  EditorTaskList,
-  EditorToolbar,
-  EditorToolbarGroup,
-  EditorToolbarSeparator,
-  EditorUndo,
   EditorViewer,
   isEmpty,
   MentionInput,
@@ -122,44 +104,15 @@ export function EditorsView() {
         )}
       </Example>
 
-      <Example title="Document" description="An editor composed from the parts.">
+      <Example title="Document" description="DocumentEditor. Type / to insert a block.">
         {(value, setValue) => (
-          <Editor
+          <DocumentEditor
             aria-label="Document"
             mentions={mentions}
-            placeholder="Write the handover notes"
+            placeholder="Write the handover notes, or type / to insert a block"
             value={value}
             onValueChange={setValue}
-          >
-            <EditorToolbar>
-              <EditorToolbarGroup>
-                <EditorUndo />
-                <EditorRedo />
-              </EditorToolbarGroup>
-              <EditorToolbarSeparator />
-              <EditorToolbarGroup>
-                <EditorHeadingSelect />
-                <EditorAlignSelect />
-              </EditorToolbarGroup>
-              <EditorToolbarSeparator />
-              <EditorToolbarGroup>
-                <EditorBold />
-                <EditorItalic />
-                <EditorHighlight />
-                <EditorLink />
-              </EditorToolbarGroup>
-              <EditorToolbarSeparator />
-              <EditorToolbarGroup>
-                <EditorBulletList />
-                <EditorOrderedList />
-                <EditorTaskList />
-                <EditorBlockquote />
-                <EditorCodeBlock />
-                <EditorHorizontalRule />
-              </EditorToolbarGroup>
-            </EditorToolbar>
-            <EditorContent />
-          </Editor>
+          />
         )}
       </Example>
     </div>
