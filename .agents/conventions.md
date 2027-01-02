@@ -36,6 +36,7 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 - `DialogContent` and `AlertDialogContent` set `grid-cols-1`, so nowrap content in a direct child stays inside the popup. Keep it when regenerating `dialog.tsx` or `alert-dialog.tsx` (D021).
 - `AlertDialogContent` renders its overlay with `forceRender`, so it dims a Sheet or Dialog behind it, and its popup is `w-[calc(100%-2rem)]` (D025, D026). Keep both when regenerating `alert-dialog.tsx`.
 - An invalid `Field` colours `FieldLabel` and `FieldTitle`, not the Field root, so controls inside it keep their own colour (D023). Keep it when regenerating `field.tsx`.
+- `PopoverContent` takes `anchor` and passes it to the Positioner. Keep it when regenerating `popover.tsx` (D036).
 - `SheetContent`'s close X stays `icon-sm`. For a 44px close, set `showCloseButton={false}` and render `SheetClose` with `Button size="icon-touch"` (D027).
 - Do not add the `cn` npm package. `cn` stays the local helper.
 
