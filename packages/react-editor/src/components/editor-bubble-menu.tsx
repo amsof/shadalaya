@@ -5,6 +5,7 @@ import { posToDOMRect, type Editor } from "@tiptap/core"
 import { useEditorState } from "@tiptap/react"
 import * as React from "react"
 import { useEditorContext } from "../hooks/use-editor-context.js"
+import { useEditorFocus } from "../hooks/use-editor-focus.js"
 import { withRef } from "../utils/with-ref.js"
 import { EditorToolbar } from "./editor-toolbar.js"
 
@@ -35,7 +36,7 @@ const BubbleMenu = /*#__PURE__*/ withRef(function BubbleMenu({
       return text.trim() ? { from, to } : null
     },
   })
-  const focused = useFocus(editor, popup)
+  const focused = useEditorFocus(editor, popup)
   const selecting = usePointerDown(editor)
   const [dismissed, setDismissed] = React.useState(false)
   React.useEffect(() => setDismissed(false), [selection?.from, selection?.to])
@@ -61,23 +62,6 @@ const BubbleMenu = /*#__PURE__*/ withRef(function BubbleMenu({
     </Popover>
   )
 })
-
-/** Whether focus is in the text or in the menu. */
-function useFocus(editor: Editor, popup: React.RefObject<HTMLElement | null>): boolean {
-  const [focused, setFocused] = React.useState(editor.isFocused)
-  React.useEffect(() => {
-    const onFocus = () => setFocused(true)
-    const onBlur = ({ event }: { event: FocusEvent }) =>
-      setFocused(popup.current?.contains(event.relatedTarget as Node | null) ?? false)
-    editor.on("focus", onFocus)
-    editor.on("blur", onBlur)
-    return () => {
-      editor.off("focus", onFocus)
-      editor.off("blur", onBlur)
-    }
-  }, [editor, popup])
-  return focused
-}
 
 /** True while text is being selected with a pointer, when a menu would be in the way. */
 function usePointerDown(editor: Editor): boolean {

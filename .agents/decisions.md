@@ -317,3 +317,13 @@ The slash menu is a feature, `slashMenu`. It lists every command that has a `sla
 A callout is one node with a `tone`, changed through a command select, `EditorCalloutSelect`.
 
 Do not add a separate list of slash menu items or a second popup. Do not open suggestion menus in code. Do not add a node per callout tone. Do not add `features` to `DocumentEditor`. Do not reorder `defaultFeatures.document` without meaning to reorder the menu.
+
+## D044 — 2027-01-02 — active
+
+An image node holds a `fileId`, never a URL, because addresses expire and each platform builds its own. The app gives `fileUrl` to show images and `uploadFile` to add them. Without `uploadFile`, saved images show but none can be added. This replaces D041's note that images come later.
+
+An upload in progress or failed is a ProseMirror decoration, not a node, so a saved document never refers to a file that is not there. `onSubmit` is held back while a file uploads, and apps get `onUploadingChange` to hold back their own save button. The upload UI in `packages/react-editor/src/lib/uploads.ts` is plain DOM, because ProseMirror draws widgets outside React.
+
+An image pasted from another page by URL is dropped. A paste that also has text is taken as text, because spreadsheets add a picture of the copied cells. The pixel size is saved when the browser can read it, so mobile can lay out before loading.
+
+Do not save a URL on an image. Do not put an unfinished upload in the document. Do not rewrite the upload UI as a React component. Do not upload the picture from a paste that has text.

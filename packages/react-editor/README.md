@@ -39,7 +39,21 @@ import { DocumentEditor } from "@shadalaya/react-editor"
 <DocumentEditor value={value} onValueChange={setValue} placeholder="Type / to insert a block" />
 ```
 
-Everything in a comment, plus headings, alignment, highlights, quotes, callouts, code blocks and dividers. Typing `/` opens a menu of blocks. It saves the `document` profile. For another set of buttons, [compose an editor](#compose-an-editor).
+Everything in a comment, plus headings, alignment, highlights, quotes, callouts, images, code blocks and dividers. Typing `/` opens a menu of blocks. It saves the `document` profile. For another set of buttons, [compose an editor](#compose-an-editor).
+
+### Images
+
+```tsx
+<DocumentEditor
+  uploadFile={async (file, signal) => ({ fileId: await api.upload(file, { signal }) })}
+  fileUrl={(fileId) => `/files/${fileId}`}
+  onUploadingChange={setUploading}
+/>
+```
+
+People add images by button, slash menu, paste or drop. A document keeps only the `fileId`, the description and the size, so each platform builds its own address. Without `uploadFile`, saved images are shown but none can be added.
+
+An upload in progress is not part of the value. Disable your save button while `onUploadingChange` says `true`. `onSubmit` waits by itself. A failed upload offers to try again.
 
 ## Mentions and tags
 
@@ -94,6 +108,7 @@ const [value, setValue] = useState<RichText | null>(null)
 | `profile` | `plain`, `comment` or `document` (default): what the field may hold. Validate it with the same profile on the server |
 | `features` | A list replaces the profile's features. A function adds to them: `(defaults) => [...defaults, mine]` |
 | `mentions` | Results of `defineMention` |
+| `uploadFile`, `fileUrl`, `onUploadingChange` | See [Images](#images). `fileUrl` is the same as the viewer's |
 | `placeholder`, `disabled`, `readOnly`, `autoFocus` | As on a text field |
 | `maxLength` | Counts `value.text`. A saved text that is already longer is kept |
 | `id`, `aria-label`, `aria-invalid`, … | Go to the text area. `<FieldLabel htmlFor>` works |
@@ -131,7 +146,7 @@ A shortcut the editor uses, such as Ctrl+B or Cmd+K, does not reach the page aro
 | --- | --- |
 | `EditorUndo`, `EditorRedo` | Any profile |
 | `EditorBold`, `EditorItalic`, `EditorUnderline`, `EditorStrike`, `EditorCode`, `EditorLink`, `EditorBulletList`, `EditorOrderedList`, `EditorTaskList` | `comment` or `document` |
-| `EditorHeadingSelect`, `EditorAlignSelect`, `EditorCalloutSelect`, `EditorHighlight`, `EditorBlockquote`, `EditorCodeBlock`, `EditorHorizontalRule` | `document` |
+| `EditorHeadingSelect`, `EditorAlignSelect`, `EditorCalloutSelect`, `EditorHighlight`, `EditorBlockquote`, `EditorCodeBlock`, `EditorImage`, `EditorHorizontalRule` | `document` |
 
 Each is an `EditorButton` or an `EditorCommandSelect` for commands of the features, and so is a control for a feature of yours. `useEditorCommand(name)` gives a command's state and `run` for any other markup.
 

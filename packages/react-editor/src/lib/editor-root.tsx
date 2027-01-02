@@ -23,6 +23,7 @@ import { maxLengthExtension } from "./max-length.js"
 import { MentionNode, mentionSource } from "./mentions.js"
 import { SuggestionController, SuggestionMenu, suggestionExtension } from "./suggestion-menu.js"
 import { unsupportedExtensions } from "./unsupported.js"
+import type { UploadFile } from "./uploads.js"
 
 type TextboxProps = {
   id?: string
@@ -45,6 +46,12 @@ export type EditorRootProps = TextboxProps &
     features: readonly EditorFeature[]
     /** Who and what can be mentioned. The kinds and triggers are read once, the rest may change. */
     mentions?: readonly AnyMention[]
+    /** Turns an image's saved file id into a URL. The same function as the viewer's. */
+    fileUrl?: (fileId: string) => string
+    /** Saves an image and returns its id. Without it, no images can be added. */
+    uploadFile?: UploadFile
+    /** Called when uploads start and when all have ended, to hold back a save button. */
+    onUploadingChange?: (uploading: boolean) => void
     placeholder?: string
     /** Counts the characters of the plain text. Text that is already longer is kept. */
     maxLength?: number
@@ -94,6 +101,9 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
   profile: initialProfile,
   features: initialFeatures,
   mentions = noMentions,
+  fileUrl,
+  uploadFile,
+  onUploadingChange,
   placeholder,
   maxLength,
   disabled = false,
@@ -117,10 +127,12 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
   const editable = !disabled && !readOnly
 
   // The extensions outlive a render, so they read the latest props from here.
-  const latest = React.useRef({ onValueChange, onSubmit, submitOnEnter, placeholder, maxLength })
+  const latest = React.useRef({ onValueChange, onSubmit, onUploadingChange, submitOnEnter, placeholder, maxLength })
   React.useLayoutEffect(() => {
-    latest.current = { onValueChange, onSubmit, submitOnEnter, placeholder, maxLength }
+    latest.current = { onValueChange, onSubmit, onUploadingChange, submitOnEnter, placeholder, maxLength }
   })
+
+  const uploading = React.useRef(false)
 
   /** The value the document shows, whether it came in through a prop or went out. */
   const shown = React.useRef(value ?? defaultValue ?? null)
@@ -154,7 +166,8 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
         const { onSubmit, submitOnEnter } = latest.current
         const modifier = event.metaKey || event.ctrlKey
         if (!onSubmit || event.shiftKey || !(modifier || submitOnEnter)) return false
-        onSubmit(save(editor.getJSON()))
+        // The image would be missing. The key is still used up, so that it adds no line.
+        if (!uploading.current) onSubmit(save(editor.getJSON()))
         return true
       }),
       MentionNode,
@@ -191,6 +204,15 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
   React.useEffect(() => {
     editor?.setEditable(editable, false)
   }, [editor, editable])
+
+  React.useEffect(() => {
+    const onUploading = (next: boolean) => {
+      uploading.current = next
+      latest.current.onUploadingChange?.(next)
+    }
+    editor?.on("uploading", onUploading)
+    return () => void editor?.off("uploading", onUploading)
+  }, [editor])
 
   // Ctrl+B and Ctrl+K are often an app's own shortcuts too. One the editor used ends here.
   React.useEffect(() => {
@@ -253,13 +275,15 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
       editor,
       commands: setup.commands,
       mentions,
+      fileUrl,
+      uploadFile,
       getValue: () =>
         editor ? setup.save(editor.getJSON()) : (shown.current ?? createRichText(empty, initialProfile)),
       maxLength,
       size,
       editable,
     }),
-    [editor, setup, mentions, initialProfile, maxLength, size, editable],
+    [editor, setup, mentions, fileUrl, uploadFile, initialProfile, maxLength, size, editable],
   )
 
   return (

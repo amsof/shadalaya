@@ -64,6 +64,10 @@ const EditorHighlight = /*#__PURE__*/ withRef(function EditorHighlight(props: Co
   return <EditorButton command="toggleHighlight" {...props} />
 })
 
+const EditorImage = /*#__PURE__*/ withRef(function EditorImage(props: ControlProps) {
+  return <EditorButton command="insertImage" {...props} />
+})
+
 export type EditorCommandSelectProps = {
   /** Names the choice for screen readers, for example `Text style`. */
   label: string
@@ -163,6 +167,7 @@ export {
   EditorHeadingSelect,
   EditorHighlight,
   EditorHorizontalRule,
+  EditorImage,
   EditorItalic,
   EditorLink,
   EditorOrderedList,

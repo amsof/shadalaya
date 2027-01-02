@@ -15,6 +15,7 @@ import {
   EditorHeadingSelect,
   EditorHighlight,
   EditorHorizontalRule,
+  EditorImage,
   EditorItalic,
   EditorLink,
   EditorOrderedList,
@@ -62,6 +63,7 @@ const DocumentEditor = /*#__PURE__*/ withRef(function DocumentEditor({
         <EditorToolbarGroup>
           <EditorBlockquote />
           <EditorCodeBlock />
+          {props.uploadFile && <EditorImage />}
           <EditorHorizontalRule />
         </EditorToolbarGroup>
       </EditorToolbar>
