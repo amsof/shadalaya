@@ -286,3 +286,13 @@ The mention node is our own. `@tiptap/extension-mention` was rejected because we
 The suggestion menu, which a later slash menu will share, uses our `Popover` with `anchor` (D036). It does its own searching instead of using Tiptap's `items`, and stores results with the trigger and query they answer, so results of `@` never appear under `#`. While a list loads, Enter does nothing. Escape stops propagating, so a surrounding Dialog stays open. Focus stays in the text.
 
 Do not add `"use client"` or a Tiptap import to `mention.ts`. Do not add `@tiptap/extension-mention`. Do not search through Tiptap's `items`. Do not build a second menu for slash commands.
+
+## D041 — 2027-01-02 — active
+
+Every toolbar control is an `EditorButton` or `EditorCommandSelect` over named feature commands, so a custom feature gets the same button as a built-in one. A control whose command is missing throws, because rendering nothing would hide the mistake. `EditorToolbar` is Base UI's Toolbar, which makes it one tab stop with arrow keys between controls.
+
+A link saves only `href`, limited to `http`, `https`, `mailto`, and `tel`. `packages/react-editor/src/lib/link-href.ts` is the one check, shared by the editor and `EditorViewer`; its pattern comes from the `rich-text` spec. The link form opens on an `editLink` editor event and is rendered by the feature's `Overlay`, so any button or shortcut can open it.
+
+`CommentEditor` takes `toolbar="top" | "selection"` instead of having a second component. Controls for document blocks exist, but there is no `DocumentEditor` yet. Callout, image, and table features come later.
+
+Do not build a toolbar button that bypasses feature commands. Do not render nothing for a missing command. Do not write our own roving focus. Do not save `target`, `rel`, `class`, or `title` on links, or check addresses anywhere else. Do not add a second comment editor for the selection toolbar.
