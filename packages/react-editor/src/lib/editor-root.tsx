@@ -294,7 +294,7 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
         data-disabled={disabled || undefined}
         data-invalid={ariaInvalid === true || ariaInvalid === "true" || undefined}
         className={cn(
-          "group/editor flex w-full min-w-0 flex-col rounded-lg border border-input bg-transparent transition-colors has-[[data-slot=editor-textbox]:focus-visible]:border-ring has-[[data-slot=editor-textbox]:focus-visible]:ring-3 has-[[data-slot=editor-textbox]:focus-visible]:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 dark:bg-input/30 dark:data-disabled:bg-input/80 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40",
+          "group/editor relative flex w-full min-w-0 flex-col rounded-lg border border-input bg-transparent transition-colors has-[[data-slot=editor-textbox]:focus-visible]:border-ring has-[[data-slot=editor-textbox]:focus-visible]:ring-3 has-[[data-slot=editor-textbox]:focus-visible]:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 dark:bg-input/30 dark:data-disabled:bg-input/80 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40",
           className,
         )}
         {...props}

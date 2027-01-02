@@ -1,3 +1,4 @@
+export { blockActions } from "./block-actions.js"
 export { blockquote, codeBlock, horizontalRule } from "./blocks.js"
 export { bold } from "./bold.js"
 export { callouts } from "./callouts.js"

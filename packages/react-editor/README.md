@@ -39,7 +39,7 @@ import { DocumentEditor } from "@shadalaya/react-editor"
 <DocumentEditor value={value} onValueChange={setValue} placeholder="Type / to insert a block" />
 ```
 
-Everything in a comment, plus headings, alignment, highlights, quotes, callouts, images, tables, code blocks and dividers. Typing `/` opens a menu of blocks. It saves the `document` profile. For another set of buttons, [compose an editor](#compose-an-editor).
+Everything in a comment, plus headings, alignment, highlights, quotes, callouts, images, tables, code blocks and dividers. Typing `/` opens a menu of blocks. The handle beside a block drags it, or opens a menu to move, duplicate or delete it, and Alt+Shift+↑ and ↓ move it by keyboard. It saves the `document` profile. For another set of buttons, [compose an editor](#compose-an-editor).
 
 ### Images
 
