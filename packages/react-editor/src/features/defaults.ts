@@ -5,6 +5,7 @@ import { callouts } from "./callouts.js"
 import { commentFeatures } from "./comment.js"
 import { heading } from "./heading.js"
 import { highlight } from "./highlight.js"
+import { image } from "./image.js"
 import { slashMenu } from "./slash-menu.js"
 import { textAlign } from "./text-align.js"
 
@@ -14,7 +15,8 @@ export const defaultFeatures: Readonly<Record<Profile, readonly EditorFeature[]>
   comment: commentFeatures,
   // In the order the slash menu lists them.
   document: [
-    heading, ...commentFeatures, blockquote, codeBlock, horizontalRule, callouts, highlight,
+    heading, ...commentFeatures, blockquote, codeBlock, horizontalRule, callouts, image,
+    highlight,
     textAlign, slashMenu,
   ],
 }

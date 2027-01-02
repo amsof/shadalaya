@@ -28,5 +28,6 @@ export {
   type MentionSearch,
   type MentionValue,
 } from "./mention.js"
+export type { UploadFile } from "./lib/uploads.js"
 export type { Mention, Profile, RichText, RichTextNode } from "@shadalaya/rich-text"
 export { isEmpty } from "@shadalaya/rich-text"

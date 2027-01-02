@@ -11,14 +11,14 @@ const EditorContent = /*#__PURE__*/ withRef(function EditorContent({
   className,
   ...props
 }: Omit<React.ComponentProps<"div">, "children">) {
-  const { editor, getValue, mentions } = useEditorContext()
+  const { editor, getValue, mentions, fileUrl } = useEditorContext()
   const classes = cn("min-h-16 flex-1 cursor-text px-2.5 py-2 group-data-[size=touch]/editor:px-3 group-data-disabled/editor:cursor-not-allowed", className)
 
   if (!editor) {
     // Until the editor exists, as on the server, show what it will show.
     return (
       <div data-slot="editor-content" className={classes} {...props}>
-        <EditorViewer value={getValue()} mentions={mentions} />
+        <EditorViewer value={getValue()} mentions={mentions} fileUrl={fileUrl} />
       </div>
     )
   }

@@ -53,6 +53,17 @@ const tags = defineMention({
 
 const mentions = [people, tags]
 
+/** Stands in for file storage. Files are gone after a reload. */
+const files = new Map<string, string>()
+const fileUrl = (fileId: string) => files.get(fileId) ?? ""
+async function uploadFile(file: File, signal: AbortSignal) {
+  await new Promise((resolve) => setTimeout(resolve, 1000))
+  signal.throwIfAborted()
+  const fileId = crypto.randomUUID()
+  files.set(fileId, URL.createObjectURL(file))
+  return { fileId }
+}
+
 export function EditorsView() {
   return (
     <div className="grid gap-6">
@@ -108,6 +119,8 @@ export function EditorsView() {
         {(value, setValue) => (
           <DocumentEditor
             aria-label="Document"
+            fileUrl={fileUrl}
+            uploadFile={uploadFile}
             mentions={mentions}
             placeholder="Write the handover notes, or type / to insert a block"
             value={value}
@@ -145,7 +158,7 @@ function Example({
           </TabsList>
           <TabsContent value="viewer" className="rounded-md border p-3">
             {value && !isEmpty(value) ? (
-              <EditorViewer value={value} mentions={mentions} />
+              <EditorViewer value={value} mentions={mentions} fileUrl={fileUrl} />
             ) : (
               <p className="text-sm text-muted-foreground">Nothing written yet.</p>
             )}
