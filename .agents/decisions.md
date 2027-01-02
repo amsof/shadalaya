@@ -245,6 +245,12 @@ Publishing uses npm trusted publishing (OIDC), not a token. Each public package 
 
 Do not add `bitbucket-pipelines.yml` or an `NPM_TOKEN` back. Do not rename the repository or `release.yml` without updating and rerunning the trust script. Do not set `registry-url` in `setup-node`: it writes an empty token and npm then skips OIDC. Do not add a public package without its trusted publisher and those `package.json` fields.
 
+## D036 — 2027-01-01 — active
+
+`PopoverContent` takes `anchor`, like `align` and `side`, and passes it to the Base UI Positioner. The coming `@shadalaya/react-editor` opens its @mention menu at the text cursor, which is not an element, so the trigger cannot place it. A second popover component was rejected because it would duplicate the styling. This is a manual edit to a copied registry file (D010) in `popover.tsx`. `packages/react/popover-anchor.test.ts` covers it.
+
+Do not add a second popover for cursor-anchored menus. Do not drop this edit when regenerating `popover.tsx` with the shadcn CLI.
+
 ## D037 — 2027-01-01 — active
 
 The saved rich text format is its own package, `@shadalaya/rich-text`, separate from `core`, so the format has its own version history. Web, mobile, and servers share it. Version 1 is Tiptap-shaped JSON limited by `packages/rich-text/src/spec.ts`.
