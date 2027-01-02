@@ -13,11 +13,14 @@ import { useEditor, useEditorState } from "@tiptap/react"
 import * as React from "react"
 import { EditorContext, type EditorContextValue } from "../hooks/use-editor-context.js"
 import { useLabel } from "../hooks/use-label.js"
+import type { AnyMention } from "../mention.js"
 import { withRef } from "../utils/with-ref.js"
 import { contentStyles } from "./content-styles.js"
 import { fromTiptap, toTiptap } from "./document.js"
 import { assertInProfile, type EditorFeature } from "./feature.js"
 import { maxLengthExtension } from "./max-length.js"
+import { MentionNode, mentionSource } from "./mentions.js"
+import { SuggestionController, SuggestionMenu, suggestionExtension } from "./suggestion-menu.js"
 import { unsupportedExtensions } from "./unsupported.js"
 
 type TextboxProps = {
@@ -39,6 +42,8 @@ export type EditorRootProps = TextboxProps &
     profile: Profile
     /** What the editor can do. Read once, when the editor mounts. */
     features: readonly EditorFeature[]
+    /** Who and what can be mentioned. The kinds and triggers are read once, the rest may change. */
+    mentions?: readonly AnyMention[]
     placeholder?: string
     /** Counts the characters of the plain text. Text that is already longer is kept. */
     maxLength?: number
@@ -57,6 +62,7 @@ export type EditorRootProps = TextboxProps &
     editorRef?: React.Ref<TiptapEditor | null>
   }
 
+const noMentions: readonly AnyMention[] = []
 const empty = { type: "doc" }
 
 const placeholderStyles =
@@ -69,6 +75,7 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
   onValueChange,
   profile: initialProfile,
   features: initialFeatures,
+  mentions = noMentions,
   placeholder,
   maxLength,
   disabled = false,
@@ -105,6 +112,7 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
     const save = (doc: ReturnType<TiptapEditor["getJSON"]>) =>
       fromTiptap(doc, initialProfile, shown.current?.profile)
 
+    const suggestions = new SuggestionController()
     const extensions: AnyExtension[] = [
       Document,
       Paragraph,
@@ -125,11 +133,14 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
         onSubmit(save(editor.getJSON()))
         return true
       }),
+      MentionNode,
+      suggestionExtension(mentions.map(mentionSource), suggestions),
       ...unsupportedExtensions,
       ...initialFeatures.flatMap((feature) => feature.extensions()),
     ]
     return {
       extensions,
+      suggestions,
       save,
       commands: Object.assign({}, ...initialFeatures.map((feature) => feature.commands)),
     }
@@ -196,17 +207,19 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
       .run()
   }, [editor, value])
 
+  const sources = React.useMemo(() => mentions.map(mentionSource), [mentions])
   const context = React.useMemo<EditorContextValue>(
     () => ({
       editor,
       commands: setup.commands,
+      mentions,
       getValue: () =>
         editor ? setup.save(editor.getJSON()) : (shown.current ?? createRichText(empty, initialProfile)),
       maxLength,
       size,
       editable,
     }),
-    [editor, setup, initialProfile, maxLength, size, editable],
+    [editor, setup, mentions, initialProfile, maxLength, size, editable],
   )
 
   return (
@@ -223,6 +236,9 @@ export const EditorRoot = /*#__PURE__*/ withRef(function EditorRoot({
         {...props}
       >
         {children}
+        {editor && mentions.length > 0 && (
+          <SuggestionMenu editor={editor} controller={setup.suggestions} sources={sources} size={size} />
+        )}
         {name !== undefined && <FormValue name={name} disabled={disabled} context={context} />}
       </div>
     </EditorContext.Provider>

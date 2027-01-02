@@ -5,16 +5,21 @@ import { HardBreak } from "@tiptap/extension-hard-break"
 import { Paragraph } from "@tiptap/extension-paragraph"
 import { Text } from "@tiptap/extension-text"
 import type { RichText, RichTextNode } from "@shadalaya/rich-text"
-import { describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it } from "vitest"
 import { fixtures } from "../rich-text/fixtures.js"
 import { defaultFeatures } from "./src/features/index.js"
 import { fromTiptap, toTiptap } from "./src/lib/document.js"
+import { MentionNode } from "./src/lib/mentions.js"
 import { unsupportedExtensions } from "./src/lib/unsupported.js"
+
+// An editor left open keeps timers that outlive the test's DOM.
+const opened: Editor[] = []
+afterEach(() => opened.splice(0).forEach((editor) => editor.destroy()))
 
 function open(value: Pick<RichText, "doc">, profile: RichText["profile"]) {
   const editor = new Editor({
     extensions: [
-      Document, Paragraph, Text, HardBreak,
+      Document, Paragraph, Text, HardBreak, MentionNode,
       ...unsupportedExtensions,
       ...defaultFeatures[profile].flatMap((feature) => feature.extensions()),
     ],
@@ -22,6 +27,7 @@ function open(value: Pick<RichText, "doc">, profile: RichText["profile"]) {
       editor.options.content = toTiptap(value.doc, editor.schema)
     },
   })
+  opened.push(editor)
   editor.state.doc.check()
   return editor
 }

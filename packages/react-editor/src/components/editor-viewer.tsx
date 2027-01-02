@@ -1,7 +1,7 @@
 import {
-  mentionText,
   markSpecs,
   nodeSpecs,
+  type Mention,
   type RichText,
   type RichTextMark,
   type RichTextNode,
@@ -10,11 +10,14 @@ import { cn } from "@shadalaya/react/utils/cn"
 import * as React from "react"
 import { contentStyles } from "../lib/content-styles.js"
 import { unsupportedLabel } from "../lib/unsupported-label.js"
+import { renderMention, type AnyMention } from "../mention.js"
 import { withRef } from "../utils/with-ref.js"
 
 type Options = {
   /** Turns an image's saved file id into a URL. Without it, images show their description. */
   fileUrl?: (fileId: string) => string
+  /** The same definitions the editor gets, for their `renderMention`. */
+  mentions?: readonly AnyMention[]
 }
 
 export type EditorViewerProps = Omit<React.ComponentProps<"div">, "children"> &
@@ -26,12 +29,13 @@ export type EditorViewerProps = Omit<React.ComponentProps<"div">, "children"> &
 const EditorViewer = /*#__PURE__*/ withRef(function EditorViewer({
   value,
   fileUrl,
+  mentions,
   className,
   ...props
 }: EditorViewerProps) {
   return (
     <div data-slot="editor-viewer" className={cn(contentStyles, className)} {...props}>
-      {renderChildren(value?.doc.content, { fileUrl }, false)}
+      {renderChildren(value?.doc.content, { fileUrl, mentions }, false)}
     </div>
   )
 })
@@ -62,7 +66,7 @@ function renderNode(node: RichTextNode, options: Options, inline: boolean): Reac
     case "mention":
       return (
         <span data-slot="editor-mention" data-kind={String(attrs.kind)}>
-          {mentionText({ kind: String(attrs.kind), label: String(attrs.label) })}
+          {renderMention(attrs as Mention, options.mentions ?? [])}
         </span>
       )
     case "paragraph":

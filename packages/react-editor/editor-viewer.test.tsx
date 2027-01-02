@@ -2,7 +2,7 @@ import type { RichText, RichTextNode } from "@shadalaya/rich-text"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { fixtures } from "../rich-text/fixtures.js"
-import { Editor, EditorContent, EditorViewer } from "./src/index.js"
+import { defineMention, Editor, EditorContent, EditorViewer, type MentionValue } from "./src/index.js"
 
 const field = (...content: RichTextNode[]): RichText => ({
   v: 1,
@@ -39,6 +39,21 @@ describe("EditorViewer", () => {
     const image = { type: "image", attrs: { fileId: "f_1", alt: "Gate" } }
     expect(renderToStaticMarkup(<EditorViewer value={field(image)} fileUrl={(id) => `/files/${id}`} />)).toContain('src="/files/f_1"')
     expect(show(image)).toContain("Gate")
+  })
+
+  it("draws mentions as the app defines them, and others by their name", () => {
+    const people = defineMention({
+      kind: "user",
+      trigger: "@",
+      items: [] as MentionValue[],
+      renderMention: ({ id, label }) => <a href={`/people/${id}`}>{label}</a>,
+    })
+    const mention = (kind: string) => ({ type: "mention", attrs: { kind, id: "1", label: "Ada" } })
+    const value = field({ type: "paragraph", content: [mention("user"), mention("tag")] })
+    const html = renderToStaticMarkup(<EditorViewer value={value} mentions={[people]} />)
+
+    expect(html).toContain('<a href="/people/1">Ada</a>')
+    expect(html).toContain("#Ada")
   })
 
   it("marks what it does not know", () => {

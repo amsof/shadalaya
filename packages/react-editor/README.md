@@ -17,6 +17,38 @@ Set up the theme as in the [`@shadalaya/react` README](../react/README.md), and 
 
 React 18 and 19. ESM only.
 
+## Mentions and tags
+
+`MentionInput` is a text box for short messages. Each thing people can mention is defined once:
+
+```tsx
+import { defineMention, EditorViewer, MentionInput } from "@shadalaya/react-editor"
+
+const people = defineMention({
+  kind: "user",
+  trigger: "@",
+  items: ({ query, signal }) => api.searchUsers(query, { signal }),
+  toMention: (user) => ({ id: user.id, label: user.name }),
+  renderItem: (user) => <UserRow user={user} />,
+  renderMention: (mention) => <UserChip id={mention.id}>{mention.label}</UserChip>,
+})
+
+const tags = defineMention({
+  kind: "tag",
+  trigger: "#",
+  items: [{ id: "t_7", label: "safety" }],
+  onCreate: (label) => api.createTag(label), // optional: offers "Create #label"
+})
+
+<MentionInput mentions={[people, tags]} value={value} onValueChange={setValue} onSubmit={send} submitOnEnter />
+<EditorViewer mentions={[people, tags]} value={message.body} />
+```
+
+- `items` is a list, filtered by label without regard to case or accents, or a search. A search waits `debounce` (150 ms) for more typing, and `signal` is aborted when its answer is no longer needed.
+- Everything but `kind` and `trigger` is optional when items have an `id` and a `label`.
+- A mention is saved as its `kind`, `id` and `label`. Read them on the server with `getMentions`. `renderMention` can look up a current name by `id`.
+- The other editors take `mentions` too. To use definitions in a server component, put them in a file without `"use client"` and import `defineMention` from `@shadalaya/react-editor/mention`.
+
 ## Compose an editor
 
 ```tsx
@@ -37,6 +69,7 @@ const [value, setValue] = useState<RichText | null>(null)
 | `value`, `defaultValue`, `onValueChange` | Controlled or not, always the saved format. `null` is an empty field. The document resets only when `value` changes from outside, so the cursor stays put while typing |
 | `profile` | `plain`, `comment` or `document` (default): what the field may hold. Validate it with the same profile on the server |
 | `features` | A list replaces the profile's features. A function adds to them: `(defaults) => [...defaults, mine]` |
+| `mentions` | Results of `defineMention` |
 | `placeholder`, `disabled`, `readOnly`, `autoFocus` | As on a text field |
 | `maxLength` | Counts `value.text`. A saved text that is already longer is kept |
 | `id`, `aria-label`, `aria-invalid`, … | Go to the text area. `<FieldLabel htmlFor>` works |
@@ -45,9 +78,9 @@ const [value, setValue] = useState<RichText | null>(null)
 | `size="touch"` | 44px targets |
 | `editorRef` | The Tiptap editor, for example `editorRef.current?.commands.focus()` |
 
-`profile` and `features` are read when the editor mounts. Give the editor a new `key` to change them.
+`profile`, `features`, and the kinds and triggers of `mentions` are read when the editor mounts. Give the editor a new `key` to change them.
 
-Inside `Editor`, `useEditorContext()` gives the Tiptap `editor`, the `commands` of its features, and `getValue()`.
+`MentionInput` takes the same props except `profile` and `features`. Inside any editor, `useEditorContext()` gives the Tiptap `editor`, the `commands` of its features, and `getValue()`.
 
 ## Show a saved field
 
