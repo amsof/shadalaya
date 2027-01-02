@@ -1,6 +1,6 @@
 # Architecture
 
-Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/rich-text` and `@shadalaya/react-editor` are not published yet (D037, D038). `@shadalaya/playground` is a private Vite app. It is not published.
+Public packages are `@shadalaya/theme`, `@shadalaya/core`, `@shadalaya/rich-text`, `@shadalaya/react`, and `@shadalaya/react-editor`. `@shadalaya/playground` is a private Vite app. It is not published.
 
 ## Packages
 
@@ -16,7 +16,7 @@ Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react
 ## Imports
 
 ```text
-apps/playground  →  @shadalaya/react
+apps/playground  →  @shadalaya/react, @shadalaya/react-editor
                  →  @shadalaya/theme   (CSS only)
                  →  date-fns, lucide-react, react-router-dom, recharts
 
@@ -57,13 +57,13 @@ The shadcn CLI generates into these packages. It is not a second workspace. `pac
 | `packages/react/src/utils/cn.ts` | Local `cn` |
 | `packages/react/src/utils/with-ref.ts` | Internal, not exported. `forwardRef` on React < 19, otherwise the component unchanged (D034) |
 
-Public `exports` are `"."` plus one explicit subpath per public module: `./button` → `./dist/components/button.js`, `./hooks/use-mobile`, `./utils/cn`. There is no `"./*"` wildcard. A new component module is also rendered in `scripts/consumer-test.mjs` (D031). `scripts/forward-refs.mjs` wraps the components in `withRef` (D034). Which modules carry `"use client"` is in `.agents/conventions.md`.
+Public `exports` are `"."` plus one explicit subpath per public module: `./button` → `./dist/components/button.js`, `./hooks/use-mobile`, `./utils/cn`. There is no `"./*"` wildcard. A new component module, here or in `react-editor`, is also rendered in `scripts/consumer-test.mjs` (D031, D042). `scripts/forward-refs.mjs` wraps the components in `withRef` (D034). Which modules carry `"use client"` is in `.agents/conventions.md`.
 
 CLI `paths` in `packages/react/tsconfig.json`: `#components/*` → `./src/components/*`, `#lib/*` → `./src/utils/*`, `#hooks/*` → `./src/hooks/*`. D008 holds this layout.
 
 `tokens.css` is the stock base-nova neutral palette (`:root`, `.dark`, and `[data-theme="dark"]`), and its `dark:` variant matches under both dark selectors (D032). `tailwind.css` imports `tw-animate-css` and `./shadcn.css`. `atalaya.css` is an opt-in override of shadcn semantic color variables. The other theme files do not import it. D012 holds the playground exception.
 
-The playground is a Vite app with `react-router-dom`. It does not use Next.js. Views import UI from `@shadalaya/react`, not local copies. Playground `aliases.ui` and `aliases.utils` are `@shadalaya/react`. Theme CSS imports in `apps/playground/src/index.css` stay the theme package entry points. That file imports `@shadalaya/theme/atalaya.css` after `tokens.css`, so the demo is not the stock palette. It also has `@source "../../../packages/react/src"` so Tailwind v4 generates utilities used only inside `@shadalaya/react`. It does not remap theme tokens. Rejected layouts are D007. D010 holds the stock theme and registry button.
+The playground is a Vite app with `react-router-dom`. It does not use Next.js. Views import UI from `@shadalaya/react` and `@shadalaya/react-editor`, not local copies. The `/editors` page shows the editors. Playground `aliases.ui` and `aliases.utils` are `@shadalaya/react`. Theme CSS imports in `apps/playground/src/index.css` stay the theme package entry points. That file imports `@shadalaya/theme/atalaya.css` after `tokens.css`, so the demo is not the stock palette. It also has an `@source` line for `packages/react/src` and one for `packages/react-editor/src`, so Tailwind v4 generates utilities used only inside those packages. It does not remap theme tokens. Rejected layouts are D007. D010 holds the stock theme and registry button.
 
 ## `react-editor` source
 

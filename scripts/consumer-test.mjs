@@ -22,16 +22,19 @@ run(root, "npm", [
   "pack",
   "-w", "@shadalaya/core",
   "-w", "@shadalaya/theme",
+  "-w", "@shadalaya/rich-text",
   "-w", "@shadalaya/react",
+  "-w", "@shadalaya/react-editor",
   "--pack-destination", work,
 ])
 const tarballs = readdirSync(work).map((file) => join(work, file))
 
 // The same setup the READMEs give.
-const css = (source) => `@import "tailwindcss";
+const css = `@import "tailwindcss";
 @import "@shadalaya/theme/tailwind.css";
 @import "@shadalaya/theme/tokens.css";
-@source "${source}";
+@source "../node_modules/@shadalaya/react/dist";
+@source "../node_modules/@shadalaya/react-editor/dist";
 `
 
 const common = ["tailwindcss@4", "typescript@5"]
@@ -40,9 +43,11 @@ const react = (major) => [
 ]
 
 /** Every public component module, so a new one is covered without editing this. */
-const modules = Object.keys(
-  JSON.parse(readFileSync(join(root, "packages/react/package.json"), "utf8")).exports,
-).filter((key) => key !== "." && !key.startsWith("./hooks/") && !key.startsWith("./utils/"))
+const modulesOf = (name) =>
+  Object.keys(JSON.parse(readFileSync(join(root, `packages/${name}/package.json`), "utf8")).exports)
+    .filter((key) => key !== "." && !/^\.\/(hooks\/|utils\/|features$|mention$)/.test(key))
+    .map((key) => `@shadalaya/${name}/${key.slice(2)}`)
+const modules = [...modulesOf("react"), ...modulesOf("react-editor")]
 
 // A Server Component that renders something from every module. Rendering, not only
 // importing, is what finds a missing "use client".
@@ -114,13 +119,37 @@ const elements = `      <Sidebar />
       <TooltipProvider><Tooltip><TooltipTrigger>A</TooltipTrigger></Tooltip></TooltipProvider>
       <Trace><TraceLine><TraceTitle>A</TraceTitle></TraceLine><TraceCollapsible><TraceCollapsibleTrigger>A</TraceCollapsibleTrigger><TraceCollapsibleContent>B</TraceCollapsibleContent></TraceCollapsible></Trace>`
 
-const names = [...new Set(["SidebarProvider", ...[...elements.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1])])]
+const componentsIn = (jsx) => [...new Set([...jsx.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1]))]
+const names = [...new Set(["SidebarProvider", ...componentsIn(elements)])]
 
-const nextPage = `${modules.map((key, i) => `import * as m${i} from "@shadalaya/react/${key.slice(2)}"`).join("\n")}
+const editorElements = `      <CommentEditor aria-label="Comment" />
+      <MentionInput aria-label="Message" />
+      <Editor aria-label="Document"><EditorToolbar><EditorBold /><EditorHeadingSelect /></EditorToolbar><EditorContent /><EditorBubbleMenu><EditorLink /></EditorBubbleMenu></Editor>
+      <EditorViewer value={saved} mentions={[people]} />`
+const editorNames = componentsIn(editorElements)
+
+// What a server would hand to both: the format package and the mention entry have to work there.
+const editorSetup = `const people = defineMention({
+  kind: "user",
+  trigger: "@",
+  items: [{ id: "u_1", label: "Ada" }],
+  renderMention: (mention) => <b>{"Dr. " + mention.label}</b>,
+})
+const saved = createRichText({
+  type: "doc",
+  content: [{ type: "paragraph", content: [{ type: "mention", attrs: { kind: "user", id: "u_1", label: "Ada" } }] }],
+}, "comment")
+`
+
+const nextPage = `${modules.map((path, i) => `import * as m${i} from "${path}"`).join("\n")}
 import { ${names.join(", ")} } from "@shadalaya/react"
+import { ${editorNames.join(", ")} } from "@shadalaya/react-editor"
+import { defineMention } from "@shadalaya/react-editor/mention"
+import { createRichText } from "@shadalaya/rich-text"
 
+${editorSetup}
 const modules: Record<string, unknown>[] = [${modules.map((_, i) => `m${i}`).join(", ")}]
-const rendered: unknown[] = [${names.join(", ")}]
+const rendered: unknown[] = [${[...names, ...editorNames].join(", ")}]
 
 // A module added to the package must be rendered below too.
 const missed = modules.filter((module) => !Object.values(module).some((value) => rendered.includes(value)))
@@ -130,24 +159,15 @@ export default function Page() {
   return (
     <SidebarProvider>
 ${elements}
+${editorElements}
     </SidebarProvider>
   )
 }
 `
 
-// React 18 strips `ref` from plain function components. This renders everything
-// in a DOM, with the popups that take refs open, and reads the refs back.
-const popups = [
-  "DialogClose", "DropdownMenuContent", "DropdownMenuItem", "PopoverContent", "PopoverTrigger",
-  "SelectContent", "SelectItem", "SelectTrigger", "SelectValue", "TooltipContent",
-  "ComboboxContent", "ComboboxItem", "ComboboxList",
-]
-const react18App = `import { JSDOM } from "jsdom"
-import * as React from "react"
-import { createRoot } from "react-dom/client"
-import { act } from "react-dom/test-utils"
-import * as lib from "@shadalaya/react"
-import { ${[...new Set([...names, ...popups])].join(", ")} } from "@shadalaya/react"
+// Imported before the library: Base UI checks for a document when it loads, and
+// without one its popups never mount.
+const react18Dom = `import { JSDOM } from "jsdom"
 
 const { window } = new JSDOM("", { pretendToBeVisual: true, url: "http://localhost/" })
 const observer = class { observe() {} unobserve() {} disconnect() {} takeRecords() { return [] } }
@@ -166,17 +186,39 @@ for (const [key, value] of Object.entries({
 Object.assign(window, { matchMedia: media, ResizeObserver: observer, IntersectionObserver: observer })
 window.Element.prototype.scrollIntoView = () => {}
 window.Element.prototype.scrollTo = () => {}
+// jsdom has no layout, and ProseMirror measures the cursor.
+window.Range.prototype.getClientRects = () => [] as any
+window.Range.prototype.getBoundingClientRect = () => new window.DOMRect()
+`
 
+// React 18 strips `ref` from plain function components. This renders everything
+// in a DOM, with the popups that take refs open, and reads the refs back.
+const popups = [
+  "DialogClose", "DropdownMenuContent", "DropdownMenuItem", "PopoverContent", "PopoverTrigger",
+  "SelectContent", "SelectItem", "SelectTrigger", "SelectValue", "TooltipContent",
+  "ComboboxContent", "ComboboxItem", "ComboboxList",
+]
+const react18App = `import "./dom.js"
+import * as React from "react"
+import { createRoot } from "react-dom/client"
+import { act } from "react-dom/test-utils"
+import * as lib from "@shadalaya/react"
+import { ${[...new Set([...names, ...popups])].join(", ")} } from "@shadalaya/react"
+import * as editorLib from "@shadalaya/react-editor"
+import { ${editorNames.join(", ")}, defineMention, type RichText } from "@shadalaya/react-editor"
+import { createRichText } from "@shadalaya/rich-text"
+
+${editorSetup}
 const failures: string[] = []
 console.error = console.warn = (...args: unknown[]) => {
   const text = args.map(String).join(" ")
   if (text.includes("cannot be given refs")) failures.push(text.slice(0, 400))
 }
 
-async function render(element: React.ReactElement, check?: () => void) {
+async function render(element: React.ReactElement, check?: () => void | Promise<void>) {
   const root = createRoot(window.document.body.appendChild(window.document.createElement("div")))
   await act(async () => root.render(<SidebarProvider>{element}</SidebarProvider>))
-  check?.()
+  await check?.()
   await act(async () => root.unmount())
 }
 
@@ -185,14 +227,14 @@ async function main() {
 
   // Every component this package defines must forward refs, not only the ones below.
   const thirdParty = new Set(["Combobox", "Select", "ChartTooltip", "ChartLegend", "DirectionProvider"])
-  for (const [name, value] of Object.entries(lib)) {
+  for (const [name, value] of Object.entries({ ...lib, ...editorLib })) {
     if (/^[A-Z][a-z]/.test(name) && typeof value === "function" && !thirdParty.has(name)) {
       failures.push(name + " does not forward refs")
     }
   }
 
   for (const element of [
-${elements.split("\n").map((line) => "    " + line.trim()).join(",\n")},
+${[elements, editorElements].join("\n").split("\n").map((line) => "    " + line.trim()).join(",\n")},
     <Dialog defaultOpen><DialogContent><DialogTitle>A</DialogTitle><DialogClose render={<Button />}>x</DialogClose></DialogContent></Dialog>,
     <DropdownMenu defaultOpen><DropdownMenuTrigger render={<Button />}>A</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>B</DropdownMenuItem></DropdownMenuContent></DropdownMenu>,
     <Popover defaultOpen><PopoverTrigger render={<Button />}>A</PopoverTrigger><PopoverContent>B</PopoverContent></Popover>,
@@ -200,7 +242,12 @@ ${elements.split("\n").map((line) => "    " + line.trim()).join(",\n")},
     <TooltipProvider><Tooltip defaultOpen><TooltipTrigger render={<Button />}>A</TooltipTrigger><TooltipContent>B</TooltipContent></Tooltip></TooltipProvider>,
     <Combobox items={["a"]} defaultOpen><ComboboxInput /><ComboboxContent><ComboboxList>{(item: string) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}</ComboboxList></ComboboxContent></Combobox>,
   ]) {
-    await render(element)
+    await render(element, () => {
+      // An element that starts open must really have mounted its popup.
+      if (element.props.defaultOpen || element.props.children?.props?.defaultOpen) {
+        assert(window.document.querySelector("[data-base-ui-portal]"), "a popup did not open")
+      }
+    })
   }
 
   const refs = {
@@ -218,6 +265,25 @@ ${elements.split("\n").map((line) => "    " + line.trim()).join(",\n")},
     </>,
     () => {
       for (const [name, ref] of Object.entries(refs)) assert(ref.current, name + " ref is null")
+    },
+  )
+
+  // Typing a trigger, choosing from the menu, and saving.
+  const field = React.createRef<HTMLDivElement>()
+  const editor = { current: null as any }
+  let value: RichText | null = null
+  await render(
+    <MentionInput ref={field} editorRef={editor} aria-label="Message" mentions={[people]} onValueChange={(next) => { value = next }} />,
+    async () => {
+      assert(field.current, "MentionInput ref is null")
+      assert(editor.current, "editorRef is null")
+      await act(async () => editor.current.chain().focus().insertContent("Hi @ad").run())
+      await act(async () => new Promise((resolve) => setTimeout(resolve, 50)))
+      const option = window.document.querySelector<HTMLElement>("[role=option]")
+      assert(option, "typing @ opened no menu")
+      await act(async () => option.click())
+      const text = (value as RichText | null)?.text
+      assert(text?.trim() === "Hi @Ada", "the mention was not saved: " + JSON.stringify(text))
     },
   )
 
@@ -240,7 +306,7 @@ const apps = {
     files: {
       "package.json": `{ "name": "next-consumer", "private": true, "type": "module" }`,
       "postcss.config.mjs": `export default { plugins: { "@tailwindcss/postcss": {} } }\n`,
-      "app/globals.css": css("../node_modules/@shadalaya/react/dist"),
+      "app/globals.css": css,
       "app/layout.tsx": `import "./globals.css"
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><body>{children}</body></html>
@@ -268,10 +334,11 @@ export default { plugins: [tailwindcss()] }
       }),
       "index.html": `<div id="root"></div><script type="module" src="/src/main.tsx"></script>\n`,
       "src/css.d.ts": "",
-      "src/index.css": css("../node_modules/@shadalaya/react/dist"),
+      "src/index.css": css,
       "src/main.tsx": `/// <reference types="vite/client" />
 import { createRoot } from "react-dom/client"
 import { Button, Input, Switch } from "@shadalaya/react"
+import { CommentEditor } from "@shadalaya/react-editor"
 import "./index.css"
 
 createRoot(document.getElementById("root")!).render(
@@ -279,6 +346,7 @@ createRoot(document.getElementById("root")!).render(
     <Input size="touch" />
     <Switch />
     <Button>Save</Button>
+    <CommentEditor aria-label="Comment" />
   </>,
 )
 `,
@@ -298,6 +366,7 @@ createRoot(document.getElementById("root")!).render(
         },
         include: ["src"],
       }),
+      "src/dom.ts": react18Dom,
       "src/main.tsx": react18App,
     },
     build: [["npx", ["tsc", "-p", "tsconfig.json"]], ["node", ["out/main.js"]]],
@@ -322,6 +391,8 @@ for (const [name, { dependencies, files, build, output }] of Object.entries(apps
   const styles = builtCss(join(app, output))
   // Only the package's Switch uses this height, so it proves @source worked.
   if (!styles.includes("18.4px")) throw new Error(`${name}: component classes are missing from the CSS`)
+  // Only the editor's task list uses this selector.
+  if (!styles.includes("taskList")) throw new Error(`${name}: editor classes are missing from the CSS`)
   if (!/\[data-theme=("?)dark\1\] \*/.test(styles)) {
     throw new Error(`${name}: dark: utilities do not match data-theme="dark"`)
   }

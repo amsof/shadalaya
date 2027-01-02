@@ -3,6 +3,7 @@ import {
   LayoutGridIcon,
   MessagesSquareIcon,
   PackageIcon,
+  PenLineIcon,
   Settings2Icon,
   ShapesIcon,
   type LucideIcon,
@@ -25,6 +26,7 @@ export const operationsNav: NavItem[] = [
 
 export const systemNav: NavItem[] = [
   { title: "Settings", href: "/settings", icon: Settings2Icon, shortcut: "G ," },
+  { title: "Editors", href: "/editors", icon: PenLineIcon },
   { title: "Component index", href: "/components", icon: ShapesIcon },
 ]
 

@@ -115,6 +115,23 @@ describe("CommentEditor", () => {
     expect(blocks()).toEqual([p(text("hello"))])
   })
 
+  it("keeps the shortcuts it uses from the app around it", async () => {
+    const app = vi.fn((event: KeyboardEvent) => event.key)
+    window.addEventListener("keydown", app)
+    try {
+      await render(<Comment />)
+      await selectAll()
+      app.mockClear()
+      await userEvent.keyboard("{ControlOrMeta>}b{/ControlOrMeta}{ControlOrMeta>}j{/ControlOrMeta}")
+      expect(blocks()).toEqual([p(text("hello", { type: "bold" }))])
+      const keys = app.mock.results.map(({ value }) => value)
+      expect(keys).not.toContain("b")
+      expect(keys).toContain("j")
+    } finally {
+      window.removeEventListener("keydown", app)
+    }
+  })
+
   it("inserts the address itself when nothing is selected", async () => {
     await render(<Comment defaultValue={null} />)
     await userEvent.click(textbox())

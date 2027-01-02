@@ -10,9 +10,9 @@ This is not a compatibility layer for `@therms/atalaya`. Existing apps stay on A
 | --- | --- |
 | `@shadalaya/theme` | CSS variables and a Tailwind v4 theme. No JavaScript. |
 | `@shadalaya/core` | Framework-agnostic helpers. No React. |
-| `@shadalaya/rich-text` | The saved rich text format: spec, validation, plain text, JSON Schema. No React. Not published yet. |
+| `@shadalaya/rich-text` | The saved rich text format: spec, validation, plain text, JSON Schema. No React. |
 | `@shadalaya/react` | React components. Named exports, ESM, `"sideEffects": false`. |
-| `@shadalaya/react-editor` | Rich text editors and a viewer that save `@shadalaya/rich-text`. Not published yet. |
+| `@shadalaya/react-editor` | Rich text editors and a viewer that save `@shadalaya/rich-text`. |
 
 A later `@shadalaya/web-components` package should depend on `theme` and `core`, not on `react`.
 
@@ -77,4 +77,14 @@ Versions stay independent per package. From `1.0.0` they follow semver: `major` 
 
 `main` is the only release branch (`baseBranch` in `.changeset/config.json`). Pull requests and other branches run verify only. A person bumps versions locally with `npm run version-packages`, commits that, and merges to `main`. GitHub Actions (`.github/workflows/release.yml`) then runs verify, and the **Publish to npm** job runs `npm run release` automatically once verify passes. Pushing a version bump to `main` therefore publishes it. That job runs only for a push to `main`. The workflow does not push version commits or git tags.
 
-There is no npm token. Each package has an npm trusted publisher for the repository `amsof/shadalaya` and the workflow file `release.yml`, so renaming either one stops publishing. To set the publishers, or to add one for a new package after its first publish, run `scripts/trust-github-publisher.sh` in a terminal and approve it with npm two-factor.
+There is no npm token. Each package has an npm trusted publisher for the repository `amsof/shadalaya` and the workflow file `release.yml`, so renaming either one stops publishing. To set the publishers, run `scripts/trust-github-publisher.sh` in a terminal and approve it with npm two-factor.
+
+npm can only trust a package that exists, and the publish job stops for every package when one is not trusted. So keep a new package `"private": true` until its first release. Then, from the branch that makes it public and before merging it:
+
+```sh
+npm ci && npm run build
+npm publish -w @shadalaya/new-package   # by hand, with two-factor
+scripts/trust-github-publisher.sh
+```
+
+Merging then publishes nothing twice, because Changesets skips versions that are already on npm.

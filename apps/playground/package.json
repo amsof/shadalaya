@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@shadalaya/react": "*",
+    "@shadalaya/react-editor": "*",
     "@shadalaya/theme": "*",
     "date-fns": "^4.4.0",
     "lucide-react": "^1.89.0",

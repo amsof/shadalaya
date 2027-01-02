@@ -113,6 +113,8 @@ const [value, setValue] = useState<RichText | null>(null)
 </Editor>
 ```
 
+A shortcut the editor uses, such as Ctrl+B or Cmd+K, does not reach the page around it while the editor has focus.
+
 `EditorToolbar` is one tab stop, and the arrow keys move between its controls. `EditorBubbleMenu` takes the same children and appears above selected text.
 
 | Controls | Needs |

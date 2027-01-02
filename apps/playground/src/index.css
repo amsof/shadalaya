@@ -5,3 +5,4 @@
 
 /* Component class names live in the package, outside this app's source scan. */
 @source "../../../packages/react/src";
+@source "../../../packages/react-editor/src";

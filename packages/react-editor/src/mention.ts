@@ -35,15 +35,20 @@ export type MentionDefinition<Item = unknown> = MentionBase<Item> & {
 /** A definition of any item type, as the editors take them. */
 export type AnyMention = MentionDefinition<any>
 
+// A condition instead of overloads, because those lose the item type of an inline search.
+type RequiredToMention<Item> = [Item] extends [MentionValue]
+  ? unknown
+  : { toMention: (item: Item) => MentionValue }
+
 /** Describes one thing people can mention. Pass it to an editor and to `EditorViewer`. */
-export function defineMention<Item extends MentionValue>(
-  definition: MentionBase<Item> & { toMention?: (item: Item) => MentionValue },
-): MentionDefinition<Item>
-export function defineMention<Item>(definition: MentionDefinition<Item>): MentionDefinition<Item>
-export function defineMention(
-  definition: MentionBase<MentionValue> & Partial<MentionDefinition<MentionValue>>,
-): MentionDefinition<MentionValue> {
-  return { toMention: ({ id, label }) => ({ id, label }), ...definition }
+export function defineMention<Item>(
+  definition: MentionBase<Item> & { toMention?: (item: Item) => MentionValue } & RequiredToMention<Item>,
+): MentionDefinition<Item> {
+  const toMention = (item: Item) => {
+    const { id, label } = item as MentionValue
+    return { id, label }
+  }
+  return { toMention, ...definition }
 }
 
 export function renderMention(mention: Mention, definitions: readonly AnyMention[]): React.ReactNode {

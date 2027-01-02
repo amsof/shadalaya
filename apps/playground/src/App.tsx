@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom"
 import { AppShell } from "#components/app-shell"
 import { Providers } from "#components/providers"
 import { ComponentsPage } from "./routes/components"
+import { EditorsPage } from "./routes/editors"
 import { MessagesPage } from "./routes/messages"
 import { OverviewPage } from "./routes/overview"
 import { SchedulePage } from "./routes/schedule"
@@ -19,6 +20,7 @@ export function App() {
             <Route path="/messages" element={<MessagesPage />} />
             <Route path="/schedule" element={<SchedulePage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/editors" element={<EditorsPage />} />
             <Route path="/components" element={<ComponentsPage />} />
           </Routes>
         </AppShell>
