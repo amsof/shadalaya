@@ -1,6 +1,6 @@
 # Architecture
 
-Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/rich-text` is not published yet (D037). `@shadalaya/playground` is a private Vite app. It is not published.
+Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/rich-text` and `@shadalaya/react-editor` are not published yet (D037, D038). `@shadalaya/playground` is a private Vite app. It is not published.
 
 ## Packages
 
@@ -10,6 +10,7 @@ Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react
 | `packages/core` | Framework-agnostic helpers | React, DOM frameworks, CSS |
 | `packages/rich-text` | The saved rich text format: spec table (`src/spec.ts`), `parseRichText`, normal form, plain text, `schema/v1.json`, `fixtures/v1` | React, an editor, rendering |
 | `packages/react` | React components, local `cn`, generated primitives | Token values, an Atalaya compatibility shim |
+| `packages/react-editor` | Rich text editors and `EditorViewer`, on Tiptap 3 | The saved format, primitives, `Textarea` |
 | `apps/playground` | Tidewater port-operations demo: shell, views, lib data and navigation, routes, public images | Published packages, primitives, the theme palette |
 
 ## Imports
@@ -25,12 +26,15 @@ apps/playground  →  @shadalaya/react
                     input-otp, lucide-react, next-themes, react-day-picker,
                     react-resizable-panels, recharts, sonner
 
+@shadalaya/react-editor → @shadalaya/react, @shadalaya/rich-text
+                        → @tiptap/*, lucide-react
+
 @shadalaya/core  →  (nothing)
 @shadalaya/rich-text → (nothing)
 @shadalaya/theme →  tw-animate-css
 ```
 
-`rich-text` must not import React, `core`, or Tiptap.
+`rich-text` must not import React, `core`, or Tiptap. `react` must not import `react-editor` or Tiptap.
 
 `react` does not depend on `theme`. An app imports `@shadalaya/theme/tokens.css` and `@shadalaya/theme/tailwind.css` itself. A later web-components package may depend on `theme` and `core`. It must not depend on `react`.
 
@@ -59,3 +63,15 @@ CLI `paths` in `packages/react/tsconfig.json`: `#components/*` → `./src/compon
 `tokens.css` is the stock base-nova neutral palette (`:root`, `.dark`, and `[data-theme="dark"]`), and its `dark:` variant matches under both dark selectors (D032). `tailwind.css` imports `tw-animate-css` and `./shadcn.css`. `atalaya.css` is an opt-in override of shadcn semantic color variables. The other theme files do not import it. D012 holds the playground exception.
 
 The playground is a Vite app with `react-router-dom`. It does not use Next.js. Views import UI from `@shadalaya/react`, not local copies. Playground `aliases.ui` and `aliases.utils` are `@shadalaya/react`. Theme CSS imports in `apps/playground/src/index.css` stay the theme package entry points. That file imports `@shadalaya/theme/atalaya.css` after `tokens.css`, so the demo is not the stock palette. It also has `@source "../../../packages/react/src"` so Tailwind v4 generates utilities used only inside `@shadalaya/react`. It does not remap theme tokens. Rejected layouts are D007. D010 holds the stock theme and registry button.
+
+## `react-editor` source
+
+| Path | Role |
+| --- | --- |
+| `packages/react-editor/src/components/` | Public components |
+| `packages/react-editor/src/features/` | One file per feature |
+| `packages/react-editor/src/hooks/` | Hooks. Only `use-editor-context` is public |
+| `packages/react-editor/src/lib/` | Internal. `document.ts` converts between the saved format and Tiptap |
+| `packages/react-editor/src/utils/with-ref.ts` | Private copy of `react`'s helper, which stays unexported (D034) |
+
+`editor-viewer.tsx` must not import Tiptap, or a module that does, so a page that only displays content does not load the editor.

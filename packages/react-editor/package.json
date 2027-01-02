@@ -1,0 +1,89 @@
+{
+  "name": "@shadalaya/react-editor",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rich text editors and a viewer for Shadalaya, saving @shadalaya/rich-text.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amsof/shadalaya.git",
+    "directory": "packages/react-editor"
+  },
+  "homepage": "https://github.com/amsof/shadalaya/tree/main/packages/react-editor#readme",
+  "bugs": {
+    "url": "https://github.com/amsof/shadalaya/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./editor": {
+      "types": "./dist/components/editor.d.ts",
+      "import": "./dist/components/editor.js"
+    },
+    "./editor-viewer": {
+      "types": "./dist/components/editor-viewer.d.ts",
+      "import": "./dist/components/editor-viewer.js"
+    },
+    "./features": {
+      "types": "./dist/features/index.d.ts",
+      "import": "./dist/features/index.js"
+    },
+    "./hooks/use-editor-context": {
+      "types": "./dist/hooks/use-editor-context.d.ts",
+      "import": "./dist/hooks/use-editor-context.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@shadalaya/react": "^1.3.2",
+    "@shadalaya/rich-text": "*",
+    "@tiptap/core": "3.35.4",
+    "@tiptap/extension-bold": "3.35.4",
+    "@tiptap/extension-code": "3.35.4",
+    "@tiptap/extension-document": "3.35.4",
+    "@tiptap/extension-hard-break": "3.35.4",
+    "@tiptap/extension-italic": "3.35.4",
+    "@tiptap/extension-paragraph": "3.35.4",
+    "@tiptap/extension-strike": "3.35.4",
+    "@tiptap/extension-text": "3.35.4",
+    "@tiptap/extension-underline": "3.35.4",
+    "@tiptap/extensions": "3.35.4",
+    "@tiptap/pm": "3.35.4",
+    "@tiptap/react": "3.35.4",
+    "lucide-react": "^1.89.0"
+  },
+  "peerDependencies": {
+    "@types/react": ">=18",
+    "@types/react-dom": ">=18",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    },
+    "@types/react-dom": {
+      "optional": true
+    }
+  }
+}

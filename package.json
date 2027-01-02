@@ -12,8 +12,8 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build -w @shadalaya/theme -w @shadalaya/core -w @shadalaya/rich-text -w @shadalaya/react",
-    "typecheck": "npm run build -w @shadalaya/core && npm run typecheck -w @shadalaya/theme -w @shadalaya/core -w @shadalaya/rich-text -w @shadalaya/react",
+    "build": "npm run build -w @shadalaya/theme -w @shadalaya/core -w @shadalaya/rich-text -w @shadalaya/react -w @shadalaya/react-editor",
+    "typecheck": "npm run build -w @shadalaya/core -w @shadalaya/rich-text -w @shadalaya/react && npm run typecheck -w @shadalaya/theme -w @shadalaya/core -w @shadalaya/rich-text -w @shadalaya/react -w @shadalaya/react-editor",
     "test": "vitest run",
     "test:consumer": "node scripts/consumer-test.mjs",
     "dev": "npm run dev -w @shadalaya/playground",
@@ -23,7 +23,11 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "jsdom": "^31.3.0",
+    "playwright": "^1.66.1",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "vitest-browser-react": "^2.3.0"
   }
 }
