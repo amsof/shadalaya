@@ -1,5 +1,6 @@
 import type { Profile } from "@shadalaya/rich-text"
 import type { EditorFeature } from "../lib/feature.js"
+import { blockActions } from "./block-actions.js"
 import { blockquote, codeBlock, horizontalRule } from "./blocks.js"
 import { callouts } from "./callouts.js"
 import { commentFeatures } from "./comment.js"
@@ -18,6 +19,6 @@ export const defaultFeatures: Readonly<Record<Profile, readonly EditorFeature[]>
   document: [
     heading, ...commentFeatures, blockquote, codeBlock, horizontalRule, callouts, image, table,
     highlight,
-    textAlign, slashMenu,
+    textAlign, slashMenu, blockActions,
   ],
 }
