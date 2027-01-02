@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "profile": "plain",
+  "text": "@Grace Hopper please check the north gate #safety\nShipment SH-1009\nbefore 6",
+  "doc": {
+    "content": [
+      {
+        "content": [
+          {
+            "attrs": {
+              "id": "u_42",
+              "kind": "user",
+              "label": "Grace Hopper"
+            },
+            "type": "mention"
+          },
+          {
+            "text": " please check the north gate ",
+            "type": "text"
+          },
+          {
+            "attrs": {
+              "id": "t_7",
+              "kind": "tag",
+              "label": "safety"
+            },
+            "type": "mention"
+          }
+        ],
+        "type": "paragraph"
+      },
+      {
+        "content": [
+          {
+            "text": "Shipment ",
+            "type": "text"
+          },
+          {
+            "attrs": {
+              "id": "s_9",
+              "kind": "shipment",
+              "label": "SH-1009"
+            },
+            "type": "mention"
+          },
+          {
+            "type": "hardBreak"
+          },
+          {
+            "text": "before 6",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      }
+    ],
+    "type": "doc"
+  }
+}

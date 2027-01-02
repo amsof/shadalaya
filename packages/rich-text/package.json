@@ -1,0 +1,42 @@
+{
+  "name": "@shadalaya/rich-text",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The saved rich text format shared by Shadalaya web editors, mobile apps and servers.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amsof/shadalaya.git",
+    "directory": "packages/rich-text"
+  },
+  "homepage": "https://github.com/amsof/shadalaya/tree/main/packages/rich-text#readme",
+  "bugs": {
+    "url": "https://github.com/amsof/shadalaya/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "schema",
+    "fixtures"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema/v1.json": "./schema/v1.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "ajv": "^8.17.1"
+  }
+}

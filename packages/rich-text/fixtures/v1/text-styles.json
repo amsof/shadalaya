@@ -1,0 +1,187 @@
+{
+  "v": 1,
+  "profile": "comment",
+  "text": "bold italic underline strike code all of them\nSee the rota, write or call\n@Grace Hopper",
+  "doc": {
+    "content": [
+      {
+        "content": [
+          {
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "bold",
+            "type": "text"
+          },
+          {
+            "text": " ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "italic",
+            "type": "text"
+          },
+          {
+            "text": " ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "type": "underline"
+              }
+            ],
+            "text": "underline",
+            "type": "text"
+          },
+          {
+            "text": " ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "type": "strike"
+              }
+            ],
+            "text": "strike",
+            "type": "text"
+          },
+          {
+            "text": " ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "type": "code"
+              }
+            ],
+            "text": "code",
+            "type": "text"
+          },
+          {
+            "text": " ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "type": "bold"
+              },
+              {
+                "type": "italic"
+              },
+              {
+                "type": "underline"
+              },
+              {
+                "type": "strike"
+              },
+              {
+                "type": "code"
+              }
+            ],
+            "text": "all of them",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      },
+      {
+        "content": [
+          {
+            "text": "See ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "attrs": {
+                  "href": "https://example.com/a?b=1#c"
+                },
+                "type": "link"
+              }
+            ],
+            "text": "the ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "attrs": {
+                  "href": "https://example.com/a?b=1#c"
+                },
+                "type": "link"
+              },
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "rota",
+            "type": "text"
+          },
+          {
+            "text": ", ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "attrs": {
+                  "href": "mailto:ops@example.com"
+                },
+                "type": "link"
+              }
+            ],
+            "text": "write",
+            "type": "text"
+          },
+          {
+            "text": " or ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "attrs": {
+                  "href": "tel:+15550100"
+                },
+                "type": "link"
+              }
+            ],
+            "text": "call",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      },
+      {
+        "content": [
+          {
+            "attrs": {
+              "id": "u_42",
+              "kind": "user",
+              "label": "Grace Hopper"
+            },
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "type": "mention"
+          }
+        ],
+        "type": "paragraph"
+      }
+    ],
+    "type": "doc"
+  }
+}

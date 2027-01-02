@@ -10,6 +10,7 @@ This is not a compatibility layer for `@therms/atalaya`. Existing apps stay on A
 | --- | --- |
 | `@shadalaya/theme` | CSS variables and a Tailwind v4 theme. No JavaScript. |
 | `@shadalaya/core` | Framework-agnostic helpers. No React. |
+| `@shadalaya/rich-text` | The saved rich text format: spec, validation, plain text, JSON Schema. No React. Not published yet. |
 | `@shadalaya/react` | React components. Named exports, ESM, `"sideEffects": false`. |
 
 A later `@shadalaya/web-components` package should depend on `theme` and `core`, not on `react`.
@@ -19,6 +20,7 @@ A later `@shadalaya/web-components` package should depend on `theme` and `core`,
 ```
 packages/core
 packages/theme
+packages/rich-text
 packages/react
 apps/playground
 ```

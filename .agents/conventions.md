@@ -8,7 +8,7 @@ Match the surrounding file. These are the rules an agent cannot safely guess.
 - The private root package has `"version": "0.0.0"`. npm install fails without it. Do not remove it.
 - Do not add `allowScripts`. `npm approve-scripts` writes a field that makes `npm install` throw `Invalid Version`. esbuild's binary still runs via its optional native package.
 - Relative imports in TypeScript use a `.js` suffix. Use `import type` when the syntax requires it.
-- `core` and `react` compile with `tsc`. One output file per source file. `declaration` and `sourceMap` are on. Config extends `tsconfig.base.json`.
+- `core`, `rich-text`, and `react` compile with `tsc`. One output file per source file. `declaration` and `sourceMap` are on. Config extends `tsconfig.base.json`.
 - `theme` ships the CSS files in the package root. It has no compile step.
 - Tests import source, not `dist/`. A test next to a package imports that package's `src/` by relative path. Do not point tests at a bundle. The exception is `npm run test:consumer`, which builds apps from the packed tarballs (D031).
 - Keep tests out of the emit `tsconfig.json`. Typecheck them with a sibling `tsconfig.test.json` (`noEmit`) and include that file in the package `typecheck` script. A new `*.test.ts` must be listed there or `npm run typecheck` will not see it.

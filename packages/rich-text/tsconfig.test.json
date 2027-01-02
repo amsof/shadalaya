@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "."
+  },
+  "include": ["src", "json-schema.ts", "fixtures.ts", "fixtures.test.ts", "validate.test.ts", "normalize.test.ts", "text.test.ts", "json-schema.test.ts"]
+}

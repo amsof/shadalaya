@@ -250,3 +250,13 @@ Do not add `bitbucket-pipelines.yml` or an `NPM_TOKEN` back. Do not rename the r
 `PopoverContent` takes `anchor`, like `align` and `side`, and passes it to the Base UI Positioner. The coming `@shadalaya/react-editor` opens its @mention menu at the text cursor, which is not an element, so the trigger cannot place it. A second popover component was rejected because it would duplicate the styling. This is a manual edit to a copied registry file (D010) in `popover.tsx`. `packages/react/popover-anchor.test.ts` covers it.
 
 Do not add a second popover for cursor-anchored menus. Do not drop this edit when regenerating `popover.tsx` with the shadcn CLI.
+
+## D037 — 2027-01-01 — active
+
+The saved rich text format is its own package, `@shadalaya/rich-text`, separate from `core`, so the format has its own version history. Web, mobile, and servers share it. Version 1 is Tiptap-shaped JSON limited by `packages/rich-text/src/spec.ts`.
+
+Unknown nodes, marks, attributes, and enum values pass by default and are kept, so an older client does not lose what a newer one saved. Adding to the spec is therefore not a new `v`. `schema/v1.json` is generated: change `spec.ts`, then run `npx vitest run json-schema -u`. Every node and mark appears in a fixture.
+
+The package is `"private": true` at 0.0.0 until a person has published it once by hand and run `scripts/trust-github-publisher.sh`. Both steps skip or refuse a private package, so that person removes `private` in their local checkout first. `scripts/check-npm-trust.mjs` fails the whole publish job when a public package is not trusted (D035). Its first public version is 0.1.0. D017's 1.0.0 covers only `theme`, `core`, and `react`.
+
+Do not store HTML, Markdown, or Quill Delta, or add a second format for plain text only. Do not move the format into `core`. Do not reject or drop unknown content by default. Do not edit `schema/v1.json` by hand. Do not remove `private` on `main` before the first publish and the trust script.

@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "profile": "comment",
+  "text": "Before \nPizza\nglowing text",
+  "doc": {
+    "content": [
+      {
+        "content": [
+          {
+            "text": "Before ",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      },
+      {
+        "type": "poll",
+        "attrs": {
+          "question": "Lunch?",
+          "closes": null
+        },
+        "content": [
+          {
+            "type": "pollOption",
+            "attrs": {
+              "votes": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Pizza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "attrs": {
+          "indent": 2
+        },
+        "content": [
+          {
+            "marks": [
+              {
+                "type": "bold"
+              },
+              {
+                "type": "glow",
+                "attrs": {
+                  "size": 3
+                }
+              }
+            ],
+            "text": "glowing",
+            "type": "text"
+          },
+          {
+            "type": "emoji",
+            "attrs": {
+              "name": "wave"
+            }
+          },
+          {
+            "text": " text",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      }
+    ],
+    "type": "doc"
+  }
+}

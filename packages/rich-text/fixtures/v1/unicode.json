@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "profile": "comment",
+  "text": "👩‍🚀 👍🏽 é 日本語 \nمرحبا @ليلى — שלום",
+  "doc": {
+    "content": [
+      {
+        "content": [
+          {
+            "text": "👩‍🚀 👍🏽 é 日本語 ",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      },
+      {
+        "content": [
+          {
+            "text": "مرحبا ",
+            "type": "text"
+          },
+          {
+            "attrs": {
+              "id": "u_7",
+              "kind": "user",
+              "label": "ليلى"
+            },
+            "type": "mention"
+          },
+          {
+            "text": " — ",
+            "type": "text"
+          },
+          {
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "שלום",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      }
+    ],
+    "type": "doc"
+  }
+}

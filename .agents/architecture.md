@@ -1,6 +1,6 @@
 # Architecture
 
-Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/playground` is a private Vite app. It is not published.
+Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react`. `@shadalaya/rich-text` is not published yet (D037). `@shadalaya/playground` is a private Vite app. It is not published.
 
 ## Packages
 
@@ -8,6 +8,7 @@ Public packages are `@shadalaya/theme`, `@shadalaya/core`, and `@shadalaya/react
 | --- | --- | --- |
 | `packages/theme` | Stock base-nova neutral tokens, `@theme` maps, `shadcn.css` (copy of `shadcn/tailwind.css`), optional `atalaya.css` | JavaScript, components |
 | `packages/core` | Framework-agnostic helpers | React, DOM frameworks, CSS |
+| `packages/rich-text` | The saved rich text format: spec table (`src/spec.ts`), `parseRichText`, normal form, plain text, `schema/v1.json`, `fixtures/v1` | React, an editor, rendering |
 | `packages/react` | React components, local `cn`, generated primitives | Token values, an Atalaya compatibility shim |
 | `apps/playground` | Tidewater port-operations demo: shell, views, lib data and navigation, routes, public images | Published packages, primitives, the theme palette |
 
@@ -25,8 +26,11 @@ apps/playground  →  @shadalaya/react
                     react-resizable-panels, recharts, sonner
 
 @shadalaya/core  →  (nothing)
+@shadalaya/rich-text → (nothing)
 @shadalaya/theme →  tw-animate-css
 ```
+
+`rich-text` must not import React, `core`, or Tiptap.
 
 `react` does not depend on `theme`. An app imports `@shadalaya/theme/tokens.css` and `@shadalaya/theme/tailwind.css` itself. A later web-components package may depend on `theme` and `core`. It must not depend on `react`.
 
